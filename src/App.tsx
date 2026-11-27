@@ -1,0 +1,270 @@
+import { useEffect, useMemo, useState } from 'react';
+import { AchievementsModal } from './components/AchievementsModal';
+import { AchievementToast } from './components/AchievementToast';
+import { CalculatorTab } from './components/CalculatorTab';
+import { FlashcardsTab } from './components/FlashcardsTab';
+import { FooterProgress } from './components/FooterProgress';
+import { FormulasTab } from './components/FormulasTab';
+import { Header } from './components/Header';
+import { QuizTab } from './components/QuizTab';
+import { TaskTab } from './components/TaskTab';
+import { TheoryTab } from './components/TheoryTab';
+import { EvaluatedAchievement, evaluateAchievements } from './data/achievements';
+import { FLASHCARDS } from './data/flashcards';
+import { THEORY_TOPICS } from './data/theory';
+import { useLocalStorage } from './hooks/useLocalStorage';
+import { QuizHistoryEntry, StoredProgress, TabId, ThemeMode } from './types';
+
+const INITIAL_PROGRESS: StoredProgress = {
+  completedTheoryIds: [],
+  knownFlashcardIds: [],
+  reviewFlashcardIds: [],
+  quizHistory: [],
+  lastWrongQuestionIds: [],
+  unlockedAchievementIds: [],
+};
+
+export default function App() {
+  const [activeTab, setActiveTab] = useLocalStorage<TabId>('obligacje_active_tab', 'teoria');
+  const [theme, setTheme] = useLocalStorage<ThemeMode>('obligacje_theme', 'light');
+  const [progress, setProgress] = useLocalStorage<StoredProgress>(
+    'obligacje_progress_v1',
+    INITIAL_PROGRESS
+  );
+  const [confirmResetAll, setConfirmResetAll] = useState(false);
+  const [achievementsOpen, setAchievementsOpen] = useState(false);
+  const [toastAchievement, setToastAchievement] = useState<EvaluatedAchievement | null>(null);
+
+  const achievements = useMemo(() => evaluateAchievements(progress), [progress]);
+  const unlockedBadgesCount = useMemo(
+    () => achievements.filter((a) => a.unlocked).length,
+    [achievements]
+  );
+
+  // Wykrywa nowo zdobyte odznaki, zapisuje je i pokazuje dyskretne powiadomienie
+  useEffect(() => {
+    const previouslyUnlocked = progress.unlockedAchievementIds ?? [];
+    const newlyUnlocked = achievements.filter(
+      (a) => a.unlocked && !previouslyUnlocked.includes(a.id)
+    );
+
+    if (newlyUnlocked.length > 0) {
+      setProgress((prev) => ({
+        ...prev,
+        unlockedAchievementIds: Array.from(
+          new Set([...(prev.unlockedAchievementIds ?? []), ...newlyUnlocked.map((a) => a.id)])
+        ),
+      }));
+      setToastAchievement(newlyUnlocked[0]);
+    }
+  }, [achievements, progress.unlockedAchievementIds, setProgress]);
+
+  // Automatyczne ukrycie powiadomienia po 5 sekundach
+  useEffect(() => {
+    if (!toastAchievement) return;
+    const timeout = window.setTimeout(() => setToastAchievement(null), 5000);
+    return () => window.clearTimeout(timeout);
+  }, [toastAchievement]);
+
+  // Synchronizacja klasy `.dark` na elemencie <html>
+  useEffect(() => {
+    const root = document.documentElement;
+    if (theme === 'dark') {
+      root.classList.add('dark');
+    } else {
+      root.classList.remove('dark');
+    }
+  }, [theme]);
+
+  const handleToggleTheme = () => {
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  };
+
+  const handleToggleTopicComplete = (topicId: number) => {
+    setProgress((prev) => {
+      const exists = prev.completedTheoryIds.includes(topicId);
+      const nextIds = exists
+        ? prev.completedTheoryIds.filter((id) => id !== topicId)
+        : [...prev.completedTheoryIds, topicId];
+      return { ...prev, completedTheoryIds: nextIds };
+    });
+  };
+
+  const handleFinishQuiz = (entry: QuizHistoryEntry, wrongIds: number[]) => {
+    setProgress((prev) => ({
+      ...prev,
+      quizHistory: [entry, ...prev.quizHistory].slice(0, 30),
+      lastWrongQuestionIds: wrongIds,
+    }));
+  };
+
+  const handleClearQuizHistory = () => {
+    setProgress((prev) => ({
+      ...prev,
+      quizHistory: [],
+      lastWrongQuestionIds: [],
+    }));
+  };
+
+  const handleMarkFlashcardKnown = (id: string) => {
+    setProgress((prev) => ({
+      ...prev,
+      knownFlashcardIds: prev.knownFlashcardIds.includes(id)
+        ? prev.knownFlashcardIds
+        : [...prev.knownFlashcardIds, id],
+      reviewFlashcardIds: prev.reviewFlashcardIds.filter((item) => item !== id),
+    }));
+  };
+
+  const handleMarkFlashcardReview = (id: string) => {
+    setProgress((prev) => ({
+      ...prev,
+      reviewFlashcardIds: prev.reviewFlashcardIds.includes(id)
+        ? prev.reviewFlashcardIds
+        : [...prev.reviewFlashcardIds, id],
+      knownFlashcardIds: prev.knownFlashcardIds.filter((item) => item !== id),
+    }));
+  };
+
+  const handleResetFlashcards = () => {
+    setProgress((prev) => ({
+      ...prev,
+      knownFlashcardIds: [],
+      reviewFlashcardIds: [],
+    }));
+  };
+
+  const handleResetAllProgress = () => {
+    setProgress(INITIAL_PROGRESS);
+    setToastAchievement(null);
+    setConfirmResetAll(false);
+  };
+
+  return (
+    <div className="flex min-h-screen flex-col overflow-x-clip bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+      <Header
+        activeTab={activeTab}
+        onSelectTab={(tab) => {
+          setActiveTab(tab);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }}
+        theme={theme}
+        onToggleTheme={handleToggleTheme}
+      />
+
+      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6 sm:py-10">
+        {activeTab === 'teoria' && (
+          <TheoryTab
+            completedTopicIds={progress.completedTheoryIds}
+            onToggleTopicComplete={handleToggleTopicComplete}
+            onNavigateTab={setActiveTab}
+          />
+        )}
+
+        {activeTab === 'wzory' && <FormulasTab />}
+
+        {activeTab === 'zadanie' && <TaskTab />}
+
+        {activeTab === 'kalkulator' && <CalculatorTab />}
+
+        {activeTab === 'test' && (
+          <QuizTab
+            quizHistory={progress.quizHistory}
+            lastWrongQuestionIds={progress.lastWrongQuestionIds}
+            onFinishQuiz={handleFinishQuiz}
+            onClearQuizHistory={handleClearQuizHistory}
+          />
+        )}
+
+        {activeTab === 'fiszki' && (
+          <FlashcardsTab
+            knownIds={progress.knownFlashcardIds}
+            reviewIds={progress.reviewFlashcardIds}
+            onMarkKnown={handleMarkFlashcardKnown}
+            onMarkReview={handleMarkFlashcardReview}
+            onResetFlashcards={handleResetFlashcards}
+          />
+        )}
+      </main>
+
+      <footer className="border-t border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950">
+        <div className="mx-auto max-w-6xl space-y-4 px-4 py-6 sm:px-6">
+          <FooterProgress
+            theoryDone={progress.completedTheoryIds.length}
+            theoryTotal={THEORY_TOPICS.length}
+            flashcardsDone={progress.knownFlashcardIds.length}
+            flashcardsTotal={FLASHCARDS.length}
+            badgesDone={unlockedBadgesCount}
+            badgesTotal={achievements.length}
+            onNavigateTab={(tab) => {
+              setActiveTab(tab);
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            onOpenAchievements={() => setAchievementsOpen(true)}
+          />
+
+          <div className="flex flex-col gap-2 border-t border-slate-100 pt-4 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between dark:border-slate-800/80 dark:text-slate-400">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+              <span>Obligacje – materiał do nauki (wariant 2)</span>
+              <span aria-hidden="true">·</span>
+              <span className="font-mono-num">
+                Podejścia w teście: {progress.quizHistory.length}
+              </span>
+              <span aria-hidden="true">·</span>
+              <button
+                type="button"
+                onClick={() => setAchievementsOpen(true)}
+                className="font-medium text-sky-700 hover:underline dark:text-sky-400"
+              >
+                Zobacz odznaki ({unlockedBadgesCount}/{achievements.length})
+              </button>
+            </div>
+
+            <div className="shrink-0">
+              {!confirmResetAll ? (
+                <button
+                  type="button"
+                  onClick={() => setConfirmResetAll(true)}
+                  className="font-medium text-slate-500 transition-colors hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100"
+                >
+                  Wyczyść cały zapisany postęp
+                </button>
+              ) : (
+                <span className="inline-flex items-center gap-2">
+                  <span>Usunąć postęp?</span>
+                  <button
+                    type="button"
+                    onClick={handleResetAllProgress}
+                    className="font-semibold text-rose-700 hover:underline dark:text-rose-400"
+                  >
+                    Tak
+                  </button>
+                  <span aria-hidden="true">/</span>
+                  <button
+                    type="button"
+                    onClick={() => setConfirmResetAll(false)}
+                    className="font-medium text-slate-700 hover:underline dark:text-slate-300"
+                  >
+                    Anuluj
+                  </button>
+                </span>
+              )}
+            </div>
+          </div>
+        </div>
+      </footer>
+
+      <AchievementsModal
+        open={achievementsOpen}
+        onClose={() => setAchievementsOpen(false)}
+        achievements={achievements}
+      />
+
+      <AchievementToast
+        achievement={toastAchievement}
+        onDismiss={() => setToastAchievement(null)}
+        onOpenModal={() => setAchievementsOpen(true)}
+      />
+    </div>
+  );
+}
