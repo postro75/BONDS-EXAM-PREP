@@ -84,3 +84,92 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ===== Układ na szerokie ekrany (komputer) =====
+   Poniżej 1280 px wszystko zostaje jak dotąd (telefon, tablet, mały laptop).
+   Od 1280 px kontener rośnie z szerokością okna, a długie listy kart
+   układają się w 2 kolumny (od 2200 px – w 3), żeby nie zostawiać pustych pól
+   po bokach i nie rozciągać akapitów na całą szerokość. */
+.app-container {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 72rem;
+  padding-inline: 1rem;
+}
+
+@media (min-width: 640px) {
+  .app-container {
+    padding-inline: 1.5rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .app-container {
+    max-width: 2400px;
+    padding-inline: 2.5rem;
+  }
+
+  /* Lista kart (space-y-*) → siatka 2 kolumn */
+  .wide-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+    align-items: start;
+  }
+  .wide-grid > * {
+    margin: 0;
+  }
+  .wide-grid > .wide-span {
+    grid-column: 1 / -1;
+  }
+
+  /* Akordeon w jednej ramce (divide-y) → osobne karty w 2 kolumnach */
+  .wide-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    align-items: start;
+    overflow: visible;
+    border: 0;
+    background: transparent;
+  }
+  .wide-cards > * {
+    overflow: hidden;
+    border: 1px solid var(--color-slate-200);
+    border-radius: 0.75rem;
+    background: var(--color-white);
+  }
+  .dark .wide-cards {
+    background: transparent;
+  }
+  .dark .wide-cards > * {
+    border-color: var(--color-slate-800);
+    background: var(--color-slate-900);
+  }
+}
+
+/* Długie sekcje z wieloma wzorami – 2 kolumny dopiero od 1600 px */
+@media (min-width: 1600px) {
+  .wide-grid-late {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+    align-items: start;
+  }
+  .wide-grid-late > * {
+    margin: 0;
+  }
+}
+
+@media (min-width: 1920px) {
+  .app-container {
+    padding-inline: 3.5rem;
+  }
+}
+
+@media (min-width: 2200px) {
+  .wide-grid-3,
+  .wide-cards-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

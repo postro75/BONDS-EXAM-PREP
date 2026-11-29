@@ -54,7 +54,7 @@ export function FormulasTab() {
       </section>
 
       {/* 8 grup wzorów */}
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 min-[2200px]:grid-cols-3">
         {FORMULA_GROUPS.map((group) => (
           <section
             key={group.id}

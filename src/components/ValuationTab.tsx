@@ -182,8 +182,8 @@ function Practice() {
   const correct = VALUATION_PRACTICE.filter((q) => answers[q.id] === q.poprawna).length;
 
   return (
-    <section aria-labelledby="val-practice-heading" className="space-y-4">
-      <div className="flex flex-wrap items-end justify-between gap-3">
+    <section aria-labelledby="val-practice-heading" className="wide-grid wide-grid-3 space-y-4">
+      <div className="wide-span flex flex-wrap items-end justify-between gap-3">
         <div>
           <h2
             id="val-practice-heading"
@@ -294,7 +294,7 @@ export function ValuationTab() {
       </div>
 
       {/* Teoria */}
-      <section aria-label="Teoria wyceny" className="space-y-5">
+      <section aria-label="Teoria wyceny" className="wide-grid space-y-5">
         {VALUATION_SECTIONS.map((s) => (
           <article key={s.id} className={CARD}>
             <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-100">{s.title}</h2>
@@ -329,8 +329,8 @@ export function ValuationTab() {
       </section>
 
       {/* Przykłady */}
-      <section aria-labelledby="val-examples-heading" className="space-y-5">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+      <section aria-labelledby="val-examples-heading" className="wide-grid wide-grid-3 space-y-5">
+        <div className="wide-span flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <h2
               id="val-examples-heading"

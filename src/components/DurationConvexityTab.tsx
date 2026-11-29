@@ -176,7 +176,7 @@ export function DurationConvexityTab() {
         </div>
       </section>
 
-      <div className="space-y-6">
+      <div className="wide-grid-late space-y-6">
         {DC_SECTIONS.map((section, index) => (
           <SectionCard key={section.id} section={section} index={index} />
         ))}

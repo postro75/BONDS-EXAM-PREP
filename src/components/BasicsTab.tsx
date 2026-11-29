@@ -67,7 +67,7 @@ export function BasicsTab({ onNavigateTab }: BasicsTabProps) {
       </div>
 
       {/* Lista sekcji (akordeon) */}
-      <div className="divide-y divide-slate-200 overflow-hidden rounded-xl border border-slate-200 bg-white dark:divide-slate-800 dark:border-slate-800 dark:bg-slate-900">
+      <div className="wide-cards wide-cards-3 divide-y divide-slate-200 overflow-hidden rounded-xl border border-slate-200 bg-white dark:divide-slate-800 dark:border-slate-800 dark:bg-slate-900">
         {BASICS_SECTIONS.map((section, index) => {
           const isExpanded = expandedIds.includes(section.id);
 

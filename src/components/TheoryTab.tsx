@@ -105,7 +105,7 @@ export function TheoryTab({
       </div>
 
       {/* Lista 9 tematów (akordeon) */}
-      <div className="divide-y divide-slate-200 overflow-hidden rounded-xl border border-slate-200 bg-white dark:divide-slate-800 dark:border-slate-800 dark:bg-slate-900">
+      <div className="wide-cards wide-cards-3 divide-y divide-slate-200 overflow-hidden rounded-xl border border-slate-200 bg-white dark:divide-slate-800 dark:border-slate-800 dark:bg-slate-900">
         {THEORY_TOPICS.map((topic) => {
           const isExpanded = expandedIds.includes(topic.id);
           const isCompleted = completedTopicIds.includes(topic.id);

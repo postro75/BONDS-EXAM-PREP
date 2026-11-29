@@ -103,7 +103,7 @@ export function CalculatorTab() {
     const w = 480;
     const h = 210;
     const padL = 48;
-    const padR = 28;
+    const padR = 64;
     const padT = 20;
     const padB = 34;
 
@@ -333,7 +333,7 @@ export function CalculatorTab() {
             <div className="mt-4 w-full">
               <svg
                 viewBox={`0 0 ${chartData.w} ${chartData.h}`}
-                className="h-auto w-full"
+                className="h-auto w-full xl:max-h-[360px]"
                 role="img"
                 aria-label="Wykres krzywej stóp spot oraz rocznych stóp terminowych"
               >
