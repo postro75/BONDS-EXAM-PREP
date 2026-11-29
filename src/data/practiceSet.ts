@@ -6,7 +6,7 @@
  * Konwencja wypukłości jak w zakładkach: ΔP/P ≈ −D_Mod·Δy + ½·C·(Δy)², C – wypukłość.
  */
 
-export type PracticeSection = 'Podstawy' | 'Wycena' | 'Duration i wypukłość';
+export type PracticeSection = string;
 
 export interface PracticeStep {
   text?: string;
@@ -20,6 +20,8 @@ export interface PracticeExercise {
   statement: string;
   steps: PracticeStep[];
   result: string;
+  /** Źródło zadania (np. arkusz egzaminu KNF) – wyświetlane pod treścią */
+  source?: { label: string; url: string };
 }
 
 export const PRACTICE_SECTIONS: readonly PracticeSection[] = [

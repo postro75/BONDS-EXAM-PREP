@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { CheckCircle2, Eye, EyeOff } from 'lucide-react';
 import { MathTex } from './MathTex';
 import { PracticeSet } from './PracticeSet';
+import { KNF_EXERCISES, KNF_SECTIONS } from '../data/knfSet';
 
 type SubpartKey = '4.1' | '4.2' | '4.3' | '4.4';
 
@@ -530,11 +531,12 @@ function Variant2Task() {
   );
 }
 
-type TaskSet = 'wariant2' | 'czesc2';
+type TaskSet = 'wariant2' | 'czesc2' | 'knf';
 
 const TASK_SETS: readonly { id: TaskSet; label: string }[] = [
   { id: 'wariant2', label: 'Zadanie – wariant 2' },
   { id: 'czesc2', label: 'Podstawy · Wycena · Duration' },
+  { id: 'knf', label: 'Zadania KNF' },
 ];
 
 export function TaskTab() {
@@ -563,7 +565,17 @@ export function TaskTab() {
           </button>
         ))}
       </div>
-      {set === 'wariant2' ? <Variant2Task /> : <PracticeSet />}
+      {set === 'wariant2' && <Variant2Task />}
+      {set === 'czesc2' && <PracticeSet />}
+      {set === 'knf' && (
+        <PracticeSet
+          exercises={KNF_EXERCISES}
+          sections={KNF_SECTIONS}
+          eyebrow={`Egzamin na doradcę inwestycyjnego · ${KNF_EXERCISES.length} zadań`}
+          heading="Zadania KNF: immunizacja i duration"
+          intro="Zadania z arkuszy KNF na doradcę inwestycyjnego, opisane własnymi słowami (pełna treść jest w PDF pod linkiem przy zadaniu). KNF nie publikuje kluczy odpowiedzi, więc rozwiązania są własne i przeliczone numerycznie. Przejrzane arkusze: II etap 2016–2026 (bez 2019-12, 2020 i 2021) oraz I etap z 29.03.2026."
+        />
+      )}
     </div>
   );
 }
