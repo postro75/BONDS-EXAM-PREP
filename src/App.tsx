@@ -276,9 +276,21 @@ export default function App() {
             onOpenAchievements={() => setAchievementsOpen(true)}
           />
 
+          <p
+            role="note"
+            className="border-t border-slate-100 pt-4 text-xs leading-relaxed text-slate-600 dark:border-slate-800/80 dark:text-slate-400"
+          >
+            <strong className="font-semibold text-slate-700 dark:text-slate-300">Zastrzeżenie:</strong>{' '}
+            to materiał pomocniczy, a nie oficjalne źródło wiedzy. Wymagana jest znajomość
+            podstawowych podręczników: Frank J. Fabozzi, <em>Rynki obligacji. Analiza i strategie</em>,
+            WIG-Press, Warszawa 2000, oraz Krzysztof Jajuga, Teresa Jajuga, <em>Inwestycje. Instrumenty
+            finansowe, ryzyko finansowe, inżynieria finansowa</em>, Wydawnictwo Naukowe PWN, Warszawa.
+            Ten materiał służy wyłącznie wsparciu w procesie nauki.
+          </p>
+
           <div className="flex flex-col gap-2 border-t border-slate-100 pt-4 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between dark:border-slate-800/80 dark:text-slate-400">
             <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-              <span>Obligacje – materiał do nauki (wariant 2)</span>
+              <span>Obligacje – materiał uzupełniający</span>
               <span aria-hidden="true">·</span>
               <span className="font-mono-num">
                 Podejścia w teście: {progress.quizHistory.length}
