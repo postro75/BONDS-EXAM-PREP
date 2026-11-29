@@ -1,0 +1,373 @@
+import { ChangeEvent, useRef, useState } from 'react';
+import {
+  AlertTriangle,
+  ArrowRight,
+  CheckCircle2,
+  Download,
+  HardDrive,
+  Upload,
+} from 'lucide-react';
+import { FLASHCARDS } from '../data/flashcards';
+import { THEORY_TOPICS } from '../data/theory';
+import { StoredProgress, TabId } from '../types';
+import {
+  downloadProgressFile,
+  formatDateTimePl,
+  ParsedProgressFile,
+  parseProgressFile,
+} from '../utils/progressFile';
+
+interface DashboardTabProps {
+  progress: StoredProgress;
+  badgesDone: number;
+  badgesTotal: number;
+  lastExportAt: string | null;
+  onExported: (iso: string) => void;
+  onImportProgress: (progress: StoredProgress) => void;
+  onNavigateTab: (tab: TabId) => void;
+  onOpenAchievements: () => void;
+}
+
+function pct(done: number, total: number): number {
+  return total > 0 ? Math.round((done / total) * 100) : 0;
+}
+
+function StatCard({
+  label,
+  value,
+  detail,
+  percent,
+  barClass,
+  onClick,
+}: {
+  label: string;
+  value: string;
+  detail: string;
+  percent?: number;
+  barClass?: string;
+  onClick: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className="group flex flex-col gap-2 rounded-xl border border-slate-200 bg-white p-4 text-left transition-colors hover:border-slate-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-700"
+    >
+      <span className="text-xs font-medium text-slate-500 dark:text-slate-400">{label}</span>
+      <span className="font-mono-num text-2xl font-bold text-slate-900 dark:text-slate-100">
+        {value}
+      </span>
+      {percent !== undefined && (
+        <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
+          <div className={`h-full rounded-full ${barClass}`} style={{ width: `${percent}%` }} />
+        </div>
+      )}
+      <span className="text-xs text-slate-500 group-hover:text-sky-700 dark:text-slate-400 dark:group-hover:text-sky-400">
+        {detail}
+      </span>
+    </button>
+  );
+}
+
+const STUDY_PATH: { tab: TabId; label: string; hint: string }[] = [
+  { tab: 'podstawy', label: 'Podstawy', hint: 'Definicje, kupon, rentowność – od zera' },
+  { tab: 'teoria', label: 'Teoria', hint: 'Zakres tematów do egzaminu' },
+  { tab: 'wzory', label: 'Wzory', hint: 'Wzory i oznaczenia' },
+  { tab: 'wycena', label: 'Wycena', hint: 'Wycena obligacji' },
+  { tab: 'duration', label: 'Duration', hint: 'Duration i wypukłość' },
+  { tab: 'zadanie', label: 'Zadanie', hint: 'Zadanie o obligacjach – wariant 2' },
+  { tab: 'kalkulator', label: 'Kalkulator', hint: 'Obligacje i stopy terminowe' },
+  { tab: 'test', label: 'Test', hint: 'Test egzaminacyjny' },
+  { tab: 'fiszki', label: 'Fiszki', hint: 'Definicje i wzory' },
+];
+
+export function DashboardTab({
+  progress,
+  badgesDone,
+  badgesTotal,
+  lastExportAt,
+  onExported,
+  onImportProgress,
+  onNavigateTab,
+  onOpenAchievements,
+}: DashboardTabProps) {
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const [pendingImport, setPendingImport] = useState<ParsedProgressFile | null>(null);
+  const [message, setMessage] = useState<{ kind: 'ok' | 'error'; text: string } | null>(null);
+
+  const theoryDone = progress.completedTheoryIds.length;
+  const knownDone = progress.knownFlashcardIds.length;
+  const reviewCount = progress.reviewFlashcardIds.length;
+  const attempts = progress.quizHistory.length;
+  const lastQuiz = progress.quizHistory[0];
+  const bestPercent = attempts > 0 ? Math.max(...progress.quizHistory.map((h) => h.percent)) : null;
+  const hasAnyProgress =
+    theoryDone > 0 || knownDone > 0 || reviewCount > 0 || attempts > 0 || badgesDone > 0;
+
+  const handleExport = () => {
+    const iso = downloadProgressFile(progress);
+    onExported(iso);
+    setMessage({
+      kind: 'ok',
+      text: 'Plik z postępem został pobrany. Zachowaj go w bezpiecznym miejscu (np. Dysk Google, e-mail do siebie).',
+    });
+  };
+
+  const handleFileChosen = async (event: ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    event.target.value = '';
+    if (!file) return;
+    try {
+      const parsed = parseProgressFile(await file.text());
+      setPendingImport(parsed);
+      setMessage(null);
+    } catch (err) {
+      setPendingImport(null);
+      setMessage({ kind: 'error', text: err instanceof Error ? err.message : 'Nie udało się wczytać pliku.' });
+    }
+  };
+
+  const confirmImport = () => {
+    if (!pendingImport) return;
+    onImportProgress(pendingImport.progress);
+    setPendingImport(null);
+    setMessage({ kind: 'ok', text: 'Postęp został wczytany z pliku i zapisany w tej przeglądarce.' });
+  };
+
+  return (
+    <div className="space-y-8">
+      {/* Nagłówek */}
+      <div className="space-y-1.5 border-b border-slate-200 pb-6 dark:border-slate-800">
+        <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
+          Start · Twój panel nauki
+        </p>
+        <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100 sm:text-3xl">
+          Obligacje – przygotowanie do egzaminu
+        </h1>
+        <p className="max-w-2xl text-sm leading-relaxed text-slate-600 dark:text-slate-400 sm:text-base">
+          Tu widzisz swój postęp i możesz go zapisać do pliku. Materiał prowadzi od podstaw, przez
+          teorię i wzory, po zadanie egzaminacyjne, test i fiszki.
+        </p>
+      </div>
+
+      {/* Zapis postępu – najważniejsza informacja */}
+      <section
+        aria-labelledby="save-progress-heading"
+        className="rounded-xl border-2 border-sky-600 bg-sky-50 p-5 dark:border-sky-500 dark:bg-sky-950/40 sm:p-6"
+      >
+        <div className="flex items-start gap-3">
+          <HardDrive className="mt-0.5 h-6 w-6 shrink-0 text-sky-700 dark:text-sky-400" aria-hidden="true" />
+          <div className="min-w-0 space-y-3">
+            <h2
+              id="save-progress-heading"
+              className="text-lg font-bold text-slate-900 dark:text-slate-100 sm:text-xl"
+            >
+              Zapisz swój postęp
+            </h2>
+            <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+              Strona nie ma kont ani logowania. Twój postęp (przerobiona teoria, fiszki, wyniki
+              testów i odznaki) zapisuje się <strong>tylko w tej przeglądarce na tym urządzeniu</strong>.
+              Nikt inny go nie widzi i nie jest nigdzie wysyłany.
+            </p>
+            <ul className="space-y-1.5 text-sm text-slate-700 dark:text-slate-300">
+              <li className="flex gap-2">
+                <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" aria-hidden="true" />
+                <span>
+                  Postęp <strong>zniknie</strong>, jeśli wyczyścisz dane przeglądarki (historię,
+                  pliki cookie) albo korzystasz z trybu incognito.
+                </span>
+              </li>
+              <li className="flex gap-2">
+                <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" aria-hidden="true" />
+                <span>
+                  Na innym urządzeniu lub w innej przeglądarce (np. telefon i laptop) zaczynasz od
+                  zera, dopóki nie wczytasz pliku z postępem.
+                </span>
+              </li>
+            </ul>
+
+            <div className="rounded-lg bg-white p-4 dark:bg-slate-900">
+              <p className="mb-2 text-sm font-semibold text-slate-900 dark:text-slate-100">
+                Jak nie stracić postępu:
+              </p>
+              <ol className="list-decimal space-y-1 pl-5 text-sm text-slate-700 dark:text-slate-300">
+                <li>
+                  Kliknij <strong>„Pobierz plik z postępem”</strong>. Na urządzenie zapisze się plik{' '}
+                  <span className="font-mono-num text-xs">obligacje-postep-RRRR-MM-DD.json</span>.
+                </li>
+                <li>Zachowaj go, np. na Dysku Google albo wyślij sobie mailem. Rób to po każdej sesji nauki.</li>
+                <li>
+                  Na innym urządzeniu (albo po wyczyszczeniu przeglądarki) wejdź na tę stronę i kliknij{' '}
+                  <strong>„Wczytaj postęp z pliku”</strong>.
+                </li>
+              </ol>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              <button
+                type="button"
+                onClick={handleExport}
+                className="inline-flex h-11 items-center gap-2 rounded-lg bg-sky-700 px-4 text-sm font-semibold text-white transition-colors hover:bg-sky-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600 dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400"
+              >
+                <Download className="h-4 w-4" aria-hidden="true" />
+                Pobierz plik z postępem
+              </button>
+              <button
+                type="button"
+                onClick={() => fileInputRef.current?.click()}
+                className="inline-flex h-11 items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-800 transition-colors hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+              >
+                <Upload className="h-4 w-4" aria-hidden="true" />
+                Wczytaj postęp z pliku
+              </button>
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept=".json,application/json"
+                className="hidden"
+                onChange={handleFileChosen}
+              />
+            </div>
+
+            <p className="text-xs text-slate-600 dark:text-slate-400">
+              {lastExportAt
+                ? `Ostatnio pobrano plik z postępem w tej przeglądarce: ${formatDateTimePl(lastExportAt)}.`
+                : hasAnyProgress
+                  ? 'Nie pobrano jeszcze pliku z postępem w tej przeglądarce. Zrób to teraz, żeby mieć kopię.'
+                  : 'Na razie nie masz zapisanego postępu. Zacznij naukę, a potem pobierz plik.'}
+            </p>
+
+            {pendingImport && (
+              <div
+                role="alertdialog"
+                aria-labelledby="import-confirm-heading"
+                className="space-y-3 rounded-lg border border-amber-300 bg-amber-50 p-4 dark:border-amber-700 dark:bg-amber-950/40"
+              >
+                <p id="import-confirm-heading" className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+                  Wczytać ten plik?
+                </p>
+                <p className="text-sm text-slate-700 dark:text-slate-300">
+                  {pendingImport.exportedAt
+                    ? `Plik zapisano ${formatDateTimePl(pendingImport.exportedAt)}. `
+                    : ''}
+                  Zawiera: teoria {pendingImport.progress.completedTheoryIds.length}/{THEORY_TOPICS.length},
+                  opanowane fiszki {pendingImport.progress.knownFlashcardIds.length}/{FLASHCARDS.length},
+                  podejścia do testu {pendingImport.progress.quizHistory.length}. Obecny postęp w tej
+                  przeglądarce zostanie zastąpiony.
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    onClick={confirmImport}
+                    className="inline-flex h-10 items-center rounded-lg bg-amber-600 px-4 text-sm font-semibold text-white hover:bg-amber-700 dark:bg-amber-500 dark:text-slate-950 dark:hover:bg-amber-400"
+                  >
+                    Tak, wczytaj
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setPendingImport(null)}
+                    className="inline-flex h-10 items-center rounded-lg border border-slate-300 bg-white px-4 text-sm font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
+                  >
+                    Anuluj
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {message && (
+              <p
+                role="status"
+                className={`flex items-start gap-2 text-sm font-medium ${
+                  message.kind === 'ok'
+                    ? 'text-emerald-700 dark:text-emerald-400'
+                    : 'text-rose-700 dark:text-rose-400'
+                }`}
+              >
+                {message.kind === 'ok' ? (
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                ) : (
+                  <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                )}
+                {message.text}
+              </p>
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* Postęp */}
+      <section aria-labelledby="progress-heading" className="space-y-3">
+        <h2 id="progress-heading" className="text-lg font-bold text-slate-900 dark:text-slate-100">
+          Twój postęp
+        </h2>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <StatCard
+            label="Zagadnienia teorii"
+            value={`${theoryDone}/${THEORY_TOPICS.length}`}
+            percent={pct(theoryDone, THEORY_TOPICS.length)}
+            barClass="bg-sky-700 dark:bg-sky-400"
+            detail="Przejdź do teorii →"
+            onClick={() => onNavigateTab('teoria')}
+          />
+          <StatCard
+            label="Opanowane fiszki"
+            value={`${knownDone}/${FLASHCARDS.length}`}
+            percent={pct(knownDone, FLASHCARDS.length)}
+            barClass="bg-emerald-600 dark:bg-emerald-400"
+            detail={reviewCount > 0 ? `${reviewCount} do powtórki →` : 'Przejdź do fiszek →'}
+            onClick={() => onNavigateTab('fiszki')}
+          />
+          <StatCard
+            label="Najlepszy wynik testu"
+            value={bestPercent !== null ? `${Math.round(bestPercent)}%` : '—'}
+            detail={
+              lastQuiz
+                ? `Ostatni: ${lastQuiz.score}/${lastQuiz.total} · podejścia: ${attempts} →`
+                : 'Jeszcze nie rozwiązano testu →'
+            }
+            onClick={() => onNavigateTab('test')}
+          />
+          <StatCard
+            label="Odznaki"
+            value={`${badgesDone}/${badgesTotal}`}
+            percent={pct(badgesDone, badgesTotal)}
+            barClass="bg-amber-600 dark:bg-amber-400"
+            detail="Zobacz odznaki →"
+            onClick={onOpenAchievements}
+          />
+        </div>
+      </section>
+
+      {/* Ścieżka nauki */}
+      <section aria-labelledby="path-heading" className="space-y-3">
+        <h2 id="path-heading" className="text-lg font-bold text-slate-900 dark:text-slate-100">
+          Ścieżka nauki
+        </h2>
+        <ol className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+          {STUDY_PATH.map((step, idx) => (
+            <li key={step.tab}>
+              <button
+                type="button"
+                onClick={() => onNavigateTab(step.tab)}
+                className="group flex w-full items-center gap-3 rounded-lg border border-slate-200 bg-white px-4 py-3 text-left transition-colors hover:border-slate-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-700"
+              >
+                <span className="font-mono-num flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-slate-100 text-xs font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+                  {idx + 1}
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block text-sm font-semibold text-slate-900 group-hover:text-sky-700 dark:text-slate-100 dark:group-hover:text-sky-400">
+                    {step.label}
+                  </span>
+                  <span className="block truncate text-xs text-slate-500 dark:text-slate-400">
+                    {step.hint}
+                  </span>
+                </span>
+                <ArrowRight className="h-4 w-4 shrink-0 text-slate-400 group-hover:text-sky-700 dark:group-hover:text-sky-400" aria-hidden="true" />
+              </button>
+            </li>
+          ))}
+        </ol>
+      </section>
+    </div>
+  );
+}
