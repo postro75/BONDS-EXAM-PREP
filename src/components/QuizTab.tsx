@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import { QUIZ_QUESTIONS } from '../data/questions';
 import { QUIZ_QUESTIONS_PART2 } from '../data/questionsPart2';
+import { QUIZ_QUESTIONS_FLOATERS } from '../data/questionsFloaters';
 import { QuizHistoryEntry, QuizPool, RawQuizQuestion } from '../types';
 import { formatPl, shuffleArray } from '../utils/format';
 import { RichMathText } from './RichMathText';
@@ -19,6 +20,8 @@ interface QuizTabProps {
   lastWrongQuestionIds: number[];
   onFinishQuiz: (entry: QuizHistoryEntry, wrongIds: number[]) => void;
   onClearQuizHistory: () => void;
+  /** Pula wybrana na starcie (np. po przejściu z zakładki Floatery) */
+  initialPool?: QuizPool;
 }
 
 type QuizMode = 'all' | 'random10' | 'wrong';
@@ -53,8 +56,9 @@ const QUIZ_POOLS: Record<QuizPool, { label: string; short: string; questions: re
     short: 'Podstawy/Wycena/Duration',
     questions: QUIZ_QUESTIONS_PART2,
   },
+  floatery: { label: 'Floatery', short: 'Floatery', questions: QUIZ_QUESTIONS_FLOATERS },
 };
-const POOL_IDS: readonly QuizPool[] = ['wariant2', 'czesc2'];
+const POOL_IDS: readonly QuizPool[] = ['wariant2', 'czesc2', 'floatery'];
 
 function formatModeLabel(mode: QuizMode): string {
   if (mode === 'all') return 'Cały test';
@@ -67,10 +71,11 @@ export function QuizTab({
   lastWrongQuestionIds,
   onFinishQuiz,
   onClearQuizHistory,
+  initialPool = 'wariant2',
 }: QuizTabProps) {
   const [stage, setStage] = useState<QuizStage>('setup');
   const [mode, setMode] = useState<QuizMode>('all');
-  const [pool, setPool] = useState<QuizPool>('wariant2');
+  const [pool, setPool] = useState<QuizPool>(initialPool);
   const poolQuestions = QUIZ_POOLS[pool].questions;
   const poolWrongIds = lastWrongQuestionIds.filter((id) => poolQuestions.some((q) => q.id === id));
   const poolCalcCount = poolQuestions.filter((q) => q.typ === 'obliczeniowe').length;

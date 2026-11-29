@@ -204,4 +204,108 @@ export const FLASHCARDS: readonly Flashcard[] = [
     backText:
       'Miara wrażliwości ceny obligacji na zmianę stóp procentowych oraz horyzont immunizacji, w którym ryzyko cenowe i ryzyko reinwestycji wzajemnie się równoważą.',
   },
+  // ── Floatery i obligacje zamienne (zakładka Floatery) ──
+  {
+    id: 'fc-fl-def',
+    category: 'pojecie',
+    topic: 'Floatery',
+    front: 'Floater (obligacja o zmiennym oprocentowaniu)',
+    backText:
+      'Obligacja, której kupon jest ustalany na początku każdego okresu według bieżącej stopy referencyjnej (np. WIBOR 6M) plus stała marża i wypłacany na końcu okresu. Przykład z polskiego rynku: obligacje skarbowe WZ.',
+  },
+  {
+    id: 'fc-fl-coupon',
+    category: 'wzor',
+    topic: 'Floatery',
+    front: 'Kupon floatera za okres k',
+    backText:
+      'Stopa referencyjna z dnia resetu na początku okresu plus marża, podzielona przez liczbę płatności w roku f.',
+    backTex: 'C_k = N \\cdot \\dfrac{r_{k-1} + m}{f}',
+  },
+  {
+    id: 'fc-fl-reset',
+    category: 'pojecie',
+    topic: 'Floatery',
+    front: 'Reset kuponu i cena w dniu resetu',
+    backText:
+      'Reset to ustalenie kuponu na kolejny okres. W dniu resetu, zaraz po wypłacie kuponu, cena floatera bez ryzyka kredytowego (marża wymagana = kwotowana) równa się nominałowi.',
+    backTex: 'P(\\text{reset}) = N',
+  },
+  {
+    id: 'fc-fl-between',
+    category: 'wzor',
+    topic: 'Floatery',
+    front: 'Cena floatera między resetami',
+    backText:
+      'Dyskontujemy nominał i znany już kupon o czas τ do najbliższego resetu (cena brudna).',
+    backTex: 'P = \\dfrac{N + C_{ustalony}}{(1 + r)^{\\tau}}',
+  },
+  {
+    id: 'fc-fl-duration',
+    category: 'wzor',
+    topic: 'Floatery',
+    front: 'Duration floatera',
+    backText:
+      'Duration Macaulaya floatera bez ryzyka kredytowego równa się czasowi do najbliższego resetu, nie terminowi do wykupu.',
+    backTex: 'D_{Mac} = \\tau, \\qquad D_{Mod} = \\dfrac{\\tau}{1 + r}',
+  },
+  {
+    id: 'fc-fl-risk',
+    category: 'pojecie',
+    topic: 'Floatery',
+    front: 'Ryzyka floatera',
+    backText:
+      'Małe ryzyko cenowe (krótkie duration), ale ryzyko dochodu (kupony spadną razem ze stopami) i ryzyko spreadu kredytowego: wzrost marży wymaganej obniża cenę także w dniu resetu.',
+  },
+  {
+    id: 'fc-fl-margin',
+    category: 'pojecie',
+    topic: 'Floatery',
+    front: 'Marża kwotowana vs marża wymagana (discount margin)',
+    backText:
+      'Marża kwotowana m jest zapisana w warunkach emisji. Marża wymagana d to marża, jakiej rynek oczekuje dziś od emitenta. Gdy d > m, floater jest poniżej nominału; gdy d < m, powyżej.',
+  },
+  {
+    id: 'fc-fl-margin-price',
+    category: 'wzor',
+    topic: 'Floatery',
+    front: 'Cena floatera w dniu resetu przy marży wymaganej d',
+    backText:
+      'Nominał minus wartość bieżąca brakujących płatności N·(d − m)/f przez n okresów, dyskontowanych stopą i = (r + d)/f.',
+    backTex: 'P = N - N \\cdot \\dfrac{d - m}{f} \\cdot \\dfrac{1 - (1+i)^{-n}}{i}',
+  },
+  {
+    id: 'fc-fl-cap',
+    category: 'pojecie',
+    topic: 'Floatery',
+    front: 'Cap, floor i inverse floater',
+    backText:
+      'Cap ogranicza kupon od góry (P = floater − Cap), floor od dołu (P = floater + Floor). Inverse floater płaci X − r, więc jego cena reaguje na stopy mocniej niż obligacja stałokuponowa.',
+  },
+  {
+    id: 'fc-fl-convertible',
+    category: 'wzor',
+    topic: 'Floatery',
+    front: 'Obligacja zamienna – rozkład',
+    backText:
+      'Obligacja zwykła plus k europejskich opcji kupna na akcje z ceną wykonania K = N/k. Działa także dla floatera zamiennego, bo wartość opcji nie zależy od kuponu.',
+    backTex: '\\max(N;\\, kS_T) = N + k\\max(S_T - K;\\, 0), \\quad V = B + k \\cdot C_{BS}',
+  },
+  {
+    id: 'fc-fl-conversion',
+    category: 'wzor',
+    topic: 'Floatery',
+    front: 'Wartość konwersyjna i premia konwersyjna',
+    backText:
+      'Wartość konwersyjna to dzisiejsza wartość akcji, na które można zamienić obligację. Premia mówi, o ile cena obligacji ją przewyższa.',
+    backTex: 'WK = k \\cdot S_0, \\qquad \\text{premia} = \\dfrac{V - WK}{WK}',
+  },
+  {
+    id: 'fc-fl-convertible-margin',
+    category: 'pojecie',
+    topic: 'Floatery',
+    front: 'Marża floatera zamiennego',
+    backText:
+      'Niższa niż marża zwykłego floatera tego emitenta: inwestor płaci za opcję zamiany rezygnacją z części marży. PV utraconej marży = wartość opcji. W zadaniu KNF z 2009 r.: 78 p.b. zamiast 300 p.b.',
+  },
 ];

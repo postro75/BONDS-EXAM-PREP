@@ -19,9 +19,11 @@ interface FlashcardsTabProps {
   onMarkKnown: (id: string) => void;
   onMarkReview: (id: string) => void;
   onResetFlashcards: () => void;
+  /** Filtr wybrany na starcie (np. po przejściu z zakładki Floatery) */
+  initialFilter?: FilterMode;
 }
 
-type FilterMode = 'all' | 'pojecie' | 'wzor' | 'review';
+export type FilterMode = 'all' | 'pojecie' | 'wzor' | 'floatery' | 'review';
 
 export function FlashcardsTab({
   knownIds,
@@ -29,8 +31,9 @@ export function FlashcardsTab({
   onMarkKnown,
   onMarkReview,
   onResetFlashcards,
+  initialFilter = 'all',
 }: FlashcardsTabProps) {
-  const [filter, setFilter] = useState<FilterMode>('all');
+  const [filter, setFilter] = useState<FilterMode>(initialFilter);
   const [order, setOrder] = useState<string[]>(() => FLASHCARDS.map((c) => c.id));
   const [currentIdx, setCurrentIdx] = useState(0);
   const [flipped, setFlipped] = useState(false);
@@ -44,6 +47,7 @@ export function FlashcardsTab({
     if (filter === 'all') return orderedCards;
     if (filter === 'pojecie') return orderedCards.filter((c) => c.category === 'pojecie');
     if (filter === 'wzor') return orderedCards.filter((c) => c.category === 'wzor');
+    if (filter === 'floatery') return orderedCards.filter((c) => c.topic === 'Floatery');
     return orderedCards.filter((c) => reviewIds.includes(c.id));
   }, [order, filter, reviewIds]);
 
@@ -177,6 +181,10 @@ export function FlashcardsTab({
               {
                 id: 'wzor',
                 label: `Wzory (${FLASHCARDS.filter((c) => c.category === 'wzor').length})`,
+              },
+              {
+                id: 'floatery',
+                label: `Floatery (${FLASHCARDS.filter((c) => c.topic === 'Floatery').length})`,
               },
               { id: 'review', label: `Do powtórki (${reviewIds.length})` },
             ] as const

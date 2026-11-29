@@ -1,4 +1,4 @@
-export type TabId = 'start' | 'podstawy' | 'teoria' | 'wzory' | 'zadanie' | 'kalkulator' | 'test' | 'fiszki' | 'wycena' | 'duration';
+export type TabId = 'start' | 'podstawy' | 'teoria' | 'wzory' | 'zadanie' | 'kalkulator' | 'test' | 'fiszki' | 'wycena' | 'duration' | 'floatery';
 
 export type ThemeMode = 'light' | 'dark';
 
@@ -40,7 +40,7 @@ export interface RawQuizQuestion {
   wyjasnienie: string;
 }
 
-export type QuizPool = 'wariant2' | 'czesc2';
+export type QuizPool = 'wariant2' | 'czesc2' | 'floatery';
 
 export interface QuizHistoryEntry {
   id: string;

@@ -75,6 +75,7 @@ const STUDY_PATH: { tab: TabId; label: string; hint: string }[] = [
   { tab: 'wzory', label: 'Wzory', hint: 'Wzory i oznaczenia' },
   { tab: 'wycena', label: 'Wycena', hint: 'Wycena obligacji' },
   { tab: 'duration', label: 'Duration', hint: 'Duration i wypukłość' },
+  { tab: 'floatery', label: 'Floatery', hint: 'Floatery i obligacje zamienne' },
   { tab: 'zadanie', label: 'Zadanie', hint: 'Zadanie o obligacjach – wariant 2' },
   { tab: 'kalkulator', label: 'Kalkulator', hint: 'Obligacje i stopy terminowe' },
   { tab: 'test', label: 'Test', hint: 'Test egzaminacyjny' },
