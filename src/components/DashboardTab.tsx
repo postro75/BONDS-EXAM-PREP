@@ -142,8 +142,11 @@ export function DashboardTab({
           Start · Twój panel nauki
         </p>
         <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100 sm:text-3xl">
-          Obligacje – przygotowanie do egzaminu
+          Obligacje
         </h1>
+        <p className="text-base font-medium text-slate-700 dark:text-slate-300 sm:text-lg">
+          Informacje o obligacjach, ich wycenie i rynkach obligacji – materiał uzupełniający
+        </p>
         <p className="max-w-2xl text-sm leading-relaxed text-slate-600 dark:text-slate-400 sm:text-base">
           Tu widzisz swój postęp i możesz go zapisać do pliku. Materiał prowadzi od podstaw, przez
           teorię i wzory, po zadanie egzaminacyjne, test i fiszki.
