@@ -9,7 +9,7 @@ import {
 import { FLASHCARDS } from '../data/flashcards';
 import { Flashcard } from '../types';
 import { shuffleArray } from '../utils/format';
-import { playSound } from '../utils/sounds';
+import { celebrate } from '../utils/sounds';
 import { MathTex } from './MathTex';
 import { RichMathText } from './RichMathText';
 
@@ -110,12 +110,13 @@ export function FlashcardsTab({
         const allKnown = FLASHCARDS.every(
           (c) => c.id === activeCard.id || knownIds.includes(c.id)
         );
-        playSound(allKnown ? 'fanfare' : 'applause');
+        celebrate(allKnown ? 'passed' : 'correct');
       } else {
-        playSound('applause');
+        celebrate('correct');
       }
       onMarkKnown(activeCard.id);
     } else {
+      celebrate('review');
       onMarkReview(activeCard.id);
     }
     if (deck.length > 1) {
