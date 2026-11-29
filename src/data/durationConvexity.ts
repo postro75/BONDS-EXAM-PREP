@@ -33,7 +33,7 @@ export interface DcSection {
 /** Obligacja wykorzystywana we wszystkich przykładach liczbowych. */
 export const DC_EXAMPLE_BOND = {
   description:
-    'Obligacja 3-letnia, nominał N = 1000 zł, kupon roczny 8% (C = 80 zł), rentowność do wykupu y = 10%, kupony płatne raz w roku.',
+    'Obligacja 3-letnia, nominał N = 1000 zł, kupon roczny 8% (80 zł), rentowność do wykupu y = 10%, kupony płatne raz w roku.',
   priceTex:
     'P_0 = \\dfrac{80}{1{,}10} + \\dfrac{80}{1{,}10^2} + \\dfrac{1080}{1{,}10^3} = 72{,}73 + 66{,}12 + 811{,}42 = 950{,}26',
 };
@@ -67,7 +67,7 @@ export const DC_SECTIONS: readonly DcSection[] = [
       { tex: 'D_{Mac}', desc: 'duration Macaulaya (w latach)' },
       { tex: 't', desc: 'termin przepływu w latach (1, 2, …, T)' },
       { tex: 'T', desc: 'liczba lat do wykupu' },
-      { tex: 'CF_t', desc: 'przepływ w roku t: kupon C, a w roku T kupon + nominał (C + N)' },
+      { tex: 'CF_t', desc: 'przepływ w roku t: kupon, a w roku T kupon + nominał N' },
       { tex: 'y', desc: 'rentowność do wykupu (YTM), stopa roczna w ułamku dziesiętnym' },
       { tex: 'P_0', desc: 'bieżąca cena obligacji (suma zdyskontowanych przepływów)' },
       { tex: 'w_t', desc: 'waga przepływu t: udział jego wartości bieżącej w cenie' },
@@ -255,7 +255,7 @@ export const DC_SECTIONS: readonly DcSection[] = [
       },
     ],
     symbols: [
-      { tex: 'C', desc: 'wypukłość (w latach²)' },
+      { tex: 'C', desc: 'wypukłość (w latach²); w tej zakładce C oznacza wypukłość, nie kupon (w zakładce Podstawy: Conv)' },
       { tex: 'd^2P/dy^2', desc: 'druga pochodna ceny po rentowności (krzywizna)' },
       { tex: 't(t+1)', desc: 'czynnik z drugiej pochodnej czynnika dyskontującego 1/(1+y)ᵗ' },
       { tex: 'C_{\\$}', desc: 'wypukłość pieniężna (w zł)' },

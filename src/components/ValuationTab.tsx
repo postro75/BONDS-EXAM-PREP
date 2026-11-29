@@ -29,7 +29,8 @@ const INPUT =
 const LABEL = 'mb-1 block text-xs font-medium text-slate-600 dark:text-slate-400';
 
 function parseNum(v: string): number {
-  return Number(v.replace(',', '.'));
+  const t = v.trim().replace(',', '.');
+  return t === '' ? NaN : Number(t);
 }
 
 function Calculator() {
@@ -42,23 +43,27 @@ function Calculator() {
   const [daysPeriod, setDaysPeriod] = useState('365');
   const [cleanInput, setCleanInput] = useState('');
 
+  const ds = parseNum(daysSince);
+  const dp = parseNum(daysPeriod);
+  const daysValid = Number.isFinite(ds) && Number.isFinite(dp) && dp > 0 && ds >= 0 && ds < dp;
+
   const input = useMemo(() => {
-    const ds = parseNum(daysSince);
-    const dp = parseNum(daysPeriod);
     return {
       nominal: parseNum(nominal),
       couponRate: parseNum(coupon) / 100,
       ytm: parseNum(ytm) / 100,
       couponsLeft: Math.max(1, Math.round(parseNum(left))),
       frequency: Number(freq),
-      elapsedFraction: dp > 0 ? Math.min(Math.max(ds / dp, 0), 0.9999) : 0,
+      elapsedFraction: daysValid ? ds / dp : 0,
     };
-  }, [nominal, coupon, ytm, left, freq, daysSince, daysPeriod]);
+  }, [nominal, coupon, ytm, left, freq, ds, dp, daysValid]);
 
   const valid =
     [input.nominal, input.couponRate, input.ytm, input.couponsLeft].every(Number.isFinite) &&
     input.nominal > 0 &&
-    input.ytm > -0.5;
+    input.couponRate >= 0 &&
+    input.ytm > -0.5 &&
+    daysValid;
 
   const res = valid ? valueBond(input) : null;
   const cleanVal = parseNum(cleanInput);
@@ -118,6 +123,13 @@ function Calculator() {
           </label>
         ))}
       </div>
+
+      {!res && (
+        <p role="alert" className="mt-6 rounded-lg bg-amber-50 px-4 py-3 text-sm text-amber-900 dark:bg-amber-950/40 dark:text-amber-200">
+          Uzupełnij wszystkie pola liczbami. Nominał musi być dodatni, a liczba dni od ostatniego
+          kuponu musi być mniejsza od liczby dni w okresie kuponowym (0 = dzień płatności kuponu).
+        </p>
+      )}
 
       {res && (
         <dl className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
