@@ -1,4 +1,5 @@
-import { Moon, Sun } from 'lucide-react';
+import { Moon, Sun, Volume2, VolumeX } from 'lucide-react';
+import { useSoundMuted } from '../utils/sounds';
 import { TabId, ThemeMode } from '../types';
 
 interface HeaderProps {
@@ -22,6 +23,7 @@ const NAV_TABS: readonly { id: TabId; label: string }[] = [
 ];
 
 export function Header({ activeTab, onSelectTab, theme, onToggleTheme }: HeaderProps) {
+  const [muted, setMuted] = useSoundMuted();
   return (
     <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur-sm dark:border-slate-800 dark:bg-slate-950/95">
       <div className="app-container flex h-12 items-center justify-between gap-4 md:h-16 md:gap-8">
@@ -62,8 +64,22 @@ export function Header({ activeTab, onSelectTab, theme, onToggleTheme }: HeaderP
           })}
         </nav>
 
-        {/* Strefa 3: Przełącznik motywu */}
-        <div className="flex items-center shrink-0">
+        {/* Strefa 3: Dźwięk i przełącznik motywu */}
+        <div className="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={() => setMuted(!muted)}
+            aria-pressed={muted}
+            aria-label={muted ? 'Włącz dźwięki' : 'Wycisz dźwięki'}
+            title={muted ? 'Włącz dźwięki' : 'Wycisz dźwięki'}
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-slate-700 transition-colors hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-slate-100 shrink-0 md:h-10 md:w-10"
+          >
+            {muted ? (
+              <VolumeX className="h-4 w-4 shrink-0" aria-hidden="true" />
+            ) : (
+              <Volume2 className="h-4 w-4 shrink-0" aria-hidden="true" />
+            )}
+          </button>
           <button
             type="button"
             onClick={onToggleTheme}

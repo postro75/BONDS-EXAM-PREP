@@ -18,6 +18,7 @@ import { EvaluatedAchievement, evaluateAchievements } from './data/achievements'
 import { FLASHCARDS } from './data/flashcards';
 import { THEORY_TOPICS } from './data/theory';
 import { useLocalStorage } from './hooks/useLocalStorage';
+import { preloadSounds } from './utils/sounds';
 import { QuizHistoryEntry, StoredProgress, TabId, ThemeMode } from './types';
 
 const PART2_IDS = new Set(QUIZ_QUESTIONS_PART2.map((q) => q.id));
@@ -52,6 +53,11 @@ export default function App() {
     () => achievements.filter((a) => a.unlocked).length,
     [achievements]
   );
+
+  // Wczytaj dźwięki nagród z wyprzedzeniem
+  useEffect(() => {
+    preloadSounds();
+  }, []);
 
   // Wykrywa nowo zdobyte odznaki, zapisuje je i pokazuje dyskretne powiadomienie
   useEffect(() => {
