@@ -9,6 +9,7 @@ import { FooterProgress } from './components/FooterProgress';
 import { FormulasTab } from './components/FormulasTab';
 import { Header } from './components/Header';
 import { QuizTab } from './components/QuizTab';
+import { QUIZ_QUESTIONS_PART2 } from './data/questionsPart2';
 import { TaskTab } from './components/TaskTab';
 import { TheoryTab } from './components/TheoryTab';
 import { ValuationTab } from './components/ValuationTab';
@@ -17,6 +18,8 @@ import { FLASHCARDS } from './data/flashcards';
 import { THEORY_TOPICS } from './data/theory';
 import { useLocalStorage } from './hooks/useLocalStorage';
 import { QuizHistoryEntry, StoredProgress, TabId, ThemeMode } from './types';
+
+const PART2_IDS = new Set(QUIZ_QUESTIONS_PART2.map((q) => q.id));
 
 const INITIAL_PROGRESS: StoredProgress = {
   completedTheoryIds: [],
@@ -97,7 +100,13 @@ export default function App() {
     setProgress((prev) => ({
       ...prev,
       quizHistory: [entry, ...prev.quizHistory].slice(0, 30),
-      lastWrongQuestionIds: wrongIds,
+      // Błędne pytania drugiej puli zostają zachowane (każda pula ma własną listę do powtórki)
+      lastWrongQuestionIds: [
+        ...prev.lastWrongQuestionIds.filter(
+          (id) => PART2_IDS.has(id) !== (entry.pool === 'czesc2')
+        ),
+        ...wrongIds,
+      ],
     }));
   };
 

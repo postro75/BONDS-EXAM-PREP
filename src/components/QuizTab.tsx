@@ -8,7 +8,8 @@ import {
   XCircle,
 } from 'lucide-react';
 import { QUIZ_QUESTIONS } from '../data/questions';
-import { QuizHistoryEntry, RawQuizQuestion } from '../types';
+import { QUIZ_QUESTIONS_PART2 } from '../data/questionsPart2';
+import { QuizHistoryEntry, QuizPool, RawQuizQuestion } from '../types';
 import { formatPl, shuffleArray } from '../utils/format';
 import { RichMathText } from './RichMathText';
 
@@ -44,6 +45,16 @@ function formatTimer(seconds: number): string {
   return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
 }
 
+const QUIZ_POOLS: Record<QuizPool, { label: string; short: string; questions: readonly RawQuizQuestion[] }> = {
+  wariant2: { label: 'Zadanie – wariant 2', short: 'Wariant 2', questions: QUIZ_QUESTIONS },
+  czesc2: {
+    label: 'Podstawy · Wycena · Duration',
+    short: 'Podstawy/Wycena/Duration',
+    questions: QUIZ_QUESTIONS_PART2,
+  },
+};
+const POOL_IDS: readonly QuizPool[] = ['wariant2', 'czesc2'];
+
 function formatModeLabel(mode: QuizMode): string {
   if (mode === 'all') return 'Cały test (30 pytań)';
   if (mode === 'random10') return 'Losowe 10';
@@ -58,6 +69,10 @@ export function QuizTab({
 }: QuizTabProps) {
   const [stage, setStage] = useState<QuizStage>('setup');
   const [mode, setMode] = useState<QuizMode>('all');
+  const [pool, setPool] = useState<QuizPool>('wariant2');
+  const poolQuestions = QUIZ_POOLS[pool].questions;
+  const poolWrongIds = lastWrongQuestionIds.filter((id) => poolQuestions.some((q) => q.id === id));
+  const poolCalcCount = poolQuestions.filter((q) => q.typ === 'obliczeniowe').length;
   const [shuffleQuestionsOpt, setShuffleQuestionsOpt] = useState(false);
   const [shuffleAnswersOpt, setShuffleAnswersOpt] = useState(false);
   const [useTimerOpt, setUseTimerOpt] = useState(false);
@@ -98,19 +113,19 @@ export function QuizTab({
 
   const startSession = useCallback(
     (targetMode: QuizMode, explicitWrongIds?: number[]) => {
-      let pool: RawQuizQuestion[];
+      let selected: RawQuizQuestion[];
       if (targetMode === 'all') {
-        pool = [...QUIZ_QUESTIONS];
+        selected = [...poolQuestions];
       } else if (targetMode === 'random10') {
-        pool = shuffleArray(QUIZ_QUESTIONS).slice(0, 10);
+        selected = shuffleArray(poolQuestions).slice(0, 10);
       } else {
-        const ids = explicitWrongIds ?? lastWrongQuestionIds;
-        pool = QUIZ_QUESTIONS.filter((q) => ids.includes(q.id));
-        if (pool.length === 0) return;
+        const ids = explicitWrongIds ?? poolWrongIds;
+        selected = poolQuestions.filter((q) => ids.includes(q.id));
+        if (selected.length === 0) return;
       }
 
       const shouldShuffleQ = targetMode === 'random10' ? true : shuffleQuestionsOpt;
-      const prepared = buildActiveQuestions(pool, shouldShuffleQ, shuffleAnswersOpt);
+      const prepared = buildActiveQuestions(selected, shouldShuffleQ, shuffleAnswersOpt);
 
       setMode(targetMode);
       setQuestions(prepared);
@@ -137,7 +152,7 @@ export function QuizTab({
 
       setStage('active');
     },
-    [buildActiveQuestions, lastWrongQuestionIds, shuffleAnswersOpt, shuffleQuestionsOpt, useTimerOpt]
+    [buildActiveQuestions, poolQuestions, poolWrongIds, shuffleAnswersOpt, shuffleQuestionsOpt, useTimerOpt]
   );
 
   const finalizeQuiz = useCallback(
@@ -159,6 +174,7 @@ export function QuizTab({
 
       const entry: QuizHistoryEntry = {
         id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+        pool,
         dateIso: new Date().toISOString(),
         mode,
         score,
@@ -171,7 +187,7 @@ export function QuizTab({
       onFinishQuiz(entry, wrongIds);
       setStage('summary');
     },
-    [initialDurationSeconds, mode, onFinishQuiz, questions, remainingSeconds]
+    [initialDurationSeconds, mode, onFinishQuiz, pool, questions, remainingSeconds]
   );
 
   // Odliczanie czasu w trakcie testu
@@ -257,14 +273,15 @@ export function QuizTab({
       <div className="space-y-8">
         <div className="space-y-1.5 border-b border-slate-200 pb-6 dark:border-slate-800">
           <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
-            Baza 30 pytań egzaminacyjnych · Próg zaliczenia 51%
+            {QUIZ_POOLS[pool].label} · Baza {poolQuestions.length} pytań · Próg zaliczenia 51%
           </p>
           <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100 sm:text-3xl">
             Test egzaminacyjny
           </h1>
           <p className="max-w-2xl text-sm leading-relaxed text-slate-600 dark:text-slate-400 sm:text-base">
-            Sprawdź wiedzę na pełnym zestawie 30 pytań jednokrotnego wyboru (20 obliczeniowych i 10
-            teoretycznych) lub wykonaj szybki sprawdzian z 10 losowych pytań.
+            Sprawdź wiedzę na pełnym zestawie {poolQuestions.length} pytań jednokrotnego wyboru (
+            {poolCalcCount} obliczeniowych i {poolQuestions.length - poolCalcCount} teoretycznych) lub
+            wykonaj szybki sprawdzian z 10 losowych pytań.
           </p>
         </div>
 
@@ -280,6 +297,33 @@ export function QuizTab({
             >
               Wybierz tryb i ustawienia
             </h2>
+
+            {/* Wybór puli pytań */}
+            <div className="mt-4">
+              <p className="mb-2 text-xs font-medium text-slate-500 dark:text-slate-400">Pula pytań</p>
+              <div
+                role="radiogroup"
+                aria-label="Pula pytań"
+                className="flex flex-wrap gap-1 rounded-lg border border-slate-200 bg-slate-50 p-1 dark:border-slate-800 dark:bg-slate-950/60"
+              >
+                {POOL_IDS.map((id) => (
+                  <button
+                    key={id}
+                    type="button"
+                    role="radio"
+                    aria-checked={pool === id}
+                    onClick={() => setPool(id)}
+                    className={`flex-1 rounded-md px-3 py-2 text-sm font-medium transition-colors ${
+                      pool === id
+                        ? 'bg-white text-sky-800 shadow-sm dark:bg-slate-800 dark:text-sky-300'
+                        : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
+                    }`}
+                  >
+                    {QUIZ_POOLS[id].label}
+                  </button>
+                ))}
+              </div>
+            </div>
 
             {/* Wybór trybu */}
             <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -297,7 +341,7 @@ export function QuizTab({
                   Cały test (30 pytań)
                 </p>
                 <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">
-                  Wszystkie 30 pytań z egzaminu. Z limitem czasu: 45 minut.
+                  Wszystkie {poolQuestions.length} pytań z wybranej puli. Z limitem czasu: 45 minut.
                 </p>
               </button>
 
@@ -387,14 +431,14 @@ export function QuizTab({
                 Rozpocznij test
               </button>
 
-              {lastWrongQuestionIds.length > 0 && (
+              {poolWrongIds.length > 0 && (
                 <button
                   type="button"
-                  onClick={() => startSession('wrong', lastWrongQuestionIds)}
+                  onClick={() => startSession('wrong', poolWrongIds)}
                   className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-4 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 sm:w-auto dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 whitespace-nowrap"
                 >
                   <RotateCcw className="h-4 w-4" aria-hidden="true" />
-                  Powtórz błędne ({lastWrongQuestionIds.length})
+                  Powtórz błędne ({poolWrongIds.length})
                 </button>
               )}
             </div>
@@ -449,7 +493,7 @@ export function QuizTab({
                     >
                       <div className="min-w-0">
                         <p className="truncate font-medium text-slate-900 dark:text-slate-100">
-                          {formatModeLabel(item.mode)}
+                          {formatModeLabel(item.mode)} · {QUIZ_POOLS[item.pool ?? 'wariant2'].short}
                         </p>
                         <p className="text-xs text-slate-500 dark:text-slate-400">
                           {new Date(item.dateIso).toLocaleDateString('pl-PL', {
@@ -733,7 +777,7 @@ export function QuizTab({
                 </span>
               </h1>
               <p className="text-sm text-slate-600 dark:text-slate-400">
-                Tryb: {formatModeLabel(mode)}
+                Pula: {QUIZ_POOLS[pool].label} · Tryb: {formatModeLabel(mode)}
               </p>
             </div>
 
