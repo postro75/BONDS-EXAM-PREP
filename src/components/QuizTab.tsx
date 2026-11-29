@@ -12,6 +12,7 @@ import { QUIZ_QUESTIONS_PART2 } from '../data/questionsPart2';
 import { QuizHistoryEntry, QuizPool, RawQuizQuestion } from '../types';
 import { formatPl, shuffleArray } from '../utils/format';
 import { RichMathText } from './RichMathText';
+import { playSound } from '../utils/sounds';
 
 interface QuizTabProps {
   quizHistory: QuizHistoryEntry[];
@@ -184,6 +185,7 @@ export function QuizTab({
         durationSeconds,
       };
 
+      if (passed) playSound('fanfare');
       onFinishQuiz(entry, wrongIds);
       setStage('summary');
     },
@@ -208,6 +210,7 @@ export function QuizTab({
   const handleSubmitAnswer = () => {
     if (selectedOption === null || !currentQuestion || isSubmitted) return;
     const isCorrect = selectedOption === currentQuestion.correctIndex;
+    if (isCorrect) playSound('applause');
     setRecorded((prev) => [
       ...prev,
       {

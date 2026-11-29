@@ -9,6 +9,7 @@ import {
 import { FLASHCARDS } from '../data/flashcards';
 import { Flashcard } from '../types';
 import { shuffleArray } from '../utils/format';
+import { playSound } from '../utils/sounds';
 import { MathTex } from './MathTex';
 import { RichMathText } from './RichMathText';
 
@@ -100,6 +101,15 @@ export function FlashcardsTab({
   const handleMarkAndAdvance = (action: 'known' | 'review') => {
     if (!activeCard) return;
     if (action === 'known') {
+      if (!knownIds.includes(activeCard.id)) {
+        // Fanfara po opanowaniu ostatniej fiszki, oklaski za każdą kolejną
+        const allKnown = FLASHCARDS.every(
+          (c) => c.id === activeCard.id || knownIds.includes(c.id)
+        );
+        playSound(allKnown ? 'fanfare' : 'applause');
+      } else {
+        playSound('applause');
+      }
       onMarkKnown(activeCard.id);
     } else {
       onMarkReview(activeCard.id);
