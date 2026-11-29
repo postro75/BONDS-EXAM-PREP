@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { CheckCircle2, Eye, EyeOff } from 'lucide-react';
+import { AlertTriangle, CheckCircle2, Eye, EyeOff } from 'lucide-react';
 import { MathTex } from './MathTex';
 import { PracticeSet } from './PracticeSet';
 import { KNF_EXERCISES, KNF_SECTIONS } from '../data/knfSet';
@@ -545,6 +545,17 @@ export function TaskTab({ initialSet = 'wariant2' }: { initialSet?: TaskSet }) {
   const [set, setSet] = useState<TaskSet>(initialSet);
   return (
     <div className="space-y-6">
+      <div
+        role="note"
+        className="flex gap-3 rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm leading-relaxed text-amber-950 dark:border-amber-700/60 dark:bg-amber-950/30 dark:text-amber-100"
+      >
+        <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-600 dark:text-amber-400" aria-hidden="true" />
+        <p>
+          <strong className="font-semibold">Zadania są wyłącznie przykładowe.</strong> Nie ma żadnej
+          gwarancji, że na egzaminie pojawią się właśnie takie zadania. Zakres egzaminu określa
+          sylabus i to do niego trzeba się przygotować.
+        </p>
+      </div>
       <div
         role="tablist"
         aria-label="Zestaw zadań"

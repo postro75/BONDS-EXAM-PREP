@@ -76,7 +76,7 @@ const STUDY_PATH: { tab: TabId; label: string; hint: string }[] = [
   { tab: 'wycena', label: 'Wycena', hint: 'Wycena obligacji' },
   { tab: 'duration', label: 'Duration', hint: 'Duration i wypukłość' },
   { tab: 'floatery', label: 'Floatery', hint: 'Floatery i obligacje zamienne' },
-  { tab: 'zadanie', label: 'Zadanie', hint: 'Zadanie o obligacjach – wariant 2' },
+  { tab: 'zadanie', label: 'Zadania', hint: 'Przykładowe zadania z rozwiązaniami' },
   { tab: 'kalkulator', label: 'Kalkulator', hint: 'Obligacje i stopy terminowe' },
   { tab: 'test', label: 'Test', hint: 'Test egzaminacyjny' },
   { tab: 'fiszki', label: 'Fiszki', hint: 'Definicje i wzory' },
@@ -150,7 +150,7 @@ export function DashboardTab({
         </p>
         <p className="max-w-2xl text-sm leading-relaxed text-slate-600 dark:text-slate-400 sm:text-base">
           Tu widzisz swój postęp i możesz go zapisać do pliku. Materiał prowadzi od podstaw, przez
-          teorię i wzory, po zadanie egzaminacyjne, test i fiszki.
+          teorię i wzory, po przykładowe zadania, test i fiszki.
         </p>
       </div>
 
