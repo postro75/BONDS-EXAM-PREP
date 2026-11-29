@@ -91,7 +91,9 @@ export function parseProgressFile(text: string): ParsedProgressFile {
   }
 
   const p = file.progress as Record<string, unknown>;
+  // Pola, których ta wersja nie zna (np. dodane później), są zachowywane bez zmian.
   const progress: StoredProgress = {
+    ...(p as Partial<StoredProgress>),
     completedTheoryIds: numbers(p.completedTheoryIds),
     knownFlashcardIds: strings(p.knownFlashcardIds),
     reviewFlashcardIds: strings(p.reviewFlashcardIds),
