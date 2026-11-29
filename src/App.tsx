@@ -285,7 +285,21 @@ export default function App() {
             podstawowych podręczników: Frank J. Fabozzi, <em>Rynki obligacji. Analiza i strategie</em>,
             WIG-Press, Warszawa 2000, oraz Krzysztof Jajuga, Teresa Jajuga, <em>Inwestycje. Instrumenty
             finansowe, ryzyko finansowe, inżynieria finansowa</em>, Wydawnictwo Naukowe PWN, Warszawa.
-            Ten materiał służy wyłącznie wsparciu w procesie nauki.
+            Ten materiał służy wyłącznie wsparciu w procesie nauki. Zadania są przykładowe i nie ma
+            gwarancji, że takie pojawią się na egzaminie. Zakres egzaminu określa sylabus.
+          </p>
+          <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+            <strong className="font-semibold text-slate-700 dark:text-slate-300">Masz uwagi?</strong>{' '}
+            Prośba o wszelkie komentarze i uwagi, które mogą pomóc w poprawieniu materiału
+            uzupełniający, np. zauważony błąd, niejasne wyjaśnienie albo brakujący temat.{' '}
+            <a
+              href="https://github.com/postro75/BONDS-EXAM-PREP/issues/new"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-sky-700 underline-offset-2 hover:underline dark:text-sky-400"
+            >
+              Zgłoś uwagę (GitHub)
+            </a>
           </p>
 
           <div className="flex flex-col gap-2 border-t border-slate-100 pt-4 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between dark:border-slate-800/80 dark:text-slate-400">

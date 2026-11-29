@@ -17,7 +17,7 @@ const NAV_TABS: readonly { id: TabId; label: string }[] = [
   { id: 'wycena', label: 'Wycena' },
   { id: 'duration', label: 'Duration' },
   { id: 'floatery', label: 'Floatery' },
-  { id: 'zadanie', label: 'Zadanie' },
+  { id: 'zadanie', label: 'Zadania' },
   { id: 'kalkulator', label: 'Kalkulator' },
   { id: 'test', label: 'Test' },
   { id: 'fiszki', label: 'Fiszki' },
@@ -27,7 +27,7 @@ export function Header({ activeTab, onSelectTab, theme, onToggleTheme }: HeaderP
   const [muted, setMuted] = useSoundMuted();
   return (
     <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur-sm dark:border-slate-800 dark:bg-slate-950/95">
-      <div className="app-container flex h-12 items-center justify-between gap-4 md:h-16 md:gap-8">
+      <div className="app-container flex h-12 items-center justify-between gap-4 md:h-16 md:gap-8 lg:gap-4 xl:gap-8">
         {/* Strefa 1: Jednoelementowy znak słowny */}
         <button
           type="button"
@@ -38,7 +38,7 @@ export function Header({ activeTab, onSelectTab, theme, onToggleTheme }: HeaderP
         </button>
 
         {/* Strefa 2: Zakładki nawigacji (desktop) */}
-        <nav aria-label="Nawigacja główna" className="hidden lg:flex items-center gap-6">
+        <nav aria-label="Nawigacja główna" className="hidden lg:flex items-center gap-4 xl:gap-6">
           {NAV_TABS.map((tab) => {
             const isActive = activeTab === tab.id;
             return (
