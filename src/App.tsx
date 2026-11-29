@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { BasicsTab } from './components/BasicsTab';
 import { AchievementsModal } from './components/AchievementsModal';
 import { AchievementToast } from './components/AchievementToast';
 import { CalculatorTab } from './components/CalculatorTab';
@@ -153,6 +154,8 @@ export default function App() {
       />
 
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6 sm:py-10">
+        {activeTab === 'podstawy' && <BasicsTab onNavigateTab={setActiveTab} />}
+
         {activeTab === 'teoria' && (
           <TheoryTab
             completedTopicIds={progress.completedTheoryIds}

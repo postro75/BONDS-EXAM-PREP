@@ -9,6 +9,7 @@ interface HeaderProps {
 }
 
 const NAV_TABS: readonly { id: TabId; label: string }[] = [
+  { id: 'podstawy', label: 'Podstawy' },
   { id: 'teoria', label: 'Teoria' },
   { id: 'wzory', label: 'Wzory' },
   { id: 'zadanie', label: 'Zadanie' },
