@@ -29,7 +29,8 @@ const INITIAL_PROGRESS: StoredProgress = {
 };
 
 export default function App() {
-  const [activeTab, setActiveTab] = useLocalStorage<TabId>('obligacje_active_tab', 'start');
+  // Strona zawsze otwiera się na zakładce Start (z informacją o zapisie postępu)
+  const [activeTab, setActiveTab] = useState<TabId>('start');
   const [lastExportAt, setLastExportAt] = useLocalStorage<string | null>(
     'obligacje_last_export',
     null
