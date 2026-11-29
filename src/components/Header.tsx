@@ -9,6 +9,7 @@ interface HeaderProps {
 }
 
 const NAV_TABS: readonly { id: TabId; label: string }[] = [
+  { id: 'start', label: 'Start' },
   { id: 'podstawy', label: 'Podstawy' },
   { id: 'teoria', label: 'Teoria' },
   { id: 'wzory', label: 'Wzory' },
@@ -27,7 +28,7 @@ export function Header({ activeTab, onSelectTab, theme, onToggleTheme }: HeaderP
         {/* Strefa 1: Jednoelementowy znak słowny */}
         <button
           type="button"
-          onClick={() => onSelectTab('teoria')}
+          onClick={() => onSelectTab('start')}
           className="text-base font-bold tracking-tight text-slate-900 transition-colors hover:text-sky-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-600 dark:text-slate-100 dark:hover:text-sky-400 whitespace-nowrap shrink-0 sm:text-lg"
         >
           Obligacje

@@ -3,6 +3,7 @@ import { BasicsTab } from './components/BasicsTab';
 import { AchievementsModal } from './components/AchievementsModal';
 import { AchievementToast } from './components/AchievementToast';
 import { CalculatorTab } from './components/CalculatorTab';
+import { DashboardTab } from './components/DashboardTab';
 import { DurationConvexityTab } from './components/DurationConvexityTab';
 import { FlashcardsTab } from './components/FlashcardsTab';
 import { FooterProgress } from './components/FooterProgress';
@@ -28,7 +29,11 @@ const INITIAL_PROGRESS: StoredProgress = {
 };
 
 export default function App() {
-  const [activeTab, setActiveTab] = useLocalStorage<TabId>('obligacje_active_tab', 'teoria');
+  const [activeTab, setActiveTab] = useLocalStorage<TabId>('obligacje_active_tab', 'start');
+  const [lastExportAt, setLastExportAt] = useLocalStorage<string | null>(
+    'obligacje_last_export',
+    null
+  );
   const [theme, setTheme] = useLocalStorage<ThemeMode>('obligacje_theme', 'light');
   const [progress, setProgress] = useLocalStorage<StoredProgress>(
     'obligacje_progress_v1',
@@ -137,6 +142,11 @@ export default function App() {
     }));
   };
 
+  const handleImportProgress = (imported: StoredProgress) => {
+    setProgress(imported);
+    setToastAchievement(null);
+  };
+
   const handleResetAllProgress = () => {
     setProgress(INITIAL_PROGRESS);
     setToastAchievement(null);
@@ -156,6 +166,22 @@ export default function App() {
       />
 
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6 sm:py-10">
+        {activeTab === 'start' && (
+          <DashboardTab
+            progress={progress}
+            badgesDone={unlockedBadgesCount}
+            badgesTotal={achievements.length}
+            lastExportAt={lastExportAt}
+            onExported={setLastExportAt}
+            onImportProgress={handleImportProgress}
+            onNavigateTab={(tab) => {
+              setActiveTab(tab);
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            onOpenAchievements={() => setAchievementsOpen(true)}
+          />
+        )}
+
         {activeTab === 'podstawy' && <BasicsTab onNavigateTab={setActiveTab} />}
 
         {activeTab === 'teoria' && (
