@@ -15,6 +15,7 @@ const NAV_TABS: readonly { id: TabId; label: string }[] = [
   { id: 'kalkulator', label: 'Kalkulator' },
   { id: 'test', label: 'Test' },
   { id: 'fiszki', label: 'Fiszki' },
+  { id: 'wycena', label: 'Wycena' },
 ];
 
 export function Header({ activeTab, onSelectTab, theme, onToggleTheme }: HeaderProps) {

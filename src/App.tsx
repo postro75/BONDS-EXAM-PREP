@@ -9,6 +9,7 @@ import { Header } from './components/Header';
 import { QuizTab } from './components/QuizTab';
 import { TaskTab } from './components/TaskTab';
 import { TheoryTab } from './components/TheoryTab';
+import { ValuationTab } from './components/ValuationTab';
 import { EvaluatedAchievement, evaluateAchievements } from './data/achievements';
 import { FLASHCARDS } from './data/flashcards';
 import { THEORY_TOPICS } from './data/theory';
@@ -166,6 +167,8 @@ export default function App() {
         {activeTab === 'zadanie' && <TaskTab />}
 
         {activeTab === 'kalkulator' && <CalculatorTab />}
+
+        {activeTab === 'wycena' && <ValuationTab />}
 
         {activeTab === 'test' && (
           <QuizTab
