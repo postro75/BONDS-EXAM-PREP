@@ -395,6 +395,72 @@ export const DC_SECTIONS: readonly DcSection[] = [
       { tex: 'D_{FW}', desc: 'duration Fishera–Weila, liczone ze stóp spot zamiast jednej rentowności' },
     ],
   },
+  {
+    id: 'immunization',
+    title: 'Immunizacja: barbell vs bullet',
+    subtitle: 'Warunki Redingtona, rozproszenie przepływów M², rebalansowanie',
+    description: [
+      'Immunizacja chroni wartość portfela w horyzoncie przed jednorazową, równoległą zmianą stóp. Gdy stopy rosną, cena obligacji spada (ryzyko cenowe), ale kupony reinwestujemy drożej (ryzyko reinwestycji). Przy duration równym horyzontowi oba efekty się znoszą.',
+      'Bullet to portfel z przepływami skupionymi blisko horyzontu, np. zerokupon zapadający w dniu zobowiązania. Barbell ma to samo duration, ale przepływy rozdzielone na krótki i długi koniec krzywej, np. zerokupony 2- i 20-letnie przy horyzoncie 10 lat.',
+      'Przy równoległym przesunięciu krzywej barbell wygrywa: ma większą wypukłość, więc po każdej zmianie stóp zostaje nadwyżka. Przy zmianie nachylenia jest odwrotnie. Gdy krzywa staje się bardziej stroma (krótkie stopy spadają, długie rosną), barbell nie pokrywa zobowiązania. Wyższa wypukłość barbella pomaga tylko przy ruchach równoległych.',
+      'Ryzyko immunizacji mierzy M², czyli rozproszenie przepływów wokół horyzontu (Fong i Vasicek, 1984). Spośród portfeli spełniających warunki PV i duration najbezpieczniejszy jest ten o najmniejszym M². Bullet ma M² bliskie zera.',
+      'Immunizacja nie jest jednorazowa. Duration zmienia się wraz ze stopami i upływem czasu (dla obligacji kuponowych maleje wolniej niż horyzont), więc portfel trzeba okresowo rebalansować. Częstsze rebalansowanie zmniejsza ryzyko, ale zwiększa koszty transakcyjne.',
+    ],
+    formulas: [
+      {
+        label: 'Warunki immunizacji (Redington)',
+        tex: 'PV_A = PV_L, \\qquad D_A = D_L = H, \\qquad C_A \\ge C_L',
+        note: 'Dla jednego zobowiązania płatnego w H jego duration równa się H. Trzeci warunek sprawia, że przy małej, równoległej zmianie stóp nadwyżka nie spada poniżej zera.',
+      },
+      {
+        label: 'Wagi barbella z dwóch zerokuponów (t₁ < H < t₂)',
+        tex: 'w_2 = \\dfrac{H - t_1}{t_2 - t_1}, \\qquad w_1 = 1 - w_2',
+        note: 'Np. H = 10, t₁ = 2, t₂ = 20: w₂ = 8/18 = 44,44%, w₁ = 55,56% wartości bieżącej portfela.',
+      },
+      {
+        label: 'Rozproszenie przepływów',
+        tex: 'M^2 = \\sum_{t} w_t \\, (t - H)^2',
+        note: 'Barbell z przykładu: M² = 0,5556·(2 − 10)² + 0,4444·(20 − 10)² = 80. Bullet (zerokupon 10-letni): M² = 0.',
+      },
+      {
+        label: 'Wypukłość zerokuponu i portfela',
+        tex: 'C_t = \\dfrac{t\\,(t+1)}{(1+y)^2}, \\qquad C_p = \\sum_i w_i \\, C_i',
+        note: 'Przy y = 6%: bullet C = 110/1,1236 = 97,90; barbell C = 0,5556·5,34 + 0,4444·373,80 = 169,10.',
+      },
+    ],
+    symbols: [
+      { tex: 'PV_A,\\;PV_L', desc: 'wartość bieżąca aktywów i zobowiązania' },
+      { tex: 'D_A,\\;D_L', desc: 'duration Macaulaya aktywów i zobowiązania' },
+      { tex: 'C_A,\\;C_L', desc: 'wypukłość aktywów i zobowiązania' },
+      { tex: 'H', desc: 'horyzont inwestycji, czyli termin płatności zobowiązania' },
+      { tex: 'w_t', desc: 'udział wartości bieżącej przepływu z chwili t w wartości portfela' },
+      { tex: 'M^2', desc: 'miara rozproszenia przepływów wokół horyzontu (ryzyko immunizacji)' },
+    ],
+    example: {
+      title: 'Przykład własny: zobowiązanie 1 000 000 zł za 10 lat, krzywa płaska 6%',
+      steps: [
+        {
+          text: 'PV zobowiązania i nominały zerokuponów potrzebne w obu wariantach:',
+          tex: 'PV_L = \\dfrac{1\\,000\\,000}{1{,}06^{10}} = 558\\,394{,}78 \\text{ zł}; \\qquad \\text{barbell: } N_2 = 348\\,562{,}43, \\;\\; N_{20} = 795\\,932{,}31',
+        },
+        {
+          text: 'Porównanie portfeli o tym samym duration (10 lat):',
+          tex: '\\begin{array}{l|c|c} & \\text{Bullet} & \\text{Barbell} \\\\ \\hline \\text{Skład} & \\text{zerokupon 10 l.} & 55{,}56\\%\\text{ w 2 l.} + 44{,}44\\%\\text{ w 20 l.} \\\\ D_{Mac} & 10 & 10 \\\\ C & 97{,}90 & 169{,}10 \\\\ M^2 & 0 & 80 \\end{array}',
+        },
+        {
+          text: 'Wartość w horyzoncie (t = 10) po natychmiastowym, równoległym przesunięciu krzywej:',
+          tex: '\\begin{array}{c|c|c|c} \\text{Szok} & \\text{Bullet} & \\text{Barbell} & \\text{Nadwyżka} \\\\ \\hline -300\\text{ p.b.} & 1\\,000\\,000 & 1\\,033\\,797 & +33\\,797 \\\\ -100\\text{ p.b.} & 1\\,000\\,000 & 1\\,003\\,619 & +3\\,619 \\\\ +100\\text{ p.b.} & 1\\,000\\,000 & 1\\,003\\,507 & +3\\,507 \\\\ +300\\text{ p.b.} & 1\\,000\\,000 & 1\\,030\\,743 & +30\\,743 \\end{array}',
+        },
+        {
+          text: 'Zmiana nachylenia (stopa 10-letnia bez zmian): PV barbella wobec PV zobowiązania 558 395 zł.',
+          tex: '\\begin{array}{l|c|c} \\text{Scenariusz} & PV_{\\text{barbell}} & \\text{Nadwyżka} \\\\ \\hline \\text{wystromienie: 2 l. } -100, \\text{ 20 l. } +100 & 521\\,840 & -36\\,554 \\\\ \\text{spłaszczenie: 2 l. } +100, \\text{ 20 l. } -100 & 604\\,426 & +46\\,032 \\end{array}',
+        },
+        {
+          text: 'Rebalansowanie: po wzroście stóp o 100 p.b. udział zerokuponu 20-letniego spada z 44,4% do 40,3%, a duration portfela z 10 do 9,26 roku, choć horyzont się nie zmienił. Po spadku o 100 p.b. udział rośnie do 48,7%, a duration do 10,76. W obu przypadkach trzeba przywrócić wagi.',
+        },
+      ],
+    },
+  },
 ];
 
 export const DC_SUMMARY_ROWS: readonly { measure: string; tex: string; value: string }[] = [

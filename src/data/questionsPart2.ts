@@ -1,8 +1,9 @@
 import { RawQuizQuestion } from '../types';
 
 /**
- * Pula 30 pytań do części: Podstawy, Wycena, Duration i wypukłość (20 obliczeniowych, 10 teoretycznych).
- * Identyfikatory 101–130, aby nie kolidowały z pulą zadania (1–30).
+ * Pula 36 pytań do części: Podstawy, Wycena, Duration i wypukłość (23 obliczeniowe, 13 teoretycznych).
+ * Pytania 131–136 (immunizacja: barbell vs bullet) są własne, nie pochodzą z egzaminów KNF.
+ * Identyfikatory 101–136, aby nie kolidowały z pulą zadania (1–30).
  * Wszystkie wyniki przeliczone numerycznie. Konwencja: ΔP/P ≈ −D_Mod·Δy + ½·C·(Δy)².
  */
 export const QUIZ_QUESTIONS_PART2: readonly RawQuizQuestion[] = [
@@ -345,5 +346,80 @@ export const QUIZ_QUESTIONS_PART2: readonly RawQuizQuestion[] = [
     poprawna: 0,
     wyjasnienie:
       'Gdy D_Mac portfela = horyzont, ryzyko cenowe i ryzyko reinwestycji kuponów wzajemnie się znoszą. Wymaga rebalansowania, bo duration zmienia się z upływem czasu i ze zmianą stóp.',
+  },
+  {
+    id: 131,
+    typ: 'teoria',
+    temat: 'Immunizacja',
+    pytanie: 'Dwa portfele mają tę samą wartość bieżącą i to samo duration równe horyzontowi zobowiązania: bullet (zerokupon zapadający w horyzoncie) i barbell (zerokupony krótki i długi). Który ma większą wypukłość?',
+    odpowiedzi: [
+      'Bullet, bo jego przepływ leży dokładnie w horyzoncie',
+      'Barbell, bo jego przepływy są bardziej rozproszone w czasie',
+      'Oba mają taką samą wypukłość, bo mają równe duration',
+      'Zależy to wyłącznie od poziomu stóp procentowych',
+    ],
+    poprawna: 1,
+    wyjasnienie:
+      'Przy tym samym duration wypukłość rośnie z rozproszeniem przepływów. Np. przy H = 10 i y = 6%: bullet C = 97,90, barbell 2 + 20 lat C = 169,10. Dlatego barbell zyskuje przy równoległych przesunięciach krzywej.',
+  },
+  {
+    id: 132,
+    typ: 'obliczeniowe',
+    temat: 'Immunizacja',
+    pytanie: 'Zobowiązanie przypada za 10 lat. Portfel ma się składać z zerokuponów 2- i 20-letnich i mieć duration 10 lat. Jaki udział (w wartości bieżącej) powinien mieć zerokupon 20-letni?',
+    odpowiedzi: ['50,00%', '55,56%', '44,44%', '40,00%'],
+    poprawna: 2,
+    wyjasnienie:
+      'w₂₀ = (H − t₁)/(t₂ − t₁) = (10 − 2)/(20 − 2) = 8/18 = 44,44%. Kontrola: 0,5556·2 + 0,4444·20 = 10. 55,56% to udział zerokuponu 2-letniego.',
+  },
+  {
+    id: 133,
+    typ: 'obliczeniowe',
+    temat: 'Immunizacja',
+    pytanie: 'Portfel ma 55,56% wartości w zerokuponie 2-letnim i 44,44% w 20-letnim, horyzont H = 10 lat. Ile wynosi miara rozproszenia M² = Σ wₜ(t − H)²?',
+    odpowiedzi: ['0', '10', '64', '80'],
+    poprawna: 3,
+    wyjasnienie:
+      'M² = 0,5556·(2 − 10)² + 0,4444·(20 − 10)² = 0,5556·64 + 0,4444·100 = 35,56 + 44,44 = 80. Bullet (zerokupon 10-letni) ma M² = 0, więc niesie najmniejsze ryzyko immunizacji.',
+  },
+  {
+    id: 134,
+    typ: 'teoria',
+    temat: 'Immunizacja',
+    pytanie: 'Portfel immunizowany w strukturze barbell (zerokupony 2- i 20-letnie, horyzont 10 lat). Krzywa staje się bardziej stroma: stopa 2-letnia spada, 20-letnia rośnie, 10-letnia bez zmian. Co się dzieje?',
+    odpowiedzi: [
+      'Wartość barbella spada poniżej wartości zobowiązania (niedobór)',
+      'Barbell zyskuje dzięki większej wypukłości',
+      'Nic, bo duration portfela nadal równa się horyzontowi',
+      'Zyskuje tylko część krótka, a wynik netto zawsze wynosi zero',
+    ],
+    poprawna: 0,
+    wyjasnienie:
+      'Większa wypukłość pomaga tylko przy przesunięciu równoległym. Przy wystromieniu długi koniec traci więcej, niż zyskuje krótki. W przykładzie z zakładki Duration (±100 p.b.) PV barbella to 521 840 zł wobec 558 395 zł zobowiązania. Bullet byłby na to odporny.',
+  },
+  {
+    id: 135,
+    typ: 'teoria',
+    temat: 'Immunizacja',
+    pytanie: 'Dlaczego portfel immunizowany trzeba okresowo rebalansować?',
+    odpowiedzi: [
+      'Bo wypukłość portfela z czasem staje się ujemna',
+      'Bo po zmianie stóp i z upływem czasu duration portfela przestaje równać się pozostałemu horyzontowi',
+      'Bo przepisy wymagają zmiany składu portfela co roku',
+      'Bo wartość bieżąca zobowiązania jest stała',
+    ],
+    poprawna: 1,
+    wyjasnienie:
+      'Duration zależy od poziomu stóp i maleje wolniej niż horyzont (dla obligacji kuponowych). Np. barbell 2 + 20 lat po wzroście stóp o 100 p.b. ma duration 9,26 zamiast 10. Częstsze rebalansowanie to mniejsze ryzyko, ale wyższe koszty.',
+  },
+  {
+    id: 136,
+    typ: 'obliczeniowe',
+    temat: 'Immunizacja',
+    pytanie: 'Krzywa płaska 5%. Dostępne są: 4-letnia obligacja z kuponem 5% rocznie (D_Mac = 3,7232) i 1-roczny bon (D = 1). Jaki udział obligacji w wartości portfela zapewnia immunizację zobowiązania płatnego za 2 lata?',
+    odpowiedzi: ['36,72%', '50,00%', '73,44%', '63,28%'],
+    poprawna: 0,
+    wyjasnienie:
+      'w·3,7232 + (1 − w)·1 = 2, więc w = (2 − 1)/(3,7232 − 1) = 36,72%. 73,44% to udział dla horyzontu 3 lat (wariant z egzaminu KNF z 21.05.2017), a 63,28% to udział bonów.',
   },
 ];

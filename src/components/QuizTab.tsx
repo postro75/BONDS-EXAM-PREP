@@ -57,7 +57,7 @@ const QUIZ_POOLS: Record<QuizPool, { label: string; short: string; questions: re
 const POOL_IDS: readonly QuizPool[] = ['wariant2', 'czesc2'];
 
 function formatModeLabel(mode: QuizMode): string {
-  if (mode === 'all') return 'Cały test (30 pytań)';
+  if (mode === 'all') return 'Cały test';
   if (mode === 'random10') return 'Losowe 10';
   return 'Powtórka błędnych';
 }
@@ -341,7 +341,7 @@ export function QuizTab({
                 }`}
               >
                 <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">
-                  Cały test (30 pytań)
+                  Cały test ({poolQuestions.length} pytań)
                 </p>
                 <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">
                   Wszystkie {poolQuestions.length} pytań z wybranej puli. Z limitem czasu: 45 minut.
