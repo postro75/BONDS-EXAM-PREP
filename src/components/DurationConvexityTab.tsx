@@ -8,13 +8,21 @@ import {
 } from '../data/durationConvexity';
 import { MathTex } from './MathTex';
 
-function SectionCard({ section, index }: { section: DcSection; index: number }) {
+export function SectionCard({
+  section,
+  index,
+  anchorPrefix = 'dc',
+}: {
+  section: DcSection;
+  index: number;
+  anchorPrefix?: string;
+}) {
   const [showExample, setShowExample] = useState(true);
 
   return (
     <section
-      id={`dc-${section.id}`}
-      aria-labelledby={`dc-heading-${section.id}`}
+      id={`${anchorPrefix}-${section.id}`}
+      aria-labelledby={`${anchorPrefix}-heading-${section.id}`}
       className="scroll-mt-28 rounded-xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900"
     >
       <div className="mb-4 space-y-1 border-b border-slate-100 pb-3.5 dark:border-slate-800">
@@ -22,7 +30,7 @@ function SectionCard({ section, index }: { section: DcSection; index: number }) 
           Sekcja {index + 1}
         </p>
         <h2
-          id={`dc-heading-${section.id}`}
+          id={`${anchorPrefix}-heading-${section.id}`}
           className="text-lg font-semibold text-slate-900 dark:text-slate-100 sm:text-xl"
         >
           {section.title}

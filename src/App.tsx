@@ -5,12 +5,15 @@ import { AchievementToast } from './components/AchievementToast';
 import { CalculatorTab } from './components/CalculatorTab';
 import { DashboardTab } from './components/DashboardTab';
 import { DurationConvexityTab } from './components/DurationConvexityTab';
+import { FloatersTab } from './components/FloatersTab';
 import { FlashcardsTab } from './components/FlashcardsTab';
 import { FooterProgress } from './components/FooterProgress';
 import { FormulasTab } from './components/FormulasTab';
 import { Header } from './components/Header';
 import { QuizTab } from './components/QuizTab';
+import { QUIZ_QUESTIONS } from './data/questions';
 import { QUIZ_QUESTIONS_PART2 } from './data/questionsPart2';
+import { QUIZ_QUESTIONS_FLOATERS } from './data/questionsFloaters';
 import { TaskTab } from './components/TaskTab';
 import { TheoryTab } from './components/TheoryTab';
 import { ValuationTab } from './components/ValuationTab';
@@ -19,9 +22,13 @@ import { FLASHCARDS } from './data/flashcards';
 import { THEORY_TOPICS } from './data/theory';
 import { useLocalStorage } from './hooks/useLocalStorage';
 import { preloadSounds } from './utils/sounds';
-import { QuizHistoryEntry, StoredProgress, TabId, ThemeMode } from './types';
+import { QuizHistoryEntry, QuizPool, StoredProgress, TabId, ThemeMode } from './types';
 
-const PART2_IDS = new Set(QUIZ_QUESTIONS_PART2.map((q) => q.id));
+const POOL_QUESTION_IDS: Record<QuizPool, Set<number>> = {
+  wariant2: new Set(QUIZ_QUESTIONS.map((q) => q.id)),
+  czesc2: new Set(QUIZ_QUESTIONS_PART2.map((q) => q.id)),
+  floatery: new Set(QUIZ_QUESTIONS_FLOATERS.map((q) => q.id)),
+};
 
 const INITIAL_PROGRESS: StoredProgress = {
   completedTheoryIds: [],
@@ -35,6 +42,8 @@ const INITIAL_PROGRESS: StoredProgress = {
 export default function App() {
   // Strona zawsze otwiera się na zakładce Start (z informacją o zapisie postępu)
   const [activeTab, setActiveTab] = useState<TabId>('start');
+  // Po przejściu z zakładki Floatery: Zadanie, Test i Fiszki otwierają się na części o floaterach
+  const [floaterFocus, setFloaterFocus] = useState(false);
   const [lastExportAt, setLastExportAt] = useLocalStorage<string | null>(
     'obligacje_last_export',
     null
@@ -112,10 +121,10 @@ export default function App() {
     setProgress((prev) => ({
       ...prev,
       quizHistory: [entry, ...prev.quizHistory].slice(0, 30),
-      // Błędne pytania drugiej puli zostają zachowane (każda pula ma własną listę do powtórki)
+      // Błędne pytania pozostałych pul zostają zachowane (każda pula ma własną listę do powtórki)
       lastWrongQuestionIds: [
         ...prev.lastWrongQuestionIds.filter(
-          (id) => PART2_IDS.has(id) !== (entry.pool === 'czesc2')
+          (id) => !POOL_QUESTION_IDS[entry.pool ?? 'wariant2'].has(id)
         ),
         ...wrongIds,
       ],
@@ -174,6 +183,7 @@ export default function App() {
       <Header
         activeTab={activeTab}
         onSelectTab={(tab) => {
+          setFloaterFocus(false);
           setActiveTab(tab);
           window.scrollTo({ top: 0, behavior: 'smooth' });
         }}
@@ -212,7 +222,17 @@ export default function App() {
 
         {activeTab === 'duration' && <DurationConvexityTab />}
 
-        {activeTab === 'zadanie' && <TaskTab />}
+        {activeTab === 'floatery' && (
+          <FloatersTab
+            onOpenFloaterPractice={(tab) => {
+              setFloaterFocus(true);
+              setActiveTab(tab);
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+          />
+        )}
+
+        {activeTab === 'zadanie' && <TaskTab initialSet={floaterFocus ? 'floatery' : undefined} />}
 
         {activeTab === 'kalkulator' && <CalculatorTab />}
 
@@ -224,6 +244,7 @@ export default function App() {
             lastWrongQuestionIds={progress.lastWrongQuestionIds}
             onFinishQuiz={handleFinishQuiz}
             onClearQuizHistory={handleClearQuizHistory}
+            initialPool={floaterFocus ? 'floatery' : undefined}
           />
         )}
 
@@ -234,6 +255,7 @@ export default function App() {
             onMarkKnown={handleMarkFlashcardKnown}
             onMarkReview={handleMarkFlashcardReview}
             onResetFlashcards={handleResetFlashcards}
+            initialFilter={floaterFocus ? 'floatery' : undefined}
           />
         )}
       </main>

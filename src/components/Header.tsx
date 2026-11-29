@@ -16,6 +16,7 @@ const NAV_TABS: readonly { id: TabId; label: string }[] = [
   { id: 'wzory', label: 'Wzory' },
   { id: 'wycena', label: 'Wycena' },
   { id: 'duration', label: 'Duration' },
+  { id: 'floatery', label: 'Floatery' },
   { id: 'zadanie', label: 'Zadanie' },
   { id: 'kalkulator', label: 'Kalkulator' },
   { id: 'test', label: 'Test' },

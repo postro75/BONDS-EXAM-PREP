@@ -3,6 +3,7 @@ import { CheckCircle2, Eye, EyeOff } from 'lucide-react';
 import { MathTex } from './MathTex';
 import { PracticeSet } from './PracticeSet';
 import { KNF_EXERCISES, KNF_SECTIONS } from '../data/knfSet';
+import { FLOATER_EXERCISES, FLOATER_SECTIONS } from '../data/floatersSet';
 
 type SubpartKey = '4.1' | '4.2' | '4.3' | '4.4';
 
@@ -531,16 +532,17 @@ function Variant2Task() {
   );
 }
 
-type TaskSet = 'wariant2' | 'czesc2' | 'knf';
+export type TaskSet = 'wariant2' | 'czesc2' | 'knf' | 'floatery';
 
 const TASK_SETS: readonly { id: TaskSet; label: string }[] = [
   { id: 'wariant2', label: 'Zadanie – wariant 2' },
   { id: 'czesc2', label: 'Podstawy · Wycena · Duration' },
   { id: 'knf', label: 'Zadania KNF' },
+  { id: 'floatery', label: 'Floatery' },
 ];
 
-export function TaskTab() {
-  const [set, setSet] = useState<TaskSet>('wariant2');
+export function TaskTab({ initialSet = 'wariant2' }: { initialSet?: TaskSet }) {
+  const [set, setSet] = useState<TaskSet>(initialSet);
   return (
     <div className="space-y-6">
       <div
@@ -574,6 +576,15 @@ export function TaskTab() {
           eyebrow={`Egzamin na doradcę inwestycyjnego · ${KNF_EXERCISES.length} zadań`}
           heading="Zadania KNF: immunizacja i duration"
           intro="Zadania z arkuszy KNF na doradcę inwestycyjnego, opisane własnymi słowami (pełna treść jest w PDF pod linkiem przy zadaniu). KNF nie publikuje kluczy odpowiedzi, więc rozwiązania są własne i przeliczone numerycznie. Przejrzane arkusze: II etap 2016–2026 (bez 2019-12, 2020 i 2021) oraz I etap z 29.03.2026."
+        />
+      )}
+      {set === 'floatery' && (
+        <PracticeSet
+          exercises={FLOATER_EXERCISES}
+          sections={FLOATER_SECTIONS}
+          eyebrow={`Floatery i obligacje zamienne · ${FLOATER_EXERCISES.length} zadań`}
+          heading="Floatery: wycena, ryzyko i obligacje zamienne"
+          intro="Trzy zadania z egzaminów KNF na doradcę inwestycyjnego (opisane własnymi słowami, pełna treść w PDF pod linkiem) i pięć zadań własnych. KNF nie publikuje kluczy odpowiedzi, więc rozwiązania są własne i przeliczone numerycznie. Teoria jest w zakładce Floatery."
         />
       )}
     </div>
