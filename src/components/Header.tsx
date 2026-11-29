@@ -9,8 +9,11 @@ interface HeaderProps {
 }
 
 const NAV_TABS: readonly { id: TabId; label: string }[] = [
+  { id: 'podstawy', label: 'Podstawy' },
   { id: 'teoria', label: 'Teoria' },
   { id: 'wzory', label: 'Wzory' },
+  { id: 'wycena', label: 'Wycena' },
+  { id: 'duration', label: 'Duration' },
   { id: 'zadanie', label: 'Zadanie' },
   { id: 'kalkulator', label: 'Kalkulator' },
   { id: 'test', label: 'Test' },
@@ -31,7 +34,7 @@ export function Header({ activeTab, onSelectTab, theme, onToggleTheme }: HeaderP
         </button>
 
         {/* Strefa 2: Zakładki nawigacji (desktop) */}
-        <nav aria-label="Nawigacja główna" className="hidden md:flex items-center gap-6">
+        <nav aria-label="Nawigacja główna" className="hidden lg:flex items-center gap-6">
           {NAV_TABS.map((tab) => {
             const isActive = activeTab === tab.id;
             return (
@@ -84,7 +87,7 @@ export function Header({ activeTab, onSelectTab, theme, onToggleTheme }: HeaderP
       {/* Przewijany pasek zakładek dla telefonów */}
       <nav
         aria-label="Nawigacja mobilna"
-        className="flex md:hidden items-center justify-between gap-0.5 overflow-x-auto border-t border-slate-200 px-2 no-scrollbar dark:border-slate-800"
+        className="flex lg:hidden items-center justify-between gap-0.5 overflow-x-auto border-t border-slate-200 px-2 no-scrollbar dark:border-slate-800"
       >
         {NAV_TABS.map((tab) => {
           const isActive = activeTab === tab.id;

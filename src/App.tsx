@@ -1,7 +1,9 @@
 import { useEffect, useMemo, useState } from 'react';
+import { BasicsTab } from './components/BasicsTab';
 import { AchievementsModal } from './components/AchievementsModal';
 import { AchievementToast } from './components/AchievementToast';
 import { CalculatorTab } from './components/CalculatorTab';
+import { DurationConvexityTab } from './components/DurationConvexityTab';
 import { FlashcardsTab } from './components/FlashcardsTab';
 import { FooterProgress } from './components/FooterProgress';
 import { FormulasTab } from './components/FormulasTab';
@@ -9,6 +11,7 @@ import { Header } from './components/Header';
 import { QuizTab } from './components/QuizTab';
 import { TaskTab } from './components/TaskTab';
 import { TheoryTab } from './components/TheoryTab';
+import { ValuationTab } from './components/ValuationTab';
 import { EvaluatedAchievement, evaluateAchievements } from './data/achievements';
 import { FLASHCARDS } from './data/flashcards';
 import { THEORY_TOPICS } from './data/theory';
@@ -153,6 +156,8 @@ export default function App() {
       />
 
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6 sm:py-10">
+        {activeTab === 'podstawy' && <BasicsTab onNavigateTab={setActiveTab} />}
+
         {activeTab === 'teoria' && (
           <TheoryTab
             completedTopicIds={progress.completedTheoryIds}
@@ -163,9 +168,13 @@ export default function App() {
 
         {activeTab === 'wzory' && <FormulasTab />}
 
+        {activeTab === 'duration' && <DurationConvexityTab />}
+
         {activeTab === 'zadanie' && <TaskTab />}
 
         {activeTab === 'kalkulator' && <CalculatorTab />}
+
+        {activeTab === 'wycena' && <ValuationTab />}
 
         {activeTab === 'test' && (
           <QuizTab
