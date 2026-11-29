@@ -3,6 +3,7 @@ import { BasicsTab } from './components/BasicsTab';
 import { AchievementsModal } from './components/AchievementsModal';
 import { AchievementToast } from './components/AchievementToast';
 import { CalculatorTab } from './components/CalculatorTab';
+import { DurationConvexityTab } from './components/DurationConvexityTab';
 import { FlashcardsTab } from './components/FlashcardsTab';
 import { FooterProgress } from './components/FooterProgress';
 import { FormulasTab } from './components/FormulasTab';
@@ -166,6 +167,8 @@ export default function App() {
         )}
 
         {activeTab === 'wzory' && <FormulasTab />}
+
+        {activeTab === 'duration' && <DurationConvexityTab />}
 
         {activeTab === 'zadanie' && <TaskTab />}
 
