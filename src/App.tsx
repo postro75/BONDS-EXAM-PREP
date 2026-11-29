@@ -262,7 +262,8 @@ export default function App() {
 
       <footer className="border-t border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950">
         <div className="app-container space-y-4 py-6">
-          <FooterProgress
+          {activeTab !== 'start' && (
+            <FooterProgress
             theoryDone={progress.completedTheoryIds.length}
             theoryTotal={THEORY_TOPICS.length}
             flashcardsDone={progress.knownFlashcardIds.length}
@@ -275,6 +276,7 @@ export default function App() {
             }}
             onOpenAchievements={() => setAchievementsOpen(true)}
           />
+          )}
 
           <p
             role="note"
