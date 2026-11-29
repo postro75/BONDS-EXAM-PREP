@@ -13,7 +13,7 @@ import { QUIZ_QUESTIONS_FLOATERS } from '../data/questionsFloaters';
 import { QuizHistoryEntry, QuizPool, RawQuizQuestion } from '../types';
 import { formatPl, shuffleArray } from '../utils/format';
 import { RichMathText } from './RichMathText';
-import { playSound } from '../utils/sounds';
+import { celebrate } from '../utils/sounds';
 
 interface QuizTabProps {
   quizHistory: QuizHistoryEntry[];
@@ -190,7 +190,7 @@ export function QuizTab({
         durationSeconds,
       };
 
-      if (passed) playSound('fanfare');
+      if (passed) celebrate('passed');
       onFinishQuiz(entry, wrongIds);
       setStage('summary');
     },
@@ -215,7 +215,7 @@ export function QuizTab({
   const handleSubmitAnswer = () => {
     if (selectedOption === null || !currentQuestion || isSubmitted) return;
     const isCorrect = selectedOption === currentQuestion.correctIndex;
-    if (isCorrect) playSound('applause');
+    celebrate(isCorrect ? 'correct' : 'wrong');
     setRecorded((prev) => [
       ...prev,
       {

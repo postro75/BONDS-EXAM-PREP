@@ -1,7 +1,7 @@
 // Jednorazowe generowanie efektów dźwiękowych przez ElevenLabs (Text to Sound Effects).
 // Uruchomienie: ELEVENLABS_API_KEY=... node scripts/generate-sounds.mjs
 // Klucz jest czytany tylko ze zmiennej środowiskowej i nigdy nie trafia do kodu strony.
-// Wynikowe pliki MP3 zapisywane są w public/sounds/ i commitowane do repozytorium.
+// Wynikowe pliki zapisywane są jako public/sounds/<nazwa>-elevenlabs.mp3 (nie nadpisują nagrań CC0).
 import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -47,7 +47,7 @@ for (const sound of SOUNDS) {
     process.exit(1);
   }
   const buf = Buffer.from(await res.arrayBuffer());
-  const file = path.join(OUT_DIR, `${sound.name}.mp3`);
+  const file = path.join(OUT_DIR, `${sound.name}-elevenlabs.mp3`);
   await writeFile(file, buf);
   console.log(`${sound.name}: zapisano ${file} (${buf.length} B, koszt: ${res.headers.get('character-cost') ?? '?'})`);
 }

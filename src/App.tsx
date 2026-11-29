@@ -22,6 +22,7 @@ import { FLASHCARDS } from './data/flashcards';
 import { THEORY_TOPICS } from './data/theory';
 import { useLocalStorage } from './hooks/useLocalStorage';
 import { preloadSounds } from './utils/sounds';
+import { ReactionPopup } from './components/ReactionPopup';
 import { QuizHistoryEntry, QuizPool, StoredProgress, TabId, ThemeMode } from './types';
 
 const POOL_QUESTION_IDS: Record<QuizPool, Set<number>> = {
@@ -180,6 +181,7 @@ export default function App() {
 
   return (
     <div className="flex min-h-screen flex-col overflow-x-clip bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+      <ReactionPopup />
       <Header
         activeTab={activeTab}
         onSelectTab={(tab) => {

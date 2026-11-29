@@ -173,3 +173,32 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+
+/* Wyskakujące reakcje po odpowiedzi (ReactionPopup) */
+@keyframes reaction-pop {
+  0% { opacity: 0; transform: translateY(-12px) scale(0.85); }
+  12% { opacity: 1; transform: translateY(0) scale(1.05); }
+  20% { transform: scale(1); }
+  85% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-6px); }
+}
+@keyframes reaction-bounce {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  25% { transform: translateY(-8px) rotate(-10deg); }
+  50% { transform: translateY(0) rotate(8deg); }
+  75% { transform: translateY(-4px) rotate(-4deg); }
+}
+@keyframes reaction-shake {
+  0%, 100% { transform: translateX(0) rotate(0); }
+  20% { transform: translateX(-5px) rotate(-8deg); }
+  40% { transform: translateX(5px) rotate(8deg); }
+  60% { transform: translateX(-4px) rotate(-5deg); }
+  80% { transform: translateX(3px) rotate(3deg); }
+}
+.reaction-pop { animation: reaction-pop 1.5s ease-out forwards; }
+.reaction-bounce { display: inline-block; animation: reaction-bounce 0.7s ease-in-out 2; }
+.reaction-shake { display: inline-block; animation: reaction-shake 0.5s ease-in-out 2; }
+@media (prefers-reduced-motion: reduce) {
+  .reaction-pop { animation: none; }
+  .reaction-bounce, .reaction-shake { animation: none; }
+}
