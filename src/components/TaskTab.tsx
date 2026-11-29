@@ -551,9 +551,8 @@ export function TaskTab({ initialSet = 'wariant2' }: { initialSet?: TaskSet }) {
       >
         <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-600 dark:text-amber-400" aria-hidden="true" />
         <p>
-          <strong className="font-semibold">Zadania są wyłącznie przykładowe.</strong> Nie ma żadnej
-          gwarancji, że na egzaminie pojawią się właśnie takie zadania. Zakres egzaminu określa
-          sylabus i to do niego trzeba się przygotować.
+          <strong className="font-semibold">Zadania mają charakter przykładowy.</strong> Zakres
+          egzaminu określa sylabus i to do niego należy się przygotować.
         </p>
       </div>
       <div

@@ -289,8 +289,8 @@ export default function App() {
             podstawowych podręczników: Frank J. Fabozzi, <em>Rynki obligacji. Analiza i strategie</em>,
             WIG-Press, Warszawa 2000, oraz Krzysztof Jajuga, Teresa Jajuga, <em>Inwestycje. Instrumenty
             finansowe, ryzyko finansowe, inżynieria finansowa</em>, Wydawnictwo Naukowe PWN, Warszawa.
-            Ten materiał służy wyłącznie wsparciu w procesie nauki. Zadania są przykładowe i nie ma
-            gwarancji, że takie pojawią się na egzaminie. Zakres egzaminu określa sylabus.
+            Ten materiał służy wyłącznie wsparciu w procesie nauki. Zadania mają charakter
+            przykładowy. Zakres egzaminu określa sylabus.
           </p>
           <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-400">
             <strong className="font-semibold text-slate-700 dark:text-slate-300">Masz uwagi?</strong>{' '}
