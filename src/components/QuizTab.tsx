@@ -545,7 +545,7 @@ export function QuizTab({
     const isCurrentCorrect = isSubmitted && selectedOption === currentQuestion.correctIndex;
 
     return (
-      <div className="mx-auto max-w-3xl space-y-6">
+      <div className="mx-auto max-w-3xl space-y-6 xl:max-w-4xl">
         {/* Pasek postępu i licznik */}
         <div className="space-y-3 rounded-xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-slate-800 dark:bg-slate-900">
           <div className="flex flex-wrap items-center justify-between gap-3">
@@ -819,7 +819,7 @@ export function QuizTab({
             Podział wyników według tematu
           </h2>
 
-          <div className="space-y-4">
+          <div className="space-y-4 xl:grid xl:grid-cols-2 xl:gap-x-10 xl:gap-y-4 xl:space-y-0 min-[2200px]:grid-cols-3">
             {summaryStats.byTopic.map((item) => (
               <div key={item.temat} className="space-y-1.5">
                 <div className="flex items-center justify-between gap-4 text-sm">
@@ -861,7 +861,7 @@ export function QuizTab({
           </div>
 
           {showReview && (
-            <div className="mt-5 divide-y divide-slate-200 border-t border-slate-200 dark:divide-slate-800 dark:border-slate-800">
+            <div className="mt-5 divide-y divide-slate-200 border-t border-slate-200 xl:grid xl:grid-cols-2 xl:gap-x-10 xl:divide-y-0 dark:divide-slate-800 dark:border-slate-800">
               {questions.map((q, idx) => {
                 const ans = summaryStats.answeredMap.get(q.source.id);
                 const correctText = q.answers[q.correctIndex];
@@ -869,7 +869,7 @@ export function QuizTab({
                   ans !== undefined ? q.answers[ans.selectedIndex] : 'Brak odpowiedzi';
 
                 return (
-                  <div key={q.source.id} className="space-y-2 py-4 text-sm">
+                  <div key={q.source.id} className="space-y-2 py-4 text-sm xl:border-b xl:border-slate-200 xl:dark:border-slate-800">
                     <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
                       <span className="font-mono-num">#{idx + 1}</span>
                       <span aria-hidden="true">·</span>

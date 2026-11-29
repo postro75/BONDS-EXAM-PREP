@@ -135,7 +135,7 @@ function Variant2Task() {
       </section>
 
       {/* Podpunkty 4.1 - 4.4 z indywidualnymi przyciskami Pokaż rozwiązanie */}
-      <div className="space-y-5">
+      <div className="wide-grid space-y-5">
         {/* 4.1 */}
         <article className="rounded-xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">

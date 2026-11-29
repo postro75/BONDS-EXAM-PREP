@@ -181,7 +181,7 @@ export default function App() {
         onToggleTheme={handleToggleTheme}
       />
 
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6 sm:py-10">
+      <main className="app-container flex-1 py-6 sm:py-10">
         {activeTab === 'start' && (
           <DashboardTab
             progress={progress}
@@ -239,7 +239,7 @@ export default function App() {
       </main>
 
       <footer className="border-t border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950">
-        <div className="mx-auto max-w-6xl space-y-4 px-4 py-6 sm:px-6">
+        <div className="app-container space-y-4 py-6">
           <FooterProgress
             theoryDone={progress.completedTheoryIds.length}
             theoryTotal={THEORY_TOPICS.length}

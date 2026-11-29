@@ -65,8 +65,8 @@ export function PracticeSet() {
       </div>
 
       {PRACTICE_SECTIONS.map((section) => (
-        <section key={section} aria-label={section} className="space-y-5">
-          <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-100">{section}</h2>
+        <section key={section} aria-label={section} className="wide-grid wide-grid-3 space-y-5">
+          <h2 className="wide-span text-lg font-semibold text-slate-900 dark:text-slate-100">{section}</h2>
           {PRACTICE_EXERCISES.filter((ex) => ex.section === section).map((ex) => {
             const open = !!revealed[ex.id];
             return (
