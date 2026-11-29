@@ -40,8 +40,12 @@ export interface RawQuizQuestion {
   wyjasnienie: string;
 }
 
+export type QuizPool = 'wariant2' | 'czesc2';
+
 export interface QuizHistoryEntry {
   id: string;
+  /** Pula pytań; brak = pula zadania (wariant 2), dla zgodności ze starszą historią */
+  pool?: QuizPool;
   dateIso: string;
   mode: 'all' | 'random10' | 'wrong';
   score: number;

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { CheckCircle2, Eye, EyeOff } from 'lucide-react';
 import { MathTex } from './MathTex';
+import { PracticeSet } from './PracticeSet';
 
 type SubpartKey = '4.1' | '4.2' | '4.3' | '4.4';
 
@@ -14,7 +15,7 @@ const SUMMARY_ROWS = [
   { pytanie: '4.4a / 4.4b', wynik: '6,00% / 7,00%' },
 ];
 
-export function TaskTab() {
+function Variant2Task() {
   const [revealed, setRevealed] = useState<Record<SubpartKey, boolean>>({
     '4.1': false,
     '4.2': false,
@@ -525,6 +526,44 @@ export function TaskTab() {
           </ul>
         </section>
       </div>
+    </div>
+  );
+}
+
+type TaskSet = 'wariant2' | 'czesc2';
+
+const TASK_SETS: readonly { id: TaskSet; label: string }[] = [
+  { id: 'wariant2', label: 'Zadanie – wariant 2' },
+  { id: 'czesc2', label: 'Podstawy · Wycena · Duration' },
+];
+
+export function TaskTab() {
+  const [set, setSet] = useState<TaskSet>('wariant2');
+  return (
+    <div className="space-y-6">
+      <div
+        role="tablist"
+        aria-label="Zestaw zadań"
+        className="inline-flex w-full flex-wrap gap-1 rounded-lg border border-slate-200 bg-slate-50 p-1 sm:w-auto dark:border-slate-800 dark:bg-slate-950/60"
+      >
+        {TASK_SETS.map((t) => (
+          <button
+            key={t.id}
+            type="button"
+            role="tab"
+            aria-selected={set === t.id}
+            onClick={() => setSet(t.id)}
+            className={`flex-1 rounded-md px-3 py-2 text-sm font-medium transition-colors sm:flex-none ${
+              set === t.id
+                ? 'bg-white text-sky-800 shadow-sm dark:bg-slate-800 dark:text-sky-300'
+                : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
+            }`}
+          >
+            {t.label}
+          </button>
+        ))}
+      </div>
+      {set === 'wariant2' ? <Variant2Task /> : <PracticeSet />}
     </div>
   );
 }
