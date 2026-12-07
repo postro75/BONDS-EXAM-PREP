@@ -347,7 +347,7 @@ export const QUIZ_QUESTIONS: readonly RawQuizQuestion[] = [
       '(W_h / P₀ − 1) / h',
       '(W_h / P₀)^(1/h) − 1',
       'W_h / P₀ − 1',
-      '(W_h − P₀) / (h · P₀)',
+      '(W_h − P₀) / h',
     ],
     poprawna: 1,
     wyjasnienie: 'Przy kapitalizacji rocznej używamy średniej geometrycznej.',
