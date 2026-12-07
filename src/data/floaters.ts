@@ -262,7 +262,7 @@ export const FL_SECTIONS: readonly DcSection[] = [
       'Floater z capem ma kupon ograniczony od góry przez stopę c_max. W każdym okresie, w którym stopa kuponu przekroczyłaby c_max, inwestor traci nadwyżkę. Taka wypłata to opcja kupna na stopę procentową (caplet), a cap to seria capletów. Inwestor sprzedał cap emitentowi, więc floater z capem jest wart mniej niż zwykły floater.',
       'Floater z floorem ma kupon ograniczony od dołu przez c_min. Inwestor dostaje dopłatę, gdy stopa kuponu spadnie poniżej c_min: to opcja sprzedaży na stopę (floorlet), a floor to seria floorletów. Inwestor kupił floor, więc floater z floorem jest wart więcej niż zwykły.',
       'Floater z capem i floorem jednocześnie (collar) to zwykły floater + kupiony floor − sprzedany cap. Tak jak kupon, wypłata opcji jest ustalana w dniu resetu i płacona na końcu okresu.',
-      'Skutek dla ceny w dniu resetu: gdy cap jest aktywny (stopa rynkowa powyżej c_max), floater kosztuje mniej niż N, nawet bez ryzyka kredytowego. Własność P = N dotyczy tylko floatera bez opcji.',
+      'Skutek dla ceny w dniu resetu: gdy cap jest aktywny (stopa rynkowa powyżej c_max), floater z samym capem kosztuje mniej niż N, nawet bez ryzyka kredytowego. W collarze liczy się różnica wartości opcji: cena jest niższa od N tylko wtedy, gdy Cap > Floor. Własność P = N dotyczy floatera bez opcji.',
     ],
     formulas: [
       {
@@ -345,6 +345,10 @@ export const FL_SECTIONS: readonly DcSection[] = [
         },
         {
           text: 'W obu ujęciach duration przekracza 3 lata do wykupu: inverse floater jest „lewarowaną” obligacją stałokuponową.',
+        },
+        {
+          text: 'Jak czytać 5,67: to nie jest średni termin przepływów inverse floatera przy dzisiejszej stopie (ten wyniósłby 2,83, ale pomija zmianę kuponu wraz ze stopą). To miara wrażliwości ceny w konwencji „duration floatera = czas do resetu”. Po podzieleniu przez 1,06 daje zmodyfikowane (tu: efektywne) duration przed ustaleniem kuponu:',
+          tex: 'D^{inv}_{Mod} = \\dfrac{5{,}6668}{1{,}06} = 5{,}35',
         },
       ],
     },

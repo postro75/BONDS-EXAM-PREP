@@ -489,7 +489,7 @@ export const FLASHCARDS: readonly Flashcard[] = [
     topic: 'Floatery',
     front: 'Floater z capem i floorem (collar)',
     backText:
-      'Zwykły floater + kupiony floor − sprzedany cap. Gdy cap jest aktywny, floater kosztuje mniej niż nominał nawet w dniu resetu i bez ryzyka kredytowego.',
+      'Zwykły floater + kupiony floor − sprzedany cap. Gdy zwykły floater kosztuje nominał (dzień resetu, bez dodatkowego ryzyka kredytowego), collar kosztuje mniej niż nominał tylko wtedy, gdy cap jest wart więcej niż floor.',
     backTex: 'P^{collar} = P^{fl} + \\text{Floor} - \\text{Cap}',
   },
   {
@@ -498,7 +498,7 @@ export const FLASHCARDS: readonly Flashcard[] = [
     topic: 'Floatery',
     front: 'Inverse floater – rozkład i cena',
     backText:
-      'Obligację stałokuponową o kuponie c dzielimy po połowie na floater (kupon r) i inverse floater (kupon 2c − r). Cena inverse floatera to cena obligacji stałokuponowej minus cena floatera.',
+      'Obligację stałokuponową o kuponie c dzielimy po połowie na floater (kupon r) i inverse floater (kupon 2c − r). Cena inverse floatera to cena obligacji stałokuponowej minus cena floatera. Jeśli kupon inverse floatera ma floor 0, floater musi mieć cap 2c.',
     backTex: 'C^{inv} = N\\max(X - r;\\, 0), \\qquad P^{inv} = P^{st} - P^{fl}',
   },
   {
