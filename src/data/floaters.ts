@@ -16,7 +16,7 @@ export const FL_SECTIONS: readonly DcSection[] = [
     title: 'Czym jest floater',
     subtitle: 'Kupon „płynie” razem ze stopą rynkową',
     description: [
-      'Floater (obligacja o zmiennym oprocentowaniu, FRN) to obligacja, której kupon jest ustalany na początku każdego okresu odsetkowego według bieżącej stopy referencyjnej (np. WIBOR 6M) powiększonej o stałą marżę. Kupon ustalony w dniu resetu jest wypłacany na końcu okresu.',
+      'Floater (obligacja o zmiennym oprocentowaniu, FRN) to obligacja, której kupon jest ustalany na początku każdego okresu odsetkowego według bieżącej stopy referencyjnej (np. WIBOR 6M) powiększonej o stałą marżę. Kupon ustalony w dniu resetu jest wypłacany na końcu okresu (z dołu, ang. in arrears).',
       'Ustalenie kuponu nazywa się resetem. Między resetami kupon jest już znany, więc floater zachowuje się jak krótka obligacja o stałym kuponie, zapadająca w dniu najbliższego resetu.',
       'Przykładem z polskiego rynku są obligacje skarbowe WZ, których kupon zależy od WIBOR 6M.',
     ],
@@ -253,32 +253,94 @@ export const FL_SECTIONS: readonly DcSection[] = [
     },
   },
   {
-    id: 'odmiany',
-    title: 'Odmiany: cap, floor, inverse floater',
-    subtitle: 'Floatery z wbudowanymi opcjami na stopę procentową',
+    id: 'cap-floor',
+    title: 'Cap i floor: opcje wbudowane w kupon',
+    subtitle: 'Floater z ograniczeniami = zwykły floater ± opcje na stopę procentową',
     description: [
-      'Floater z capem ma kupon ograniczony od góry: inwestor sprzedał emitentowi serię opcji (cap), więc floater z capem jest wart mniej niż zwykły. Floater z floorem ma kupon ograniczony od dołu: inwestor kupił floor, więc jest wart więcej.',
-      'Inverse floater (floater odwrócony) płaci kupon X − r: rośnie, gdy stopy spadają. Jego cena reaguje na stopy mocniej niż cena obligacji stałokuponowej o tym samym terminie, więc ma duże duration.',
+      'Floater z capem ma kupon ograniczony od góry przez stopę c_max. W każdym okresie, w którym stopa kuponu przekroczyłaby c_max, inwestor traci nadwyżkę. Taka wypłata to opcja kupna na stopę procentową (caplet), a cap to seria capletów. Inwestor sprzedał cap emitentowi, więc floater z capem jest wart mniej niż zwykły floater.',
+      'Floater z floorem ma kupon ograniczony od dołu przez c_min. Inwestor dostaje dopłatę, gdy stopa kuponu spadnie poniżej c_min: to opcja sprzedaży na stopę (floorlet), a floor to seria floorletów. Inwestor kupił floor, więc floater z floorem jest wart więcej niż zwykły.',
+      'Floater z capem i floorem jednocześnie (collar) to zwykły floater + kupiony floor − sprzedany cap. Tak jak kupon, wypłata opcji jest ustalana w dniu resetu i płacona na końcu okresu.',
+      'Skutek dla ceny w dniu resetu: gdy cap jest aktywny (stopa rynkowa powyżej c_max), floater kosztuje mniej niż N, nawet bez ryzyka kredytowego. Własność P = N dotyczy tylko floatera bez opcji.',
     ],
     formulas: [
       {
         label: 'Kupon z ograniczeniami',
-        tex: 'C^{cap} = N \\cdot \\min(r + m;\\, c_{max}), \\qquad C^{floor} = N \\cdot \\max(r + m;\\, c_{min})',
+        tex: 'C_k = N \\cdot \\dfrac{\\min\\!\\big(\\max(r_{k-1} + m;\\, c_{min});\\, c_{max}\\big)}{f}',
+      },
+      {
+        label: 'Wypłata capletu i floorletu za okres k (płatna na końcu okresu)',
+        tex: '\\text{caplet}_k = N \\cdot \\dfrac{\\max(r_{k-1} + m - c_{max};\\, 0)}{f}, \\qquad \\text{floorlet}_k = N \\cdot \\dfrac{\\max(c_{min} - r_{k-1} - m;\\, 0)}{f}',
       },
       {
         label: 'Wycena przez rozkład',
-        tex: 'P^{cap} = P^{floater} - \\text{Cap}, \\qquad P^{floor} = P^{floater} + \\text{Floor}',
-      },
-      {
-        label: 'Inverse floater',
-        tex: 'C^{inv} = N \\cdot \\max(X - r;\\, 0)',
+        tex: 'P^{cap} = P^{fl} - \\text{Cap}, \\qquad P^{floor} = P^{fl} + \\text{Floor}, \\qquad P^{collar} = P^{fl} + \\text{Floor} - \\text{Cap}',
       },
     ],
     symbols: [
       { tex: 'c_{max}', desc: 'maksymalna stopa kuponu (cap)' },
       { tex: 'c_{min}', desc: 'minimalna stopa kuponu (floor)' },
-      { tex: 'X', desc: 'stała stopa w formule kuponu inverse floatera' },
+      { tex: 'P^{fl}', desc: 'cena takiego samego floatera bez ograniczeń' },
+      { tex: '\\text{Cap}, \\text{Floor}', desc: 'wartość bieżąca wszystkich capletów lub floorletów' },
     ],
+    example: {
+      title: 'Przykład: ostatni okres floatera z capem 7%',
+      steps: [
+        {
+          text: 'Floater o nominale 1000 zł, kupon roczny równy WIBOR (m = 0), cap 7%, został rok do wykupu. Dziś jest reset i WIBOR = 8%. Kupon wyniesie min(8%; 7%) = 7%, czyli 70 zł:',
+          tex: 'P^{cap} = \\dfrac{1000 + 70}{1{,}08} = 990{,}74 \\text{ zł}',
+        },
+        {
+          text: 'Zwykły floater kosztowałby 1000 zł. Różnica to wartość capletu, który wypłaci 1000 · (8% − 7%) = 10 zł za rok:',
+          tex: '\\text{Cap} = \\dfrac{10}{1{,}08} = 9{,}26 \\text{ zł}, \\qquad 1000 - 9{,}26 = 990{,}74 \\text{ zł}',
+        },
+      ],
+    },
+  },
+  {
+    id: 'inverse',
+    title: 'Inverse floater (floater odwrócony)',
+    subtitle: 'Kupon rośnie, gdy stopy spadają',
+    description: [
+      'Inverse floater płaci kupon X − r: gdy stopa referencyjna rośnie, kupon maleje. Zwykle kupon ma dolną granicę 0, czyli wbudowany floor na poziomie 0%.',
+      'Inverse floater najłatwiej zrozumieć przez rozkład. Obligację stałokuponową o kuponie c dzielimy na dwie części o tym samym nominale: floater z kuponem r i inverse floater z kuponem 2c − r. Łączny kupon to r + (2c − r) = 2c na połowę nominału, czyli c na cały nominał.',
+      'Cena inverse floatera to cena obligacji stałokuponowej minus cena floatera. W dniu resetu floater jest wart nominał, więc cała zmiana ceny obligacji stałokuponowej przypada na inverse floater. Dlatego jego duration jest kilka razy większe niż obligacji stałokuponowej i może przekroczyć termin do wykupu.',
+    ],
+    formulas: [
+      {
+        label: 'Kupon inverse floatera',
+        tex: 'C^{inv} = N \\cdot \\max(X - r;\\, 0)',
+      },
+      {
+        label: 'Rozkład (połowa nominału na każdą część, X = 2c)',
+        tex: 'P^{inv} = P^{st} - P^{fl}',
+      },
+      {
+        label: 'Duration inverse floatera (duration ważone wartością)',
+        tex: 'D^{inv} = \\dfrac{P^{st} \\cdot D^{st} - P^{fl} \\cdot D^{fl}}{P^{inv}}',
+        note: 'W dniu resetu duration floatera wynosi 0, więc D_inv = D_st · P_st / P_inv.',
+      },
+    ],
+    symbols: [
+      { tex: 'X', desc: 'stała stopa w formule kuponu inverse floatera' },
+      { tex: 'P^{st}, D^{st}', desc: 'cena i duration obligacji stałokuponowej, którą podzielono' },
+      { tex: 'P^{fl}, D^{fl}', desc: 'cena i duration floatera z tego podziału' },
+      { tex: 'P^{inv}, D^{inv}', desc: 'cena i duration inverse floatera' },
+    ],
+    example: {
+      title: 'Przykład: podział obligacji 3-letniej 6% na floater i inverse floater',
+      steps: [
+        {
+          text: 'Obligacja stałokuponowa: 100 mln zł, 3 lata, kupon 6% rocznie, stopa rynkowa 6%. Dzielimy ją na floater 50 mln zł (kupon r) i inverse floater 50 mln zł (kupon 12% − r). Dziś obie części kosztują po 50 mln zł.',
+        },
+        {
+          text: 'Duration Macaulaya obligacji stałokuponowej wynosi 2,8334, a floatera w dniu resetu 0:',
+          tex: 'D^{inv} = \\dfrac{100 \\cdot 2{,}8334 - 50 \\cdot 0}{50} = 5{,}6668 \\text{ roku}',
+        },
+        {
+          text: 'To więcej niż 3 lata do wykupu: inverse floater jest „lewarowaną” obligacją stałokuponową.',
+        },
+      ],
+    },
   },
 ];
 
@@ -288,4 +350,5 @@ export const FL_SUMMARY_ROWS: readonly { measure: string; tex: string; value: st
   { measure: 'KNF 2016: cena 18 mies. przed wykupem', tex: 'P', value: '101,49 zł' },
   { measure: 'KNF 2009: obligacja zamienna', tex: 'V', value: '1030,27 zł' },
   { measure: 'KNF 2009: marża floatera zamiennego', tex: 'm', value: '78 p.b.' },
+  { measure: 'Inverse floater 12% − r (3 lata): duration', tex: 'D^{inv}', value: '5,67' },
 ];

@@ -283,6 +283,51 @@ export const FLASHCARDS: readonly Flashcard[] = [
       'Cap ogranicza kupon od góry (P = floater − Cap), floor od dołu (P = floater + Floor). Inverse floater płaci X − r, więc jego cena reaguje na stopy mocniej niż obligacja stałokuponowa.',
   },
   {
+    id: 'fc-fl-arrears',
+    category: 'pojecie',
+    topic: 'Floatery',
+    front: 'Kupon ustalany z góry, płacony z dołu (in arrears)',
+    backText:
+      'Stopę kuponu floatera ustala się w dniu resetu na początku okresu, a kupon wypłaca na jego końcu. Dlatego między resetami kolejny kupon jest już znany i floater przypomina krótką obligację zapadającą w dniu najbliższego resetu.',
+  },
+  {
+    id: 'fc-fl-caplet',
+    category: 'wzor',
+    topic: 'Floatery',
+    front: 'Caplet i floorlet – wypłata za okres k',
+    backText:
+      'Cap to seria opcji kupna na stopę (capletów), floor to seria opcji sprzedaży na stopę (floorletów). Wypłata jest ustalana w dniu resetu i płacona na końcu okresu.',
+    backTex:
+      '\\text{caplet}_k = N\\dfrac{\\max(r_{k-1} + m - c_{max};\\, 0)}{f}, \\quad \\text{floorlet}_k = N\\dfrac{\\max(c_{min} - r_{k-1} - m;\\, 0)}{f}',
+  },
+  {
+    id: 'fc-fl-collar',
+    category: 'pojecie',
+    topic: 'Floatery',
+    front: 'Floater z capem i floorem (collar)',
+    backText:
+      'Zwykły floater + kupiony floor − sprzedany cap. Gdy cap jest aktywny, floater kosztuje mniej niż nominał nawet w dniu resetu i bez ryzyka kredytowego.',
+    backTex: 'P^{collar} = P^{fl} + \\text{Floor} - \\text{Cap}',
+  },
+  {
+    id: 'fc-fl-inverse',
+    category: 'wzor',
+    topic: 'Floatery',
+    front: 'Inverse floater – rozkład i cena',
+    backText:
+      'Obligację stałokuponową o kuponie c dzielimy po połowie na floater (kupon r) i inverse floater (kupon 2c − r). Cena inverse floatera to cena obligacji stałokuponowej minus cena floatera.',
+    backTex: 'C^{inv} = N\\max(X - r;\\, 0), \\qquad P^{inv} = P^{st} - P^{fl}',
+  },
+  {
+    id: 'fc-fl-inverse-duration',
+    category: 'wzor',
+    topic: 'Floatery',
+    front: 'Duration inverse floatera',
+    backText:
+      'Duration ważone wartością części. W dniu resetu D^fl = 0, więc inverse floater przejmuje całe ryzyko stopy obligacji stałokuponowej i jego duration może przekroczyć termin do wykupu (np. 5,67 dla obligacji 3-letniej 6% podzielonej po połowie).',
+    backTex: 'D^{inv} = \\dfrac{P^{st} D^{st} - P^{fl} D^{fl}}{P^{inv}}',
+  },
+  {
     id: 'fc-fl-convertible',
     category: 'wzor',
     topic: 'Floatery',
