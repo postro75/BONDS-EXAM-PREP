@@ -172,7 +172,7 @@ export const PRACTICE_EXERCISES: readonly PracticeExercise[] = [
   },
   {
     id: 'z7',
-    check: { label: 'duration Macaulaya (lata)', value: 3.6667, tol: 0.001 },
+    check: { label: 'duration Macaulaya (lata)', value: 3.6667, tol: 0.005 },
     section: 'Duration i wypukłość',
     title: 'Zadanie 7 · Duration Macaulaya, zmodyfikowane i DV01',
     statement:
@@ -227,7 +227,7 @@ export const PRACTICE_EXERCISES: readonly PracticeExercise[] = [
   },
   {
     id: 'z9',
-    check: { label: 'duration efektywne', value: 3.4282, tol: 0.001 },
+    check: { label: 'duration efektywne (4 miejsca po przecinku)', value: 3.4282, tol: 0.0005 },
     section: 'Duration i wypukłość',
     title: 'Zadanie 9 · Duration i wypukłość efektywna',
     statement:

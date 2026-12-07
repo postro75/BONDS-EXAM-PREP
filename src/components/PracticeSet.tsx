@@ -1,4 +1,4 @@
-import { Fragment, ReactNode, useState } from 'react';
+import { Fragment, ReactNode, useId, useState } from 'react';
 import { CheckCircle2, ChevronRight, ExternalLink, Eye, EyeOff, XCircle } from 'lucide-react';
 import { MathTex } from './MathTex';
 import {
@@ -20,37 +20,45 @@ function InlineTex({ text }: { text: string }) {
   );
 }
 
-/** Liczba z polskim lub angielskim separatorem dziesiętnym, z pominięciem spacji, % i „zł”. */
+/** Liczba z polskim lub angielskim separatorem dziesiętnym, z pominięciem spacji, % i „zł”.
+ *  Minus typograficzny (−, –) to zwykły minus; przy przecinku kropki są separatorem tysięcy. */
 function parseAnswer(raw: string): number {
-  const cleaned = raw.replace(/\s|zł|%/g, '').replace(',', '.');
+  let cleaned = raw.replace(/\s|zł|%/g, '').replace(/[−–]/g, '-');
+  if (cleaned.includes(',')) cleaned = cleaned.replace(/\./g, '').replace(',', '.');
   return cleaned === '' ? NaN : Number(cleaned);
 }
+
+/** Margines na błąd zmiennoprzecinkowy, żeby wynik dokładnie na granicy tolerancji przechodził. */
+const EPS = 1e-9;
 
 /** Pole do wpisania własnego wyniku i porównania z rozwiązaniem (z tolerancją). */
 function AnswerCheck({ check }: { check: NonNullable<PracticeExercise['check']> }) {
   const [value, setValue] = useState('');
   const [verdict, setVerdict] = useState<'ok' | 'bad' | 'nan' | null>(null);
+  const inputId = useId();
   const submit = () => {
     const v = parseAnswer(value);
     if (Number.isNaN(v)) return setVerdict('nan');
-    setVerdict(Math.abs(v - check.value) <= check.tol ? 'ok' : 'bad');
+    setVerdict(Math.abs(v - check.value) <= check.tol + EPS ? 'ok' : 'bad');
   };
   return (
     <div className="mt-4 rounded-lg bg-slate-50 p-3.5 dark:bg-slate-950/60">
-      <label className="block text-xs font-medium text-slate-600 dark:text-slate-400">
+      <label htmlFor={inputId} className="block text-xs font-medium text-slate-600 dark:text-slate-400">
         Sprawdź swój wynik: {check.label}
       </label>
       <div className="mt-2 flex flex-wrap items-center gap-2">
         <input
+          id={inputId}
           type="text"
-          inputMode="decimal"
+          // klawiatura „decimal” na iOS nie ma minusa
+          inputMode={check.value < 0 ? 'text' : 'decimal'}
           value={value}
           onChange={(e) => {
             setValue(e.target.value);
             setVerdict(null);
           }}
           onKeyDown={(e) => e.key === 'Enter' && submit()}
-          placeholder="np. 966,13"
+          placeholder="np. 123,45"
           className="h-9 w-36 rounded-lg border border-slate-300 bg-white px-3 font-mono-num text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
         />
         <button

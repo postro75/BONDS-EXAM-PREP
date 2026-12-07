@@ -114,7 +114,7 @@ export const KNF_EXERCISES: readonly PracticeExercise[] = [
   },
   {
     id: 'knf2026-100',
-    check: { label: 'roczna stopa zwrotu (%)', value: -0.975, tol: 0.002 },
+    check: { label: 'roczna stopa zwrotu (%, 3 miejsca po przecinku)', value: -0.975, tol: 0.002 },
     section: 'Duration i stopa zwrotu w horyzoncie (I etap)',
     title: 'KNF 2026 · Stopa zwrotu z zerokuponu sprzedanego przed wykupem',
     statement:
