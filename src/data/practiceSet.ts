@@ -90,7 +90,7 @@ export const PRACTICE_EXERCISES: readonly PracticeExercise[] = [
     statement:
       'Nominał 1000 zł, kupon 7% rocznie płatny co pół roku, 3 lata do wykupu, YTM 6% (nominalna, kapitalizacja półroczna). Wyznacz cenę i efektywną roczną rentowność.',
     steps: [
-      { text: 'Kupon okresowy $C/m = 35$ zł, stopa na półrocze $y/m = 3\\%$, liczba okresów $n \\cdot m = 6$.' },
+      { text: 'Kupon okresowy $C/m = 35$ zł, stopa na półrocze $y/m = 3\\%$, liczba okresów $n = T \\cdot m = 6$.' },
       {
         tex: 'P = 35 \\cdot \\dfrac{1 - 1{,}03^{-6}}{0{,}03} + \\dfrac{1000}{1{,}03^6} = 189{,}60 + 837{,}48 = 1027{,}09',
       },
@@ -241,13 +241,13 @@ export const PRACTICE_EXERCISES: readonly PracticeExercise[] = [
         tex: 'D_{Eff} = \\dfrac{P_{-} - P_{+}}{2 \\cdot P_0 \\cdot \\Delta y} = \\dfrac{66{,}2425}{2 \\cdot 966{,}1279 \\cdot 0{,}01} = \\dfrac{66{,}2425}{19{,}3226} = 3{,}4282',
       },
       {
-        tex: 'C_{Eff} = \\dfrac{P_{-} + P_{+} - 2P_0}{P_0 \\cdot (\\Delta y)^2} = \\dfrac{1{,}5017}{966{,}1279 \\cdot 0{,}0001} = 15{,}54',
+        tex: 'Conv_{Eff} = \\dfrac{P_{-} + P_{+} - 2P_0}{P_0 \\cdot (\\Delta y)^2} = \\dfrac{1{,}5017}{966{,}1279 \\cdot 0{,}0001} = 15{,}54',
       },
       {
         text: 'Wyniki są bardzo bliskie $D_{Mod} = 3{,}4268$ i $Conv = 15{,}5387$, bo obligacja nie ma opcji wbudowanych.',
       },
     ],
-    result: 'D_Eff = 3,4282; C_Eff = 15,54',
+    result: 'D_Eff = 3,4282; Conv_Eff = 15,54',
   },
   {
     id: 'z10',
