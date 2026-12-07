@@ -47,8 +47,8 @@ export function FloatersTab({ onOpenFloaterPractice }: FloatersTabProps) {
         </h1>
         <p className="max-w-2xl text-sm leading-relaxed text-slate-600 dark:text-slate-400 sm:text-base">
           Jak wycenić floater w dniu resetu i między resetami, dlaczego ma małe duration, co się
-          dzieje, gdy rynek wymaga innej marży, oraz jak rozłożyć obligację zamienną na obligację
-          i opcje. Przykłady pochodzą z zadań KNF i są przeliczone numerycznie.
+          dzieje, gdy rynek wymaga innej marży, jak działają cap, floor i inverse floater oraz jak
+          rozłożyć obligację zamienną na obligację i opcje. Przykłady pochodzą z zadań KNF i są przeliczone numerycznie.
         </p>
       </div>
 

@@ -12,6 +12,7 @@ import { PracticeExercise, PracticeSection } from './practiceSet';
 export const FLOATER_SECTIONS: readonly PracticeSection[] = [
   'Wycena floatera',
   'Ryzyko i marża',
+  'Cap, floor i inverse floater',
   'Obligacje zamienne',
 ];
 
@@ -135,6 +136,119 @@ export const FLOATER_EXERCISES: readonly PracticeExercise[] = [
       },
     ],
     result: 'a) 986,79 zł (poniżej nominału), b) 1013,43 zł (powyżej nominału).',
+  },
+  {
+    id: 'fl-credit',
+    section: 'Ryzyko i marża',
+    title: 'Własne · Wzrost stóp a obniżenie ratingu emitenta',
+    statement:
+      'Floater o nominale 1000 zł płaci kupon roczny WIBOR + 1% (marża kwotowana). Do wykupu zostało 5 lat, dziś jest dzień resetu, WIBOR = 4%. a) WIBOR rośnie o 1 p.p. do 5%, a marża wymagana przez rynek pozostaje równa 1%. Ile kosztuje floater? b) WIBOR zostaje na 4%, ale po obniżeniu ratingu rynek żąda marży 2%. Ile kosztuje floater i o ile procent spadła jego cena? Przyjmij, że WIBOR się dalej nie zmieni.',
+    steps: [
+      {
+        text: 'a) Marża wymagana równa się kwotowanej, a kupon zostaje właśnie ustalony według nowej stopy: $C = 1000 \\cdot (5\\% + 1\\%) = 60$ zł, stopa dyskontowa 6%. W dniu resetu cena wynosi nominał:',
+        tex: 'P = N = 1000{,}00 \\text{ zł}',
+      },
+      {
+        text: 'b) Floater płaci co roku $1000 \\cdot (2\\% - 1\\%) = 10$ zł mniej, niż wymaga rynek, przez $n = 5$ lat. Dyskontujemy stopą dla emitenta $i = 4\\% + 2\\% = 6\\%$:',
+        tex: 'a = \\dfrac{1 - 1{,}06^{-5}}{0{,}06} = 4{,}2124, \\qquad P = 1000 - 10 \\cdot 4{,}2124 = 957{,}88 \\text{ zł}',
+      },
+      {
+        text: 'Zmiana ceny: $957{,}88 / 1000 - 1 = -4{,}21\\%$.',
+      },
+      {
+        text: 'Wniosek: kupon floatera „dogania” stopę referencyjną, ale nie marżę. Ryzyko stopy procentowej znika przy resecie, a ryzyko kredytowe (spreadu) działa przez cały okres do wykupu.',
+      },
+    ],
+    result: 'a) 1000,00 zł; b) 957,88 zł, czyli −4,21%.',
+  },
+  {
+    id: 'fl-collar',
+    section: 'Cap, floor i inverse floater',
+    title: 'Własne · Kupony floatera z capem i floorem',
+    statement:
+      'Floater o nominale 1000 zł, 4 lata, kupon roczny WIBOR + 1%, ale nie więcej niż 7% (cap) i nie mniej niż 4% (floor). WIBOR w kolejnych dniach resetu wyniósł: 2,5%, 4,0%, 5,5%, 6,8%. Wyznacz kupony, wypłaty z floora i capa oraz porównaj sumę kuponów ze zwykłym floaterem WIBOR + 1%.',
+    steps: [
+      {
+        text: 'Stopa kuponu przed ograniczeniami (WIBOR + 1%): 3,5%, 5,0%, 6,5%, 7,8%. Zwykły floater zapłaciłby 35, 50, 65 i 78 zł, razem 228 zł.',
+      },
+      {
+        text: 'Rok 1: 3,5% < 4%, działa floor. Kupon 40 zł, floorlet wypłaca $1000 \\cdot (4\\% - 3{,}5\\%) = 5$ zł.',
+      },
+      {
+        text: 'Lata 2 i 3: 5,0% i 6,5% mieszczą się w przedziale 4–7%, kupony 50 zł i 65 zł, opcje nic nie wypłacają.',
+      },
+      {
+        text: 'Rok 4: 7,8% > 7%, działa cap. Kupon 70 zł, a caplet zabiera inwestorowi $1000 \\cdot (7{,}8\\% - 7\\%) = 8$ zł.',
+      },
+      {
+        text: 'Suma kuponów:',
+        tex: '40 + 50 + 65 + 70 = 225 \\text{ zł} = 228 + 5 - 8',
+      },
+      {
+        text: 'Każdy kupon jest ustalany w dniu resetu na początku okresu i płacony na jego końcu, tak samo jak wypłaty z capletów i floorletów.',
+      },
+    ],
+    result: 'Kupony 40, 50, 65, 70 zł (razem 225 zł); floor dopłacił 5 zł w roku 1, cap zabrał 8 zł w roku 4.',
+  },
+  {
+    id: 'fl-caplet',
+    section: 'Cap, floor i inverse floater',
+    title: 'Własne · Wartość capa i floora w ostatnim okresie',
+    statement:
+      'Floater o nominale 1000 zł, kupon roczny równy WIBOR (marża 0), został rok do wykupu i dziś jest dzień resetu. Emitent nie ma ryzyka kredytowego. a) Floater ma cap 7%, a dziś WIBOR = 8%. Wyceń floater z capem i sam cap. b) Inny floater ma floor 5%, a dziś WIBOR = 3%. Wyceń floater z floorem i sam floor.',
+    steps: [
+      {
+        text: 'a) Kupon: $\\min(8\\%;\\, 7\\%) = 7\\%$, czyli 70 zł. Dyskontujemy stopą rynkową 8%:',
+        tex: 'P^{cap} = \\dfrac{1000 + 70}{1{,}08} = 990{,}74 \\text{ zł}',
+      },
+      {
+        text: 'Zwykły floater w dniu resetu kosztuje 1000 zł. Caplet wypłaci za rok $1000 \\cdot (8\\% - 7\\%) = 10$ zł:',
+        tex: '\\text{Cap} = \\dfrac{10}{1{,}08} = 9{,}26 \\text{ zł}, \\qquad P^{cap} = 1000 - 9{,}26 = 990{,}74 \\text{ zł}',
+      },
+      {
+        text: 'b) Kupon: $\\max(3\\%;\\, 5\\%) = 5\\%$, czyli 50 zł. Dyskontujemy stopą 3%:',
+        tex: 'P^{floor} = \\dfrac{1000 + 50}{1{,}03} = 1019{,}42 \\text{ zł}',
+      },
+      {
+        text: 'Floorlet wypłaci $1000 \\cdot (5\\% - 3\\%) = 20$ zł:',
+        tex: '\\text{Floor} = \\dfrac{20}{1{,}03} = 19{,}42 \\text{ zł}, \\qquad P^{floor} = 1000 + 19{,}42 = 1019{,}42 \\text{ zł}',
+      },
+      {
+        text: 'W ostatnim okresie wypłata opcji jest już znana w dniu resetu, więc opcja ma wartość wewnętrzną bez wartości czasowej. Przy dłuższym floaterze cap i floor mają też wartość czasową, którą wycenia się modelem opcji na stopę procentową.',
+      },
+    ],
+    result: 'a) 990,74 zł, Cap = 9,26 zł; b) 1019,42 zł, Floor = 19,42 zł.',
+  },
+  {
+    id: 'fl-inverse',
+    section: 'Cap, floor i inverse floater',
+    title: 'Własne · Inverse floater z podziału obligacji stałokuponowej',
+    statement:
+      'Bank ma obligację stałokuponową: 100 mln zł, 3 lata, kupon 6% rocznie. Stopa rynkowa wynosi 6% dla wszystkich terminów. Bank dzieli ją na floater 50 mln zł z kuponem równym WIBOR i inverse floater 50 mln zł z kuponem 12% − WIBOR (kupony roczne, dziś dzień resetu). a) Sprawdź, że kupony się sumują. b) Oblicz duration Macaulaya inverse floatera. c) Stopy natychmiast rosną do 7% (przed ustaleniem kuponów). O ile procent zmieni się cena obligacji stałokuponowej, a o ile inverse floatera?',
+    steps: [
+      {
+        text: 'a) Łączny kupon: $50 \\cdot r + 50 \\cdot (12\\% - r) = 50 \\cdot 12\\% = 6$ mln zł, czyli 6% od 100 mln zł, niezależnie od r.',
+      },
+      {
+        text: 'b) Przy 6% obligacja stałokuponowa kosztuje 100 mln zł, floater w dniu resetu 50 mln zł, więc inverse floater 50 mln zł. Duration Macaulaya obligacji stałokuponowej 2,8334, floatera w dniu resetu 0:',
+        tex: 'D^{inv} = \\dfrac{100 \\cdot 2{,}8334 - 50 \\cdot 0}{50} = 5{,}6668',
+      },
+      {
+        text: 'c) Obligacja stałokuponowa przy 7%:',
+        tex: 'P^{st} = \\dfrac{6}{1{,}07} + \\dfrac{6}{1{,}07^2} + \\dfrac{106}{1{,}07^3} = 97{,}3757 \\text{ mln zł} \;\\Rightarrow\; -2{,}62\\%',
+      },
+      {
+        text: 'Floater po resecie przy 7% nadal kosztuje 50 mln zł, więc:',
+        tex: 'P^{inv} = 97{,}3757 - 50 = 47{,}3757 \\text{ mln zł} \;\\Rightarrow\; -5{,}25\\%',
+      },
+      {
+        text: 'Sprawdzenie przepływami: kupon inverse floatera to 12% − 7% = 5%, czyli 2,5 mln zł rocznie: $2{,}5/1{,}07 + 2{,}5/1{,}07^2 + 52{,}5/1{,}07^3 = 47{,}3757$ mln zł.',
+      },
+      {
+        text: 'Inverse floater stracił dwa razy więcej niż obligacja stałokuponowa, bo przejął całą jej zmianę ceny przy połowie wartości. Jego duration (5,67) jest dłuższe niż termin do wykupu (3 lata).',
+      },
+    ],
+    result: 'Kupony sumują się do 6 mln zł; D_inv ≈ 5,67; przy wzroście stóp do 7%: obligacja −2,62%, inverse floater −5,25% (47,38 mln zł).',
   },
   {
     id: 'fl-knf2009-3',

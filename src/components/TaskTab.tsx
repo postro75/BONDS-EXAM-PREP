@@ -593,8 +593,8 @@ export function TaskTab({ initialSet = 'wariant2' }: { initialSet?: TaskSet }) {
           exercises={FLOATER_EXERCISES}
           sections={FLOATER_SECTIONS}
           eyebrow={`Floatery i obligacje zamienne · ${FLOATER_EXERCISES.length} zadań`}
-          heading="Floatery: wycena, ryzyko i obligacje zamienne"
-          intro="Trzy zadania z egzaminów KNF na doradcę inwestycyjnego (opisane własnymi słowami, pełna treść w PDF pod linkiem) i pięć zadań własnych. KNF nie publikuje kluczy odpowiedzi, więc rozwiązania są własne i przeliczone numerycznie. Teoria jest w zakładce Floatery."
+          heading="Floatery: wycena, ryzyko, cap, floor i obligacje zamienne"
+          intro="Trzy zadania z egzaminów KNF na doradcę inwestycyjnego (opisane własnymi słowami, pełna treść w PDF pod linkiem) i dziewięć zadań własnych. KNF nie publikuje kluczy odpowiedzi, więc rozwiązania są własne i przeliczone numerycznie. Teoria jest w zakładce Floatery."
         />
       )}
     </div>
