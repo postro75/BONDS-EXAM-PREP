@@ -23,6 +23,7 @@ export const KNF_SECTIONS: readonly PracticeSection[] = [
 export const KNF_EXERCISES: readonly PracticeExercise[] = [
   {
     id: 'knf2017-4',
+    check: { label: 'udział obligacji 4-letniej w portfelu (%)', value: 73.44, tol: 0.02 },
     section: 'Immunizacja (II etap)',
     title: 'KNF 2017 · Immunizacja zobowiązania portfelem bon + obligacja',
     statement:
@@ -68,6 +69,7 @@ export const KNF_EXERCISES: readonly PracticeExercise[] = [
   },
   {
     id: 'knf2026-1',
+    check: { label: 'duration nowego portfela (wariant z arkusza)', value: 2.61, tol: 0.01 },
     section: 'Duration i stopa zwrotu w horyzoncie (I etap)',
     title: 'KNF 2026 · Duration portfela po dokupieniu obligacji',
     statement:
@@ -95,6 +97,7 @@ export const KNF_EXERCISES: readonly PracticeExercise[] = [
   },
   {
     id: 'knf2026-57',
+    check: { label: 'duration Macaulaya', value: 7.875, tol: 0.005 },
     section: 'Duration i stopa zwrotu w horyzoncie (I etap)',
     title: 'KNF 2026 · Duration z wrażliwości ceny',
     statement:
@@ -111,6 +114,7 @@ export const KNF_EXERCISES: readonly PracticeExercise[] = [
   },
   {
     id: 'knf2026-100',
+    check: { label: 'roczna stopa zwrotu (%)', value: -0.975, tol: 0.002 },
     section: 'Duration i stopa zwrotu w horyzoncie (I etap)',
     title: 'KNF 2026 · Stopa zwrotu z zerokuponu sprzedanego przed wykupem',
     statement:
@@ -132,6 +136,7 @@ export const KNF_EXERCISES: readonly PracticeExercise[] = [
   },
   {
     id: 'knf2025-4',
+    check: { label: 'cena przy YTM 9% (zł)', value: 918.56, tol: 0.02 },
     section: 'Ryzyko cenowe a ryzyko reinwestycji (II etap)',
     title: 'KNF 2025 · Horyzont krótszy i dłuższy niż duration',
     statement:

@@ -230,9 +230,9 @@ export const QUIZ_QUESTIONS_FLOATERS: readonly RawQuizQuestion[] = [
     pytanie: 'Inverse floater płaci kupon 12% − WIBOR. Co się dzieje z jego ceną przy wzroście stóp?',
     odpowiedzi: [
       'Rośnie, bo rośnie stopa WIBOR w formule',
-      'Spada mocniej niż cena obligacji stałokuponowej',
-      'Nie zmienia się, bo to floater',
-      'Spada słabiej niż cena zwykłego floatera',
+      'Spada mocniej niż obligacja stałokuponowa',
+      'Nie zmienia się, bo to rodzaj floatera',
+      'Spada słabiej niż cena zwykłego floatera WIBOR',
     ],
     poprawna: 1,
     wyjasnienie:

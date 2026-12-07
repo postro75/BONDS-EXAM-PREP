@@ -1,5 +1,5 @@
 import { Fragment, ReactNode, useState } from 'react';
-import { CheckCircle2, ExternalLink, Eye, EyeOff } from 'lucide-react';
+import { CheckCircle2, ChevronRight, ExternalLink, Eye, EyeOff, XCircle } from 'lucide-react';
 import { MathTex } from './MathTex';
 import {
   PRACTICE_EXERCISES,
@@ -20,6 +20,64 @@ function InlineTex({ text }: { text: string }) {
   );
 }
 
+/** Liczba z polskim lub angielskim separatorem dziesiętnym, z pominięciem spacji, % i „zł”. */
+function parseAnswer(raw: string): number {
+  const cleaned = raw.replace(/\s|zł|%/g, '').replace(',', '.');
+  return cleaned === '' ? NaN : Number(cleaned);
+}
+
+/** Pole do wpisania własnego wyniku i porównania z rozwiązaniem (z tolerancją). */
+function AnswerCheck({ check }: { check: NonNullable<PracticeExercise['check']> }) {
+  const [value, setValue] = useState('');
+  const [verdict, setVerdict] = useState<'ok' | 'bad' | 'nan' | null>(null);
+  const submit = () => {
+    const v = parseAnswer(value);
+    if (Number.isNaN(v)) return setVerdict('nan');
+    setVerdict(Math.abs(v - check.value) <= check.tol ? 'ok' : 'bad');
+  };
+  return (
+    <div className="mt-4 rounded-lg bg-slate-50 p-3.5 dark:bg-slate-950/60">
+      <label className="block text-xs font-medium text-slate-600 dark:text-slate-400">
+        Sprawdź swój wynik: {check.label}
+      </label>
+      <div className="mt-2 flex flex-wrap items-center gap-2">
+        <input
+          type="text"
+          inputMode="decimal"
+          value={value}
+          onChange={(e) => {
+            setValue(e.target.value);
+            setVerdict(null);
+          }}
+          onKeyDown={(e) => e.key === 'Enter' && submit()}
+          placeholder="np. 966,13"
+          className="h-9 w-36 rounded-lg border border-slate-300 bg-white px-3 font-mono-num text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+        />
+        <button
+          type="button"
+          onClick={submit}
+          className="h-9 rounded-lg border border-slate-200 bg-white px-3 text-sm font-medium text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
+        >
+          Sprawdź
+        </button>
+        {verdict === 'ok' && (
+          <span className="inline-flex items-center gap-1 text-sm font-medium text-emerald-700 dark:text-emerald-400">
+            <CheckCircle2 className="h-4 w-4" aria-hidden="true" /> Zgadza się
+          </span>
+        )}
+        {verdict === 'bad' && (
+          <span className="inline-flex items-center gap-1 text-sm font-medium text-rose-700 dark:text-rose-400">
+            <XCircle className="h-4 w-4" aria-hidden="true" /> Nie zgadza się – odsłoń kolejny krok
+          </span>
+        )}
+        {verdict === 'nan' && (
+          <span className="text-sm text-slate-600 dark:text-slate-400">Wpisz liczbę</span>
+        )}
+      </div>
+    </div>
+  );
+}
+
 const CARD =
   'rounded-xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900';
 
@@ -27,7 +85,7 @@ const DEFAULT_INTRO = (
   <>
     Rozwiąż każde zadanie na kartce, a potem odsłoń rozwiązanie krok po kroku. Zadania 7–11
     korzystają z obligacji z zadania 1. Wypukłość liczona w konwencji{' '}
-    <MathTex tex="\tfrac{\Delta P}{P} \approx -D_{Mod}\,\Delta y + \tfrac{1}{2}\,C\,(\Delta y)^2" />.
+    <MathTex tex="\tfrac{\Delta P}{P} \approx -D_{Mod}\,\Delta y + \tfrac{1}{2}\,Conv\,(\Delta y)^2" />.
   </>
 );
 
@@ -47,13 +105,19 @@ export function PracticeSet({
   heading = 'Podstawy, wycena, duration i wypukłość',
   intro = DEFAULT_INTRO,
 }: PracticeSetProps) {
-  const [revealed, setRevealed] = useState<Record<string, boolean>>({});
-  const allRevealed = exercises.every((ex) => revealed[ex.id]);
+  /** Liczba odsłoniętych kroków każdego zadania; pełne rozwiązanie = wszystkie kroki. */
+  const [shownSteps, setShownSteps] = useState<Record<string, number>>({});
+  const isFull = (ex: PracticeExercise) => (shownSteps[ex.id] ?? 0) >= ex.steps.length;
+  const revealed = Object.fromEntries(exercises.map((ex) => [ex.id, isFull(ex)]));
+  const allRevealed = exercises.every(isFull);
 
-  const toggle = (id: string) => setRevealed((prev) => ({ ...prev, [id]: !prev[id] }));
+  const toggle = (ex: PracticeExercise) =>
+    setShownSteps((prev) => ({ ...prev, [ex.id]: isFull(ex) ? 0 : ex.steps.length }));
+  const nextStep = (ex: PracticeExercise) =>
+    setShownSteps((prev) => ({ ...prev, [ex.id]: Math.min((prev[ex.id] ?? 0) + 1, ex.steps.length) }));
   const toggleAll = () => {
     const next = !allRevealed;
-    setRevealed(Object.fromEntries(exercises.map((ex) => [ex.id, next])));
+    setShownSteps(Object.fromEntries(exercises.map((ex) => [ex.id, next ? ex.steps.length : 0])));
   };
 
   return (
@@ -93,7 +157,8 @@ export function PracticeSet({
         <section key={section} aria-label={section} className="wide-grid wide-grid-3 space-y-5">
           <h2 className="wide-span text-lg font-semibold text-slate-900 dark:text-slate-100">{section}</h2>
           {exercises.filter((ex) => ex.section === section).map((ex) => {
-            const open = !!revealed[ex.id];
+            const open = isFull(ex);
+            const shown = shownSteps[ex.id] ?? 0;
             return (
               <article key={ex.id} className={CARD}>
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
@@ -119,9 +184,20 @@ export function PracticeSet({
                       </p>
                     )}
                   </div>
+                  <div className="flex shrink-0 flex-col gap-2 sm:items-end">
+                  {!open && (
+                    <button
+                      type="button"
+                      onClick={() => nextStep(ex)}
+                      className="inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-white px-4 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 sm:w-auto dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 whitespace-nowrap"
+                    >
+                      <ChevronRight className="h-4 w-4" aria-hidden="true" />
+                      {shown === 0 ? 'Podpowiedź: pierwszy krok' : `Następny krok (${shown}/${ex.steps.length})`}
+                    </button>
+                  )}
                   <button
                     type="button"
-                    onClick={() => toggle(ex.id)}
+                    onClick={() => toggle(ex)}
                     aria-expanded={open}
                     className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-sky-700 px-4 text-sm font-medium text-white transition-colors hover:bg-sky-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600 sm:h-10 sm:w-auto dark:bg-sky-600 dark:hover:bg-sky-500 whitespace-nowrap shrink-0"
                   >
@@ -133,15 +209,18 @@ export function PracticeSet({
                     ) : (
                       <>
                         <Eye className="h-4 w-4" aria-hidden="true" />
-                        Pokaż rozwiązanie
+                        Pokaż całe rozwiązanie
                       </>
                     )}
                   </button>
+                  </div>
                 </div>
 
-                {open && (
+                {ex.check && !open && <AnswerCheck check={ex.check} />}
+
+                {shown > 0 && (
                   <div className="mt-5 space-y-3 border-t border-slate-200 pt-5 text-sm leading-relaxed text-slate-700 dark:border-slate-800 dark:text-slate-300">
-                    {ex.steps.map((step, i) => (
+                    {ex.steps.slice(0, shown).map((step, i) => (
                       <div key={i} className="space-y-1">
                         {step.text && (
                           <p>
@@ -151,10 +230,12 @@ export function PracticeSet({
                         {step.tex && <MathTex tex={step.tex} display />}
                       </div>
                     ))}
+                    {open && (
                     <p className="flex items-start gap-2 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 font-medium text-emerald-900 dark:border-emerald-900/60 dark:bg-emerald-950/40 dark:text-emerald-200">
                       <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
                       <span>Wynik: {ex.result}</span>
                     </p>
+                    )}
                   </div>
                 )}
               </article>

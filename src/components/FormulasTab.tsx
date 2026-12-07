@@ -49,7 +49,7 @@ export function FormulasTab() {
               key={item.symbolTex}
               className="flex items-baseline gap-4 border-b border-slate-100 pb-2.5 last:border-b-0 sm:last:border-b dark:border-slate-800/80"
             >
-              <dt className="w-16 shrink-0 text-right">
+              <dt className="w-24 shrink-0 text-right">
                 <MathTex tex={item.symbolTex} />
               </dt>
               <dd className="text-sm leading-relaxed text-slate-700 dark:text-slate-300">

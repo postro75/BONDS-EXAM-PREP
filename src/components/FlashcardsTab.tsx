@@ -23,7 +23,7 @@ interface FlashcardsTabProps {
   initialFilter?: FilterMode;
 }
 
-export type FilterMode = 'all' | 'pojecie' | 'wzor' | 'floatery' | 'review';
+export type FilterMode = 'all' | 'pojecie' | 'wzor' | 'wycena' | 'duration' | 'floatery' | 'review';
 
 export function FlashcardsTab({
   knownIds,
@@ -47,6 +47,8 @@ export function FlashcardsTab({
     if (filter === 'all') return orderedCards;
     if (filter === 'pojecie') return orderedCards.filter((c) => c.category === 'pojecie');
     if (filter === 'wzor') return orderedCards.filter((c) => c.category === 'wzor');
+    if (filter === 'wycena') return orderedCards.filter((c) => c.topic === 'Wycena');
+    if (filter === 'duration') return orderedCards.filter((c) => c.topic === 'Duration i wypukłość');
     if (filter === 'floatery') return orderedCards.filter((c) => c.topic === 'Floatery');
     return orderedCards.filter((c) => reviewIds.includes(c.id));
   }, [order, filter, reviewIds]);
@@ -182,6 +184,14 @@ export function FlashcardsTab({
               {
                 id: 'wzor',
                 label: `Wzory (${FLASHCARDS.filter((c) => c.category === 'wzor').length})`,
+              },
+              {
+                id: 'wycena',
+                label: `Wycena (${FLASHCARDS.filter((c) => c.topic === 'Wycena').length})`,
+              },
+              {
+                id: 'duration',
+                label: `Duration (${FLASHCARDS.filter((c) => c.topic === 'Duration i wypukłość').length})`,
               },
               {
                 id: 'floatery',

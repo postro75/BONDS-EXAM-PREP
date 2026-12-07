@@ -20,6 +20,8 @@ export interface PracticeExercise {
   statement: string;
   steps: PracticeStep[];
   result: string;
+  /** Kluczowy wynik do samodzielnego sprawdzenia (porównanie z tolerancją) */
+  check?: { label: string; value: number; tol: number };
   /** Źródło zadania (np. arkusz egzaminu KNF) – wyświetlane pod treścią */
   source?: { label: string; url: string };
 }
@@ -33,6 +35,7 @@ export const PRACTICE_SECTIONS: readonly PracticeSection[] = [
 export const PRACTICE_EXERCISES: readonly PracticeExercise[] = [
   {
     id: 'z1',
+    check: { label: 'cena przy YTM 7% (zł)', value: 966.13, tol: 0.02 },
     section: 'Podstawy',
     title: 'Zadanie 1 · Cena, rentowność bieżąca, premia i dyskonto',
     statement:
@@ -63,6 +66,7 @@ export const PRACTICE_EXERCISES: readonly PracticeExercise[] = [
   },
   {
     id: 'z2',
+    check: { label: 'YTM (%)', value: 5.92, tol: 0.01 },
     section: 'Podstawy',
     title: 'Zadanie 2 · YTM obligacji zerokuponowej',
     statement:
@@ -80,6 +84,7 @@ export const PRACTICE_EXERCISES: readonly PracticeExercise[] = [
   },
   {
     id: 'z3',
+    check: { label: 'cena (zł)', value: 1027.09, tol: 0.02 },
     section: 'Wycena',
     title: 'Zadanie 3 · Kupony półroczne i stopa efektywna',
     statement:
@@ -99,6 +104,7 @@ export const PRACTICE_EXERCISES: readonly PracticeExercise[] = [
   },
   {
     id: 'z4',
+    check: { label: 'cena wolna od arbitrażu (zł)', value: 1029.19, tol: 0.02 },
     section: 'Wycena',
     title: 'Zadanie 4 · Wycena stopami spot i YTM',
     statement:
@@ -120,6 +126,7 @@ export const PRACTICE_EXERCISES: readonly PracticeExercise[] = [
   },
   {
     id: 'z5',
+    check: { label: 'YTM (%)', value: 5.01, tol: 0.01 },
     section: 'Wycena',
     title: 'Zadanie 5 · YTM z ceny rynkowej (interpolacja liniowa)',
     statement:
@@ -142,6 +149,7 @@ export const PRACTICE_EXERCISES: readonly PracticeExercise[] = [
   },
   {
     id: 'z6',
+    check: { label: 'cena czysta (zł)', value: 1014.68, tol: 0.02 },
     section: 'Wycena',
     title: 'Zadanie 6 · Cena brudna, odsetki narosłe i cena czysta',
     statement:
@@ -164,6 +172,7 @@ export const PRACTICE_EXERCISES: readonly PracticeExercise[] = [
   },
   {
     id: 'z7',
+    check: { label: 'duration Macaulaya (lata)', value: 3.6667, tol: 0.001 },
     section: 'Duration i wypukłość',
     title: 'Zadanie 7 · Duration Macaulaya, zmodyfikowane i DV01',
     statement:
@@ -185,6 +194,7 @@ export const PRACTICE_EXERCISES: readonly PracticeExercise[] = [
   },
   {
     id: 'z8',
+    check: { label: 'wypukłość Conv', value: 15.54, tol: 0.01 },
     section: 'Duration i wypukłość',
     title: 'Zadanie 8 · Wypukłość i zmiana ceny przy ±2 p.p.',
     statement:
@@ -217,6 +227,7 @@ export const PRACTICE_EXERCISES: readonly PracticeExercise[] = [
   },
   {
     id: 'z9',
+    check: { label: 'duration efektywne', value: 3.4282, tol: 0.001 },
     section: 'Duration i wypukłość',
     title: 'Zadanie 9 · Duration i wypukłość efektywna',
     statement:
@@ -240,6 +251,7 @@ export const PRACTICE_EXERCISES: readonly PracticeExercise[] = [
   },
   {
     id: 'z10',
+    check: { label: 'udział zerokuponu 1-letniego (%)', value: 25.0, tol: 0.1 },
     section: 'Duration i wypukłość',
     title: 'Zadanie 10 · Immunizacja portfela',
     statement:
@@ -260,6 +272,7 @@ export const PRACTICE_EXERCISES: readonly PracticeExercise[] = [
   },
   {
     id: 'z11',
+    check: { label: 'liczba obligacji do sprzedaży (szt.)', value: 4969, tol: 1 },
     section: 'Duration i wypukłość',
     title: 'Zadanie 11 · Zabezpieczenie pozycji przez DV01',
     statement:

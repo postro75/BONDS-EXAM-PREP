@@ -89,9 +89,9 @@ function Variant2Task() {
           Treść zadania
         </h2>
         <p className="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300 sm:text-[15px]">
-          Poniższa tabela przedstawia krzywą dochodowości dla zerokuponowych obligacji, wolnych od
-          ryzyka kredytowego. Przyjmij, że struktura stóp procentowych jest zgodna z teorią
-          oczekiwań rynkowych.
+          Dana jest krzywa rentowności obligacji zerokuponowych bez ryzyka kredytowego (tabela
+          niżej). Zakładamy, że obowiązuje teoria oczekiwań. Treść zadania przedstawiamy własnymi
+          słowami.
         </p>
 
         <div className="mt-5 max-w-md overflow-hidden rounded-lg border border-slate-200 dark:border-slate-800">
@@ -146,8 +146,8 @@ function Variant2Task() {
                 Podpunkt 4.1 · Stopy terminowe
               </p>
               <h3 className="text-base font-semibold leading-snug text-slate-900 dark:text-slate-100 sm:text-lg">
-                4.1. Wyznacz wszystkie terminowe stopy procentowe, wolne od ryzyka kredytowego,
-                implikowane przez przedstawione dane.
+                4.1. Policz wszystkie stopy terminowe (bez ryzyka kredytowego), które wynikają z tej
+                krzywej.
               </h3>
             </div>
             <button
@@ -213,8 +213,8 @@ function Variant2Task() {
                 Podpunkt 4.2 · Oczekiwane stopy za rok
               </p>
               <h3 className="text-base font-semibold leading-snug text-slate-900 dark:text-slate-100 sm:text-lg">
-                4.2. Wyznacz oczekiwane wartości za rok, annualizowanych stóp procentowych wolnych
-                od ryzyka kredytowego, dla terminów zapadalności:
+                4.2. Jakich rocznych (annualizowanych) stóp bez ryzyka kredytowego rynek oczekuje za
+                rok dla terminów:
               </h3>
               <ul className="list-none space-y-1 pl-1 text-sm text-slate-700 dark:text-slate-300">
                 <li>a. 1 rok;</li>
@@ -274,8 +274,8 @@ function Variant2Task() {
                 Podpunkt 4.3 · Roczna stopa zwrotu z obligacji zerokuponowych
               </p>
               <h3 className="text-base font-semibold leading-snug text-slate-900 dark:text-slate-100 sm:text-lg">
-                4.3. Wyznacz oczekiwaną, całkowitą stopę zwrotu (total return yield) dla inwestycji
-                trwającej rok (od dzisiaj), w obligację zerokuponową, wolną od ryzyka kredytowego:
+                4.3. Policz oczekiwaną całkowitą stopę zwrotu (total return) z rocznej inwestycji,
+                zaczynającej się dziś, w obligację zerokuponową bez ryzyka kredytowego:
               </h3>
               <ul className="list-none space-y-1 pl-1 text-sm text-slate-700 dark:text-slate-300">
                 <li>a. dwuletnią;</li>
@@ -350,11 +350,9 @@ function Variant2Task() {
                 Podpunkt 4.4 · Obligacja kuponowa 3-letnia (N = 1000, C = 90)
               </p>
               <h3 className="text-base font-semibold leading-snug text-slate-900 dark:text-slate-100 sm:text-lg">
-                4.4. Na rynku dostępna jest trzyletnia obligacja wolna od ryzyka kredytowego o
-                wartości nominalnej 1000 jednostek pieniężnych, wypłacająca na koniec każdego roku
-                kupon w wysokości 9% nominału. Jaka jest rentowność bieżąca oraz oczekiwana wartość
-                annualizowanej, całkowitej stopy zwrotu (total return yield) dla inwestycji w tę
-                obligację:
+                4.4. Obligacja 3-letnia bez ryzyka kredytowego, nominał 1000, kupon 9% nominału płatny
+                na koniec każdego roku. Policz jej rentowność bieżącą oraz oczekiwaną annualizowaną
+                całkowitą stopę zwrotu przy inwestycji w horyzoncie:
               </h3>
               <ul className="list-none space-y-1 pl-1 text-sm text-slate-700 dark:text-slate-300">
                 <li>a. trwającej 1 rok od dzisiaj;</li>
@@ -513,8 +511,9 @@ function Variant2Task() {
               Teoria oczekiwań: oczekiwany zwrot w horyzoncie <MathTex tex="h" /> równa się stopie
               spot <MathTex tex="s_h" />. Horyzont 1 rok (4.3a, 4.3b, 4.4a):{' '}
               <span className="font-mono-num font-medium">6,00% = s₁</span>. Horyzont 2 lata (4.4b):{' '}
-              <span className="font-mono-num font-medium">7,00% = s₂</span>. Zgodność dokładna
-              (różnice rzędu <MathTex tex="10^{-16}" />).
+              <span className="font-mono-num font-medium">7,00% = s₂</span>. Wyniki zgadzają się
+              dokładnie, a nie tylko po zaokrągleniu – to nie przypadek, lecz własność teorii
+              oczekiwań (wyprowadzenie w zakładce Teoria, temat 7).
             </li>
             <li className="rounded-lg bg-slate-50 p-3.5 dark:bg-slate-950/60">
               Kupon (<span className="font-mono-num">9%</span>) wyższy od stóp rynkowych, więc cena

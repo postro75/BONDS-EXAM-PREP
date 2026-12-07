@@ -19,6 +19,7 @@ export const FLOATER_SECTIONS: readonly PracticeSection[] = [
 export const FLOATER_EXERCISES: readonly PracticeExercise[] = [
   {
     id: 'fl-knf2016',
+    check: { label: 'wartość obligacji (zł)', value: 101.49, tol: 0.01 },
     section: 'Wycena floatera',
     title: 'KNF 2016 · Floater 18 miesięcy przed wykupem',
     statement:
@@ -47,6 +48,7 @@ export const FLOATER_EXERCISES: readonly PracticeExercise[] = [
   },
   {
     id: 'fl-reset',
+    check: { label: 'cena dziś (zł)', value: 1000.0, tol: 0.01 },
     section: 'Wycena floatera',
     title: 'Własne · Dlaczego w dniu resetu P = N',
     statement:
@@ -68,6 +70,7 @@ export const FLOATER_EXERCISES: readonly PracticeExercise[] = [
   },
   {
     id: 'fl-clean',
+    check: { label: 'cena czysta (zł)', value: 996.42, tol: 0.02 },
     section: 'Wycena floatera',
     title: 'Własne · Cena brudna i czysta między resetami',
     statement:
@@ -96,6 +99,7 @@ export const FLOATER_EXERCISES: readonly PracticeExercise[] = [
   },
   {
     id: 'fl-duration',
+    check: { label: 'zmiana ceny floatera (%)', value: -0.93, tol: 0.01 },
     section: 'Ryzyko i marża',
     title: 'Własne · Floater a obligacja stałokuponowa przy wzroście stóp',
     statement:
@@ -118,6 +122,7 @@ export const FLOATER_EXERCISES: readonly PracticeExercise[] = [
   },
   {
     id: 'fl-margin',
+    check: { label: 'cena w punkcie a) (zł)', value: 986.79, tol: 0.02 },
     section: 'Ryzyko i marża',
     title: 'Własne · Marża kwotowana a marża wymagana',
     statement:
@@ -139,6 +144,7 @@ export const FLOATER_EXERCISES: readonly PracticeExercise[] = [
   },
   {
     id: 'fl-credit',
+    check: { label: 'cena w punkcie b) (zł)', value: 957.88, tol: 0.02 },
     section: 'Ryzyko i marża',
     title: 'Własne · Wzrost stóp a obniżenie ratingu emitenta',
     statement:
@@ -163,6 +169,7 @@ export const FLOATER_EXERCISES: readonly PracticeExercise[] = [
   },
   {
     id: 'fl-collar',
+    check: { label: 'suma kuponów (zł)', value: 225, tol: 0.01 },
     section: 'Cap, floor i inverse floater',
     title: 'Własne · Kupony floatera z capem i floorem',
     statement:
@@ -192,6 +199,7 @@ export const FLOATER_EXERCISES: readonly PracticeExercise[] = [
   },
   {
     id: 'fl-caplet',
+    check: { label: 'cena floatera z capem (zł)', value: 990.74, tol: 0.02 },
     section: 'Cap, floor i inverse floater',
     title: 'Własne · Wartość capa i floora w ostatnim okresie',
     statement:
@@ -221,6 +229,7 @@ export const FLOATER_EXERCISES: readonly PracticeExercise[] = [
   },
   {
     id: 'fl-inverse',
+    check: { label: 'zmiana ceny inverse floatera (%)', value: -5.25, tol: 0.01 },
     section: 'Cap, floor i inverse floater',
     title: 'Własne · Inverse floater z podziału obligacji stałokuponowej',
     statement:
@@ -252,6 +261,7 @@ export const FLOATER_EXERCISES: readonly PracticeExercise[] = [
   },
   {
     id: 'fl-knf2009-3',
+    check: { label: 'wartość obligacji zamiennej (zł)', value: 1030.27, tol: 0.05 },
     section: 'Obligacje zamienne',
     title: 'KNF 2009 · Obligacja zamienna z kuponem stałym',
     statement:
@@ -290,6 +300,7 @@ export const FLOATER_EXERCISES: readonly PracticeExercise[] = [
   },
   {
     id: 'fl-knf2009-4',
+    check: { label: 'marża (p.b.)', value: 78, tol: 1 },
     section: 'Obligacje zamienne',
     title: 'KNF 2009 · Floater zamienny: marża, przy której cena = nominał',
     statement:
@@ -318,6 +329,7 @@ export const FLOATER_EXERCISES: readonly PracticeExercise[] = [
   },
   {
     id: 'fl-premium',
+    check: { label: 'premia konwersyjna (%)', value: 71.71, tol: 0.02 },
     section: 'Obligacje zamienne',
     title: 'Własne · Wartość konwersyjna i premia konwersyjna',
     statement:

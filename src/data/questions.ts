@@ -144,7 +144,7 @@ export const QUIZ_QUESTIONS: readonly RawQuizQuestion[] = [
       'Krzywa spot (obligacje zerokuponowe, wolne od ryzyka): 1 rok 6%, 2 lata 7%, 3 lata 8%. Obowiązuje teoria oczekiwań.  Trzyletnia obligacja kuponowa: nominał 1000, kupon roczny 9% (płatny na koniec roku). Ile będzie warty za 2 lata kupon otrzymany po 1 roku, reinwestowany po oczekiwanej stopie?',
     odpowiedzi: ['95,40', '90,00', '97,21', '96,30'],
     poprawna: 2,
-    wyjasnienie: '90 · (1 + f(1,2)) = 90 · 1,08 = 97,21.',
+    wyjasnienie: '90 · (1 + f(1,2)) = 90 · 1,080094 = 97,21.',
   },
   {
     id: 15,
@@ -164,7 +164,7 @@ export const QUIZ_QUESTIONS: readonly RawQuizQuestion[] = [
       'Krzywa spot (obligacje zerokuponowe, wolne od ryzyka): 1 rok 6%, 2 lata 7%, 3 lata 8%. Obowiązuje teoria oczekiwań.  Trzyletnia obligacja kuponowa: nominał 1000, kupon roczny 9% (płatny na koniec roku). Ile wynosi oczekiwana wartość końcowa inwestycji po 2 latach (kupony z reinwestycją + cena)?',
     odpowiedzi: ['1177,86', '1170,66', '1087,86', '1176,06'],
     poprawna: 0,
-    wyjasnienie: 'W₂ = 90·1,08 + 90 + 990,66 = 1177,86.',
+    wyjasnienie: 'W₂ = 90·1,080094 + 90 + 990,66 = 1177,86.',
   },
   {
     id: 17,
@@ -283,10 +283,10 @@ export const QUIZ_QUESTIONS: readonly RawQuizQuestion[] = [
     temat: 'Teoria',
     pytanie: 'Dlaczego obligację kuponową wycenia się stopami spot dla każdego przepływu?',
     odpowiedzi: [
-      'Bo tak wymaga definicja rentowności bieżącej',
+      'Bo tak wymaga definicja rentowności bieżącej (CY)',
       'Bo YTM obligacji jest zawsze równe stopie 3-letniej',
       'Bo kupony są wolne od ryzyka, a nominał nie jest',
-      'Bo to portfel zerokuponówek; inna cena daje arbitraż',
+      'Bo to portfel zerokuponówek; inna cena da arbitraż',
     ],
     poprawna: 3,
     wyjasnienie:

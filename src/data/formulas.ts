@@ -2,9 +2,9 @@ import { FormulaGroup, NotationItem } from '../types';
 
 export const NOTATION_ITEMS: readonly NotationItem[] = [
   { symbolTex: 'N', description: 'wartość nominalna' },
-  { symbolTex: 'c,\; C', description: 'stopa kuponowa (c) i roczna kwota kuponu (C = c · N)' },
+  { symbolTex: 'c,\\; C', description: 'stopa kuponowa (c) i roczna kwota kuponu (C = c · N)' },
   { symbolTex: 'm', description: 'liczba płatności kuponu w roku (1 – rocznie, 2 – półrocznie)' },
-  { symbolTex: 'T,\; n', description: 'lata do wykupu (T) i liczba okresów kuponowych (n = T · m)' },
+  { symbolTex: 'T,\\; n', description: 'lata do wykupu (T) i liczba okresów kuponowych (n = T · m)' },
   { symbolTex: 'y', description: 'rentowność do wykupu (YTM), stopa roczna nominalna' },
   { symbolTex: 's_n', description: 'stopa spot (YTM obligacji zerokuponowej) na n lat, kapitalizacja roczna' },
   { symbolTex: 'f(t,T)', description: 'stopa terminowa (forward), annualizowana, na okres od roku t do roku T' },
@@ -13,9 +13,9 @@ export const NOTATION_ITEMS: readonly NotationItem[] = [
   { symbolTex: 'CF_k', description: 'przepływ pieniężny w roku (okresie) k' },
   { symbolTex: 'AI', description: 'odsetki narosłe (accrued interest)' },
   { symbolTex: 'h', description: 'horyzont inwestycji w latach' },
-  { symbolTex: 'D_{Mac},\; D_{Mod}', description: 'duration Macaulaya (w latach) i duration zmodyfikowane' },
+  { symbolTex: 'D_{Mac},\\; D_{Mod}', description: 'duration Macaulaya (w latach) i duration zmodyfikowane' },
   { symbolTex: 'Conv', description: 'wypukłość (convexity); w konwencji ΔP/P ≈ −D_Mod·Δy + ½·Conv·(Δy)²' },
-  { symbolTex: 'q,\; d', description: 'marża floatera: kwotowana w warunkach emisji (q) i wymagana przez rynek (d)' },
+  { symbolTex: 'q,\\; d', description: 'marża floatera: kwotowana w warunkach emisji (q) i wymagana przez rynek (d)' },
   { symbolTex: '\\tau', description: 'czas do najbliższego resetu kuponu floatera, w latach' },
 ];
 
@@ -49,7 +49,7 @@ const BASIC_GROUPS: readonly FormulaGroup[] = [
       },
       { label: 'Przybliżenie kontrolne YTM', tex: 'YTM \\approx \\dfrac{C + (N - P)/T}{(N + P)/2}' },
       { label: 'Efektywna stopa roczna', tex: 'EAR = \\left(1 + \\dfrac{y}{m}\\right)^m - 1' },
-      { label: 'Relacje (premia / dyskonto)', tex: 'P > N: \; c > CY > y, \\qquad P < N: \; c < CY < y' },
+      { label: 'Relacje (premia / dyskonto)', tex: 'P > N: \\; c > CY > y, \\qquad P < N: \\; c < CY < y' },
     ],
   },
   {

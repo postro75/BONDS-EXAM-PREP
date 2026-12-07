@@ -100,7 +100,7 @@ export const THEORY_TOPICS: readonly TheoryTopic[] = [
       title: 'Przykład: obligacja 3-letnia, kupon 9%, krzywa 6%, 7%, 8%',
       steps: [
         { text: 'Dziś każdy przepływ dyskontujemy własną stopą spot:', tex: 'P_0 = \\dfrac{90}{1{,}06} + \\dfrac{90}{1{,}07^2} + \\dfrac{1090}{1{,}08^3} = 84{,}91 + 78{,}61 + 865{,}28 = 1028{,}79' },
-        { text: 'Za rok (po wypłacie kuponu) pozostałe przepływy dyskontujemy oczekiwanymi stopami f(1,2) = 8,01% i f(1,3) = 9,01%:', tex: 'P_1 = \\dfrac{90}{1{,}0801} + \\dfrac{1090}{1{,}0901^2} = 1000{,}52' },
+        { text: 'Za rok (po wypłacie kuponu) pozostałe przepływy dyskontujemy oczekiwanymi stopami f(1,2) = 8,01% i f(1,3) = 9,01%:', tex: 'P_1 = \\dfrac{90}{1{,}080094} + \\dfrac{1090}{1{,}090141^2} = 1000{,}52' },
         { text: 'Cena spadła z 1028,79 do 1000,52 – premia zanika w miarę zbliżania się wykupu.' },
       ],
     },
@@ -140,7 +140,8 @@ export const THEORY_TOPICS: readonly TheoryTopic[] = [
     derivation: {
       title: 'Wyprowadzenie: dlaczego przy teorii oczekiwań TR_h = s_h',
       steps: [
-        { text: 'Przepływ CF_k kosztuje dziś CF_k/(1 + s_k)^k. Z braku arbitrażu (1 + s_k)^k = (1 + s_h)^h · (1 + f(h,k))^(k−h), więc jego oczekiwana wartość w chwili h (zdyskontowana albo zreinwestowana po stopach terminowych) wynosi:', tex: 'V_h(CF_k) = CF_k \\cdot \\dfrac{(1+s_h)^h}{(1+s_k)^k}' },
+        { text: 'Przepływ CF_k kosztuje dziś tyle, ile jego wartość zdyskontowana stopą spot s_k. Z warunku braku arbitrażu:', tex: '(1+s_k)^k = (1+s_h)^h \\cdot (1+f(h,k))^{k-h}' },
+        { text: 'Dlatego oczekiwana wartość tego przepływu w chwili h (zdyskontowanego albo zreinwestowanego po stopach terminowych) wynosi:', tex: 'V_h(CF_k) = CF_k \\cdot \\dfrac{(1+s_h)^h}{(1+s_k)^k}' },
         { text: 'Sumując po wszystkich przepływach:', tex: 'W_h = (1+s_h)^h \\sum_k \\dfrac{CF_k}{(1+s_k)^k} = P_0 \\cdot (1+s_h)^h \\;\\Rightarrow\\; \\left(\\dfrac{W_h}{P_0}\\right)^{1/h} - 1 = s_h' },
         { text: 'Sprawdzenie na obligacji 9%: 1028,79 · 1,07² = 1177,86 = W₂, więc TR₂ = 7,00% = s₂.' },
       ],

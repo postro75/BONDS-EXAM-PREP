@@ -218,9 +218,9 @@ export const QUIZ_QUESTIONS_PART2: readonly RawQuizQuestion[] = [
     temat: 'Podstawy',
     pytanie: 'Kiedy inwestor faktycznie zrealizuje stopę zwrotu równą YTM z dnia zakupu?',
     odpowiedzi: [
-      'Gdy stopy nie zmienią się do dnia wypłaty pierwszego kuponu',
+      'Gdy stopy nie zmienią się do dnia wypłaty pierwszego kuponu obligacji',
       'Zawsze, gdy emitentem obligacji jest Skarb Państwa',
-      'Gdy trzyma do wykupu bez niewypłacalności, a kupony reinwestuje po YTM',
+      'Gdy trzyma do wykupu, emitent płaci, a kupony reinwestuje po YTM',
       'Gdy kupił obligację po cenie równej nominałowi i trzyma ją rok',
     ],
     poprawna: 2,
@@ -259,7 +259,7 @@ export const QUIZ_QUESTIONS_PART2: readonly RawQuizQuestion[] = [
     pytanie: 'Co dzieje się z ceną obligacji z premią w miarę zbliżania się terminu wykupu, jeśli YTM się nie zmienia?',
     odpowiedzi: [
       'Nie zmienia się, bo YTM jest stała',
-      'Spada w kierunku nominału (pull to par)',
+      'Spada w kierunku nominału',
       'Spada poniżej nominału przed wykupem',
       'Rośnie, bo kupony są wyższe od YTM',
     ],
@@ -296,7 +296,7 @@ export const QUIZ_QUESTIONS_PART2: readonly RawQuizQuestion[] = [
       'Do obligacji stałokuponowych z kuponem rocznym',
       'Do lokat bankowych o stałym oprocentowaniu',
       'Do obligacji zerokuponowych o długim terminie',
-      'Do obligacji z opcjami wbudowanymi (np. callable) i MBS',
+      'Do obligacji z opcjami (np. callable) i MBS',
     ],
     poprawna: 3,
     wyjasnienie:
