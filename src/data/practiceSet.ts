@@ -3,7 +3,7 @@
  * Fragmenty w $...$ są składane jako wzory (KaTeX).
  * Wszystkie liczby przeliczone numerycznie (kapitalizacja roczna, o ile nie podano inaczej);
  * zaokrąglenia dopiero w wynikach pośrednich pokazywanych w krokach.
- * Konwencja wypukłości jak w zakładkach: ΔP/P ≈ −D_Mod·Δy + ½·C·(Δy)², C – wypukłość.
+ * Konwencja wypukłości jak w zakładkach: ΔP/P ≈ −D_Mod·Δy + ½·Conv·(Δy)², Conv – wypukłość.
  */
 
 export type PracticeSection = string;
@@ -195,7 +195,7 @@ export const PRACTICE_EXERCISES: readonly PracticeExercise[] = [
         tex: '\\begin{array}{c|c|c|c} t & t(t+1) & PV_t & t(t+1) \\cdot PV_t \\\\ \\hline 1 & 2 & 56{,}07 & 112{,}15 \\\\ 2 & 6 & 52{,}41 & 314{,}44 \\\\ 3 & 12 & 48{,}98 & 587{,}73 \\\\ 4 & 20 & 808{,}67 & 16\\,173{,}38 \\\\ \\hline \\Sigma & & & 17\\,187{,}70 \\end{array}',
       },
       {
-        tex: 'C = \\dfrac{17\\,187{,}70}{966{,}13 \\cdot 1{,}07^2} = \\dfrac{17\\,187{,}70}{1106{,}12} = 15{,}5387',
+        tex: 'Conv = \\dfrac{17\\,187{,}70}{966{,}13 \\cdot 1{,}07^2} = \\dfrac{17\\,187{,}70}{1106{,}12} = 15{,}5387',
       },
       {
         text: 'Wzrost YTM o 2 p.p. ($\\Delta y = +0{,}02$):',
@@ -213,7 +213,7 @@ export const PRACTICE_EXERCISES: readonly PracticeExercise[] = [
         text: 'Samo duration myli się o ok. 3 zł w obu kierunkach (zawsze zaniża cenę). Z wypukłością błąd spada do ok. 0,11 zł.',
       },
     ],
-    result: 'C = 15,5387; przy +2 p.p. cena ≈ 902,92 zł (dokładnie 902,81); przy −2 p.p. ≈ 1035,35 zł (dokładnie 1035,46)',
+    result: 'Conv = 15,5387; przy +2 p.p. cena ≈ 902,92 zł (dokładnie 902,81); przy −2 p.p. ≈ 1035,35 zł (dokładnie 1035,46)',
   },
   {
     id: 'z9',
@@ -233,7 +233,7 @@ export const PRACTICE_EXERCISES: readonly PracticeExercise[] = [
         tex: 'C_{Eff} = \\dfrac{P_{-} + P_{+} - 2P_0}{P_0 \\cdot (\\Delta y)^2} = \\dfrac{1{,}5017}{966{,}1279 \\cdot 0{,}0001} = 15{,}54',
       },
       {
-        text: 'Wyniki są bardzo bliskie $D_{Mod} = 3{,}4268$ i $C = 15{,}5387$, bo obligacja nie ma opcji wbudowanych.',
+        text: 'Wyniki są bardzo bliskie $D_{Mod} = 3{,}4268$ i $Conv = 15{,}5387$, bo obligacja nie ma opcji wbudowanych.',
       },
     ],
     result: 'D_Eff = 3,4282; C_Eff = 15,54',

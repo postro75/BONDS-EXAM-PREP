@@ -1,41 +1,145 @@
 import { FormulaGroup, NotationItem } from '../types';
 
 export const NOTATION_ITEMS: readonly NotationItem[] = [
+  { symbolTex: 'N', description: 'wartość nominalna' },
+  { symbolTex: 'c,\; C', description: 'stopa kuponowa (c) i roczna kwota kuponu (C = c · N)' },
+  { symbolTex: 'm', description: 'liczba płatności kuponu w roku (1 – rocznie, 2 – półrocznie)' },
+  { symbolTex: 'T,\; n', description: 'lata do wykupu (T) i liczba okresów kuponowych (n = T · m)' },
+  { symbolTex: 'y', description: 'rentowność do wykupu (YTM), stopa roczna nominalna' },
+  { symbolTex: 's_n', description: 'stopa spot (YTM obligacji zerokuponowej) na n lat, kapitalizacja roczna' },
+  { symbolTex: 'f(t,T)', description: 'stopa terminowa (forward), annualizowana, na okres od roku t do roku T' },
+  { symbolTex: 'E({}_t s_n)', description: 'oczekiwana za t lat stopa spot na n lat' },
+  { symbolTex: 'P_t', description: 'cena obligacji w chwili t (P₀ – cena dziś)' },
+  { symbolTex: 'CF_k', description: 'przepływ pieniężny w roku (okresie) k' },
+  { symbolTex: 'AI', description: 'odsetki narosłe (accrued interest)' },
+  { symbolTex: 'h', description: 'horyzont inwestycji w latach' },
+  { symbolTex: 'D_{Mac},\; D_{Mod}', description: 'duration Macaulaya (w latach) i duration zmodyfikowane' },
+  { symbolTex: 'Conv', description: 'wypukłość (convexity); w konwencji ΔP/P ≈ −D_Mod·Δy + ½·Conv·(Δy)²' },
+  { symbolTex: 'q,\; d', description: 'marża floatera: kwotowana w warunkach emisji (q) i wymagana przez rynek (d)' },
+  { symbolTex: '\\tau', description: 'czas do najbliższego resetu kuponu floatera, w latach' },
+];
+
+
+const BASIC_GROUPS: readonly FormulaGroup[] = [
   {
-    symbolTex: 's_n',
-    description: 'stopa spot (YTM obligacji zerokuponowej) na n lat, kapitalizacja roczna',
+    id: 101,
+    section: 'Podstawy i wycena',
+    title: 'Cena obligacji',
+    subpartRef: 'Podstawy, Wycena',
+    formulas: [
+      { label: 'Obligacja kuponowa (kupon roczny)', tex: 'P = \\sum_{t=1}^{T} \\dfrac{C}{(1+y)^t} + \\dfrac{N}{(1+y)^T}' },
+      { label: 'Postać renty', tex: 'P = C \\cdot \\dfrac{1 - (1+y)^{-T}}{y} + \\dfrac{N}{(1+y)^T}' },
+      { label: 'Kupony płacone m razy w roku', tex: 'P = \\sum_{k=1}^{n} \\dfrac{C/m}{(1+y/m)^k} + \\dfrac{N}{(1+y/m)^{n}}, \\qquad n = T \\cdot m' },
+      { label: 'Obligacja zerokuponowa i jej YTM', tex: 'P = \\dfrac{N}{(1+y)^T}, \\qquad y = \\left(\\dfrac{N}{P}\\right)^{1/T} - 1' },
+      { label: 'Wycena stopami spot', tex: 'P = \\sum_{t=1}^{T} \\dfrac{CF_t}{(1+s_t)^t}' },
+    ],
   },
   {
-    symbolTex: 'f(t,T)',
-    description: 'stopa terminowa (forward), annualizowana, na okres od roku t do roku T',
+    id: 102,
+    section: 'Podstawy i wycena',
+    title: 'Miary rentowności',
+    subpartRef: 'Podstawy, Wycena',
+    formulas: [
+      { label: 'Rentowność bieżąca', tex: 'CY = \\dfrac{C}{P}' },
+      { label: 'Definicja YTM (rozwiązywana iteracyjnie)', tex: 'P_{\\text{rynk}} = \\sum_{t=1}^{T} \\dfrac{CF_t}{(1+y)^t}' },
+      {
+        label: 'Interpolacja liniowa YTM',
+        tex: 'y \\approx y_1 + \\dfrac{P(y_1) - P}{P(y_1) - P(y_2)} \\cdot (y_2 - y_1)',
+        note: 'Cena rynkowa P musi leżeć między P(y₁) a P(y₂); inaczej to ekstrapolacja.',
+      },
+      { label: 'Przybliżenie kontrolne YTM', tex: 'YTM \\approx \\dfrac{C + (N - P)/T}{(N + P)/2}' },
+      { label: 'Efektywna stopa roczna', tex: 'EAR = \\left(1 + \\dfrac{y}{m}\\right)^m - 1' },
+      { label: 'Relacje (premia / dyskonto)', tex: 'P > N: \; c > CY > y, \\qquad P < N: \; c < CY < y' },
+    ],
   },
   {
-    symbolTex: 'E({}_t s_n)',
-    description: 'oczekiwana za t lat stopa spot na n lat',
+    id: 103,
+    section: 'Podstawy i wycena',
+    title: 'Cena czysta, brudna i odsetki narosłe',
+    subpartRef: 'Wycena',
+    formulas: [
+      { label: 'Ułamek okresu do najbliższego kuponu', tex: 'w = \\dfrac{\\text{dni do najbliższego kuponu}}{\\text{dni w okresie kuponowym}}' },
+      { label: 'Cena brudna', tex: 'P_{\\text{brudna}} = \\sum_{k=1}^{K} \\dfrac{CF_k}{(1+y/m)^{k-1+w}}' },
+      { label: 'Odsetki narosłe i cena czysta', tex: 'AI = \\dfrac{C}{m}\\,(1-w), \\qquad P_{\\text{czysta}} = P_{\\text{brudna}} - AI' },
+    ],
+  },
+];
+
+const DURATION_GROUPS: readonly FormulaGroup[] = [
+  {
+    id: 201,
+    section: 'Duration i wypukłość',
+    title: 'Duration',
+    subpartRef: 'Duration',
+    formulas: [
+      { label: 'Duration Macaulaya', tex: 'D_{Mac} = \\dfrac{1}{P_0} \\sum_{t=1}^{T} \\dfrac{t \\cdot CF_t}{(1+y)^t}' },
+      { label: 'Duration zmodyfikowane', tex: 'D_{Mod} = \\dfrac{D_{Mac}}{1 + y/m}' },
+      { label: 'Duration efektywne', tex: 'D_{Eff} = \\dfrac{P_{-} - P_{+}}{2 \\cdot P_0 \\cdot \\Delta y}' },
+      { label: 'DV01 (BPV)', tex: 'DV01 = D_{Mod} \\cdot P_0 \\cdot 0{,}0001' },
+      { label: 'Zerokupon i obligacja wieczysta', tex: 'D_{Mac}^{zero} = T, \\qquad D_{Mac}^{wieczysta} = \\dfrac{1+y}{y}' },
+      { label: 'Portfel (wagi rynkowe)', tex: 'D_p = \\sum_i v_i D_i, \\qquad Conv_p = \\sum_i v_i Conv_i' },
+    ],
   },
   {
-    symbolTex: 'N,\\; C',
-    description: 'wartość nominalna (N) oraz kupon roczny (C = c · N)',
+    id: 202,
+    section: 'Duration i wypukłość',
+    title: 'Wypukłość i zmiana ceny',
+    subpartRef: 'Duration',
+    formulas: [
+      { label: 'Wypukłość (kapitalizacja roczna)', tex: 'Conv = \\dfrac{1}{P_0 (1+y)^2} \\sum_{t=1}^{T} \\dfrac{t(t+1) \\cdot CF_t}{(1+y)^t}' },
+      { label: 'Wypukłość efektywna', tex: 'Conv_{Eff} = \\dfrac{P_{-} + P_{+} - 2P_0}{P_0 \\cdot (\\Delta y)^2}' },
+      { label: 'Zmiana ceny: duration + wypukłość', tex: '\\dfrac{\\Delta P}{P_0} \\approx -D_{Mod} \\cdot \\Delta y + \\tfrac{1}{2} \\cdot Conv \\cdot (\\Delta y)^2' },
+    ],
   },
   {
-    symbolTex: 'P_t',
-    description: 'cena obligacji w chwili t (P₀ – cena dziś)',
+    id: 203,
+    section: 'Duration i wypukłość',
+    title: 'Immunizacja',
+    subpartRef: 'Duration',
+    formulas: [
+      { label: 'Warunki Redingtona', tex: 'PV_A = PV_L, \\qquad D_A = D_L = H, \\qquad Conv_A \\ge Conv_L' },
+      { label: 'Barbell z dwóch instrumentów (t₁ < H < t₂)', tex: 'w_2 = \\dfrac{H - t_1}{t_2 - t_1}, \\qquad w_1 = 1 - w_2' },
+      { label: 'Rozproszenie przepływów', tex: 'M^2 = \\sum_t w_t (t - H)^2' },
+      { label: 'Zabezpieczenie przez DV01', tex: 'n_H = \\dfrac{DV01_{\\text{pozycji}}}{DV01_{\\text{instrumentu}}}' },
+    ],
+  },
+];
+
+const FLOATER_GROUPS: readonly FormulaGroup[] = [
+  {
+    id: 301,
+    section: 'Floatery',
+    title: 'Wycena floatera',
+    subpartRef: 'Floatery',
+    formulas: [
+      { label: 'Kupon za okres k', tex: 'C_k = N \\cdot \\dfrac{r_{k-1} + q}{m}' },
+      { label: 'Cena w dniu resetu (d = q)', tex: 'P = N' },
+      { label: 'Cena między resetami (brudna)', tex: 'P = \\dfrac{N + C_{ustalony}}{(1+r)^{\\tau}}' },
+      { label: 'Duration', tex: 'D_{Mac} = \\tau, \\qquad D_{Mod} = \\dfrac{\\tau}{1 + r/m}' },
+      { label: 'Marża wymagana d ≠ q (w dniu resetu)', tex: 'P = N - N \\cdot \\dfrac{d - q}{m} \\cdot \\dfrac{1 - (1+i)^{-n}}{i}, \\qquad i = \\dfrac{r + d}{m}' },
+    ],
   },
   {
-    symbolTex: 'CF_k',
-    description: 'przepływ pieniężny w roku k',
-  },
-  {
-    symbolTex: 'h',
-    description: 'horyzont inwestycji w latach',
+    id: 302,
+    section: 'Floatery',
+    title: 'Opcje wbudowane i obligacje zamienne',
+    subpartRef: 'Floatery',
+    formulas: [
+      { label: 'Cap, floor, collar', tex: 'P^{cap} = P^{fl} - \\text{Cap}, \\qquad P^{floor} = P^{fl} + \\text{Floor}' },
+      { label: 'Inverse floater', tex: 'P^{inv} = P^{st} - P^{fl}, \\qquad D^{inv} = \\dfrac{P^{st} D^{st} - P^{fl} D^{fl}}{P^{inv}}' },
+      { label: 'Obligacja zamienna', tex: 'V = B + k \\cdot C_{BS}, \\qquad K = \\dfrac{N}{k}' },
+      { label: 'Wartość i premia konwersyjna', tex: 'WK = k \\cdot S_0, \\qquad \\text{premia} = \\dfrac{V - WK}{WK}' },
+    ],
   },
 ];
 
 export const FORMULA_GROUPS: readonly FormulaGroup[] = [
+  ...BASIC_GROUPS,
   {
     id: 1,
     title: 'Stopy terminowe',
-    subpartRef: 'Podpunkt 4.1',
+    section: 'Struktura terminowa',
+    subpartRef: 'Teoria · wariant 2, podpunkt 4.1',
     intro: 'Podstawowa zależność wynikająca z zasady braku arbitrażu:',
     formulas: [
       {
@@ -59,7 +163,8 @@ export const FORMULA_GROUPS: readonly FormulaGroup[] = [
   {
     id: 2,
     title: 'Teoria oczekiwań',
-    subpartRef: 'Podpunkt 4.2',
+    section: 'Struktura terminowa',
+    subpartRef: 'Teoria · wariant 2, podpunkt 4.2',
     intro: 'Stopa terminowa jest nieobciążoną prognozą przyszłej stopy spot:',
     formulas: [
       {
@@ -72,7 +177,8 @@ export const FORMULA_GROUPS: readonly FormulaGroup[] = [
   {
     id: 3,
     title: 'Cena obligacji zerokuponowej',
-    subpartRef: 'Podpunkt 4.3',
+    section: 'Struktura terminowa',
+    subpartRef: 'Teoria · wariant 2, podpunkt 4.3',
     formulas: [
       {
         label: 'Cena dziś',
@@ -87,7 +193,8 @@ export const FORMULA_GROUPS: readonly FormulaGroup[] = [
   {
     id: 4,
     title: 'Cena obligacji kuponowej ze stóp spot',
-    subpartRef: 'Podpunkt 4.4',
+    section: 'Struktura terminowa',
+    subpartRef: 'Teoria · wariant 2, podpunkt 4.4',
     formulas: [
       {
         label: 'Cena dziś (portfel obligacji zerokuponowych)',
@@ -108,7 +215,8 @@ export const FORMULA_GROUPS: readonly FormulaGroup[] = [
   {
     id: 5,
     title: 'Rentowność bieżąca',
-    subpartRef: 'Podpunkt 4.4',
+    section: 'Struktura terminowa',
+    subpartRef: 'Teoria · wariant 2, podpunkt 4.4',
     formulas: [
       {
         label: 'Current yield (CY)',
@@ -120,7 +228,8 @@ export const FORMULA_GROUPS: readonly FormulaGroup[] = [
   {
     id: 6,
     title: 'Całkowita stopa zwrotu w horyzoncie',
-    subpartRef: 'Podpunkty 4.3, 4.4',
+    section: 'Struktura terminowa',
+    subpartRef: 'Teoria · wariant 2, podpunkty 4.3, 4.4',
     formulas: [
       {
         label: 'Horyzont 1 rok',
@@ -140,7 +249,8 @@ export const FORMULA_GROUPS: readonly FormulaGroup[] = [
   {
     id: 7,
     title: 'Annualizacja stopy zwrotu',
-    subpartRef: 'Podpunkt 4.4b',
+    section: 'Struktura terminowa',
+    subpartRef: 'Teoria · wariant 2, podpunkt 4.4b',
     formulas: [
       {
         label: 'Annualizowana całkowita stopa zwrotu (średnia geometryczna)',
@@ -151,7 +261,8 @@ export const FORMULA_GROUPS: readonly FormulaGroup[] = [
   {
     id: 8,
     title: 'Sprawdzian z teorii oczekiwań',
-    subpartRef: 'Weryfikacja (4.3, 4.4)',
+    section: 'Struktura terminowa',
+    subpartRef: 'Teoria · weryfikacja (4.3, 4.4)',
     intro:
       'Przy czystej teorii oczekiwań oczekiwana annualizowana stopa zwrotu z dowolnej obligacji wolnej od ryzyka w horyzoncie h lat równa się stopie spot s_h:',
     formulas: [
@@ -162,4 +273,6 @@ export const FORMULA_GROUPS: readonly FormulaGroup[] = [
       },
     ],
   },
+  ...DURATION_GROUPS,
+  ...FLOATER_GROUPS,
 ];

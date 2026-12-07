@@ -238,27 +238,27 @@ export const DC_SECTIONS: readonly DcSection[] = [
     formulas: [
       {
         label: 'Definicja',
-        tex: 'C = \\dfrac{1}{P_0} \\cdot \\dfrac{d^2 P}{dy^2}',
+        tex: 'Conv = \\dfrac{1}{P_0} \\cdot \\dfrac{d^2 P}{dy^2}',
       },
       {
         label: 'Wzór dla kapitalizacji rocznej',
-        tex: 'C = \\dfrac{1}{P_0 \\,(1+y)^2} \\sum_{t=1}^{T} \\dfrac{t\\,(t+1) \\cdot CF_t}{(1+y)^t}',
+        tex: 'Conv = \\dfrac{1}{P_0 \\,(1+y)^2} \\sum_{t=1}^{T} \\dfrac{t\\,(t+1) \\cdot CF_t}{(1+y)^t}',
       },
       {
         label: 'Kupony płatne m razy w roku (k – numer okresu, n – liczba okresów)',
-        tex: 'C = \\dfrac{1}{m^2} \\cdot \\dfrac{1}{P_0 \\left(1 + \\frac{y}{m}\\right)^2} \\sum_{k=1}^{n} \\dfrac{k\\,(k+1) \\cdot CF_k}{\\left(1 + \\frac{y}{m}\\right)^k}',
+        tex: 'Conv = \\dfrac{1}{m^2} \\cdot \\dfrac{1}{P_0 \\left(1 + \\frac{y}{m}\\right)^2} \\sum_{k=1}^{n} \\dfrac{k\\,(k+1) \\cdot CF_k}{\\left(1 + \\frac{y}{m}\\right)^k}',
         note: 'Dzielenie przez m² zamienia wypukłość liczoną w okresach na wypukłość w latach.',
       },
       {
         label: 'Wypukłość pieniężna',
-        tex: 'C_{\\$} = C \\cdot P_0',
+        tex: 'Conv_{\\$} = Conv \\cdot P_0',
       },
     ],
     symbols: [
-      { tex: 'C', desc: 'wypukłość (w latach²); w tej zakładce C oznacza wypukłość, nie kupon (w zakładce Podstawy: Conv)' },
+      { tex: 'Conv', desc: 'wypukłość (w latach²); w całej aplikacji Conv oznacza wypukłość, a C – kwotę kuponu' },
       { tex: 'd^2P/dy^2', desc: 'druga pochodna ceny po rentowności (krzywizna)' },
       { tex: 't(t+1)', desc: 'czynnik z drugiej pochodnej czynnika dyskontującego 1/(1+y)ᵗ' },
-      { tex: 'C_{\\$}', desc: 'wypukłość pieniężna (w zł)' },
+      { tex: 'Conv_{\\$}', desc: 'wypukłość pieniężna (w zł)' },
     ],
     example: {
       title: 'Przykład: ta sama obligacja, y = 10%',
@@ -269,7 +269,7 @@ export const DC_SECTIONS: readonly DcSection[] = [
         },
         {
           text: 'Wypukłość:',
-          tex: 'C = \\dfrac{10\\,279{,}19}{950{,}26 \\cdot 1{,}10^2} = \\dfrac{10\\,279{,}19}{1149{,}82} = 8{,}9398',
+          tex: 'Conv = \\dfrac{10\\,279{,}19}{950{,}26 \\cdot 1{,}10^2} = \\dfrac{10\\,279{,}19}{1149{,}82} = 8{,}9398',
         },
       ],
     },
@@ -284,11 +284,11 @@ export const DC_SECTIONS: readonly DcSection[] = [
     formulas: [
       {
         label: 'Definicja (druga różnica centralna)',
-        tex: 'C_{Eff} = \\dfrac{P_{-} + P_{+} - 2P_0}{P_0 \\cdot (\\Delta y)^2}',
+        tex: 'Conv_{Eff} = \\dfrac{P_{-} + P_{+} - 2P_0}{P_0 \\cdot (\\Delta y)^2}',
       },
     ],
     symbols: [
-      { tex: 'C_{Eff}', desc: 'wypukłość efektywna' },
+      { tex: 'Conv_{Eff}', desc: 'wypukłość efektywna' },
       { tex: 'P_{-},\\; P_{+}', desc: 'ceny przy rentowności y − Δy oraz y + Δy' },
       { tex: '(\\Delta y)^2', desc: 'kwadrat przesunięcia rentowności' },
     ],
@@ -297,7 +297,7 @@ export const DC_SECTIONS: readonly DcSection[] = [
       steps: [
         {
           text: 'Wypukłość efektywna:',
-          tex: 'C_{Eff} = \\dfrac{962{,}3664 + 938{,}3719 - 2 \\cdot 950{,}2630}{950{,}2630 \\cdot 0{,}005^2} = \\dfrac{0{,}2123}{0{,}023757} = 8{,}94',
+          tex: 'Conv_{Eff} = \\dfrac{962{,}3664 + 938{,}3719 - 2 \\cdot 950{,}2630}{950{,}2630 \\cdot 0{,}005^2} = \\dfrac{0{,}2123}{0{,}023757} = 8{,}94',
         },
         {
           text: 'Wynik zgodny z wypukłością analityczną 8,9398 (różnica dopiero na trzecim miejscu po przecinku).',
@@ -310,30 +310,30 @@ export const DC_SECTIONS: readonly DcSection[] = [
     title: 'Aproksymacja zmiany ceny: duration + wypukłość',
     subtitle: 'Rozwinięcie Taylora drugiego rzędu',
     description: [
-      'Łącząc duration (pierwsza pochodna) i wypukłość (druga pochodna) otrzymujemy rozwinięcie Taylora ceny względem rentowności. Składnik z wypukłością jest zawsze dodatni dla C > 0, niezależnie od kierunku zmiany stóp.',
-      'Uwaga na konwencje: część podręczników (np. Fabozzi) liczy „miarę wypukłości” z czynnikiem ½ już w definicji, np. (P₋ + P₊ − 2P₀) / (2·P₀·(Δy)²), i wtedy pisze ΔP/P ≈ −D·Δy + C·(Δy)². Wynik liczbowy zmiany ceny jest ten sam, różni się tylko zapis. Przed egzaminem sprawdź konwencję prowadzącego.',
+      'Łącząc duration (pierwsza pochodna) i wypukłość (druga pochodna) otrzymujemy rozwinięcie Taylora ceny względem rentowności. Składnik z wypukłością jest zawsze dodatni dla Conv > 0, niezależnie od kierunku zmiany stóp.',
+      'Uwaga na konwencje: część podręczników (np. Fabozzi) liczy „miarę wypukłości” z czynnikiem ½ już w definicji, np. (P₋ + P₊ − 2P₀) / (2·P₀·(Δy)²), i wtedy pisze ΔP/P ≈ −D_Mod·Δy + CM·(Δy)², gdzie CM = ½·Conv. Wynik liczbowy zmiany ceny jest ten sam, różni się tylko zapis. W zadaniu sprawdź, jak zdefiniowano wypukłość: jeśli podana wartość jest już „połówką”, nie mnoż jej przez ½.',
     ],
     formulas: [
       {
         label: 'Procentowa zmiana ceny',
-        tex: '\\dfrac{\\Delta P}{P_0} \\approx -D_{Mod} \\cdot \\Delta y + \\dfrac{1}{2} \\cdot C \\cdot (\\Delta y)^2',
+        tex: '\\dfrac{\\Delta P}{P_0} \\approx -D_{Mod} \\cdot \\Delta y + \\dfrac{1}{2} \\cdot Conv \\cdot (\\Delta y)^2',
       },
       {
         label: 'Zmiana ceny w złotych',
-        tex: '\\Delta P \\approx -D_{Mod} \\cdot P_0 \\cdot \\Delta y + \\dfrac{1}{2} \\cdot C \\cdot P_0 \\cdot (\\Delta y)^2',
+        tex: '\\Delta P \\approx -D_{Mod} \\cdot P_0 \\cdot \\Delta y + \\dfrac{1}{2} \\cdot Conv \\cdot P_0 \\cdot (\\Delta y)^2',
       },
       {
         label: 'Nowa cena',
-        tex: 'P_1 \\approx P_0 \\left[ 1 - D_{Mod} \\cdot \\Delta y + \\dfrac{1}{2} \\cdot C \\cdot (\\Delta y)^2 \\right]',
+        tex: 'P_1 \\approx P_0 \\left[ 1 - D_{Mod} \\cdot \\Delta y + \\dfrac{1}{2} \\cdot Conv \\cdot (\\Delta y)^2 \\right]',
       },
     ],
     symbols: [
       { tex: '-D_{Mod}\\,\\Delta y', desc: 'efekt duration (liniowy): zmiana ceny wzdłuż stycznej' },
-      { tex: '\\tfrac{1}{2} C (\\Delta y)^2', desc: 'korekta wypukłości: zawsze ≥ 0 dla C > 0' },
+      { tex: '\\tfrac{1}{2} Conv (\\Delta y)^2', desc: 'korekta wypukłości: zawsze ≥ 0 dla Conv > 0' },
       { tex: 'P_1', desc: 'przybliżona cena po zmianie rentowności' },
     ],
     example: {
-      title: 'Przykład: D_Mod = 2,5249, C = 8,9398, P₀ = 950,26',
+      title: 'Przykład: D_Mod = 2,5249, Conv = 8,9398, P₀ = 950,26',
       steps: [
         {
           text: 'Wzrost rentowności o 1 p.p. (Δy = +0,01):',
@@ -365,8 +365,8 @@ export const DC_SECTIONS: readonly DcSection[] = [
     formulas: [
       {
         label: 'Obligacja zerokuponowa',
-        tex: 'D_{Mac} = T, \\qquad D_{Mod} = \\dfrac{T}{1+y}, \\qquad C = \\dfrac{T\\,(T+1)}{(1+y)^2}',
-        note: 'Np. T = 5, y = 10%: D_Mac = 5; D_Mod = 4,5455; C = 30 / 1,21 = 24,79.',
+        tex: 'D_{Mac} = T, \\qquad D_{Mod} = \\dfrac{T}{1+y}, \\qquad Conv = \\dfrac{T\\,(T+1)}{(1+y)^2}',
+        note: 'Np. T = 5, y = 10%: D_Mac = 5; D_Mod = 4,5455; Conv = 30 / 1,21 = 24,79.',
       },
       {
         label: 'Obligacja wieczysta (perpetuity)',
@@ -375,7 +375,7 @@ export const DC_SECTIONS: readonly DcSection[] = [
       },
       {
         label: 'Duration i wypukłość portfela',
-        tex: 'D_p = \\sum_{i} v_i \\, D_i, \\qquad C_p = \\sum_{i} v_i \\, C_i, \\qquad v_i = \\dfrac{V_i}{\\sum_j V_j}',
+        tex: 'D_p = \\sum_{i} v_i \\, D_i, \\qquad Conv_p = \\sum_{i} v_i \\, Conv_i, \\qquad v_i = \\dfrac{V_i}{\\sum_j V_j}',
         note: 'Wagi rynkowe vᵢ. Np. 60% w obligacji z przykładu (D = 2,7774) i 40% w zerokuponowej 5-letniej (D = 5): D_p = 0,6·2,7774 + 0,4·5 = 3,6664. Ściśle obowiązuje dla równoległej zmiany rentowności wszystkich składników.',
       },
       {
@@ -389,7 +389,7 @@ export const DC_SECTIONS: readonly DcSection[] = [
       },
     ],
     symbols: [
-      { tex: 'D_p,\\; C_p', desc: 'duration i wypukłość portfela' },
+      { tex: 'D_p,\\; Conv_p', desc: 'duration i wypukłość portfela' },
       { tex: 'V_i,\\; v_i', desc: 'wartość rynkowa i-tego składnika oraz jego udział w wartości portfela' },
       { tex: 's_t', desc: 'stopa spot na t lat (YTM obligacji zerokuponowej)' },
       { tex: 'D_{FW}', desc: 'duration Fishera–Weila, liczone ze stóp spot zamiast jednej rentowności' },
@@ -409,7 +409,7 @@ export const DC_SECTIONS: readonly DcSection[] = [
     formulas: [
       {
         label: 'Warunki immunizacji (Redington)',
-        tex: 'PV_A = PV_L, \\qquad D_A = D_L = H, \\qquad C_A \\ge C_L',
+        tex: 'PV_A = PV_L, \\qquad D_A = D_L = H, \\qquad Conv_A \\ge Conv_L',
         note: 'Dla jednego zobowiązania płatnego w H jego duration równa się H. Trzeci warunek sprawia, że przy małej, równoległej zmianie stóp nadwyżka nie spada poniżej zera.',
       },
       {
@@ -424,14 +424,14 @@ export const DC_SECTIONS: readonly DcSection[] = [
       },
       {
         label: 'Wypukłość zerokuponu i portfela',
-        tex: 'C_t = \\dfrac{t\\,(t+1)}{(1+y)^2}, \\qquad C_p = \\sum_i w_i \\, C_i',
-        note: 'Przy y = 6%: bullet C = 110/1,1236 = 97,90; barbell C = 0,5556·5,34 + 0,4444·373,80 = 169,10.',
+        tex: 'Conv_t = \\dfrac{t\\,(t+1)}{(1+y)^2}, \\qquad Conv_p = \\sum_i w_i \\, Conv_i',
+        note: 'Przy y = 6%: bullet Conv = 110/1,1236 = 97,90; barbell Conv = 0,5556·5,34 + 0,4444·373,80 = 169,10.',
       },
     ],
     symbols: [
       { tex: 'PV_A,\\;PV_L', desc: 'wartość bieżąca aktywów i zobowiązania' },
       { tex: 'D_A,\\;D_L', desc: 'duration Macaulaya aktywów i zobowiązania' },
-      { tex: 'C_A,\\;C_L', desc: 'wypukłość aktywów i zobowiązania' },
+      { tex: 'Conv_A,\\;Conv_L', desc: 'wypukłość aktywów i zobowiązania' },
       { tex: 'H', desc: 'horyzont inwestycji, czyli termin płatności zobowiązania' },
       { tex: 'w_t', desc: 'udział wartości bieżącej przepływu z chwili t w wartości portfela' },
       { tex: 'M^2', desc: 'miara rozproszenia przepływów wokół horyzontu (ryzyko immunizacji)' },
@@ -445,7 +445,7 @@ export const DC_SECTIONS: readonly DcSection[] = [
         },
         {
           text: 'Porównanie portfeli o tym samym duration (10 lat):',
-          tex: '\\begin{array}{l|c|c} & \\text{Bullet} & \\text{Barbell} \\\\ \\hline \\text{Skład} & \\text{zerokupon 10 l.} & 55{,}56\\%\\text{ w 2 l.} + 44{,}44\\%\\text{ w 20 l.} \\\\ D_{Mac} & 10 & 10 \\\\ C & 97{,}90 & 169{,}10 \\\\ M^2 & 0 & 80 \\end{array}',
+          tex: '\\begin{array}{l|c|c} & \\text{Bullet} & \\text{Barbell} \\\\ \\hline \\text{Skład} & \\text{zerokupon 10 l.} & 55{,}56\\%\\text{ w 2 l.} + 44{,}44\\%\\text{ w 20 l.} \\\\ D_{Mac} & 10 & 10 \\\\ Conv & 97{,}90 & 169{,}10 \\\\ M^2 & 0 & 80 \\end{array}',
         },
         {
           text: 'Wartość w horyzoncie (t = 10) po natychmiastowym, równoległym przesunięciu krzywej:',
@@ -469,6 +469,6 @@ export const DC_SUMMARY_ROWS: readonly { measure: string; tex: string; value: st
   { measure: 'Duration zmodyfikowane', tex: 'D_{Mod}', value: '2,5249' },
   { measure: 'Duration efektywne (Δy = 0,5 p.p.)', tex: 'D_{Eff}', value: '2,5250' },
   { measure: 'DV01 / PVBP', tex: 'DV01', value: '0,2399 zł' },
-  { measure: 'Wypukłość', tex: 'C', value: '8,9398' },
-  { measure: 'Wypukłość efektywna (Δy = 0,5 p.p.)', tex: 'C_{Eff}', value: '8,94' },
+  { measure: 'Wypukłość', tex: 'Conv', value: '8,9398' },
+  { measure: 'Wypukłość efektywna (Δy = 0,5 p.p.)', tex: 'Conv_{Eff}', value: '8,94' },
 ];

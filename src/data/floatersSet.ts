@@ -82,7 +82,7 @@ export const FLOATER_EXERCISES: readonly PracticeExercise[] = [
       },
       {
         text: 'Narosłe odsetki za 4 z 12 miesięcy:',
-        tex: 'NO = 60 \\cdot \\dfrac{4}{12} = 20{,}00 \\text{ zł}',
+        tex: 'AI = 60 \\cdot \\dfrac{4}{12} = 20{,}00 \\text{ zł}',
       },
       {
         text: 'Cena czysta:',
@@ -230,7 +230,7 @@ export const FLOATER_EXERCISES: readonly PracticeExercise[] = [
         text: 'a) Łączny kupon: $50 \\cdot r + 50 \\cdot (12\\% - r) = 50 \\cdot 12\\% = 6$ mln zł, czyli 6% od 100 mln zł, niezależnie od r.',
       },
       {
-        text: 'b) Przy 6% obligacja stałokuponowa kosztuje 100 mln zł, floater w dniu resetu 50 mln zł, więc inverse floater 50 mln zł. Duration Macaulaya obligacji stałokuponowej 2,8334, floatera w dniu resetu 0:',
+        text: 'b) Przy 6% obligacja stałokuponowa kosztuje 100 mln zł, floater w dniu resetu 50 mln zł, więc inverse floater 50 mln zł. Duration Macaulaya obligacji stałokuponowej wynosi 2,8334. Kupony nie są jeszcze ustalone, więc duration floatera wynosi 0 (po ustaleniu rocznego kuponu byłoby to 1 rok i D_inv = (283,34 − 50)/50 = 4,67):',
         tex: 'D^{inv} = \\dfrac{100 \\cdot 2{,}8334 - 50 \\cdot 0}{50} = 5{,}6668',
       },
       {
@@ -245,10 +245,10 @@ export const FLOATER_EXERCISES: readonly PracticeExercise[] = [
         text: 'Sprawdzenie przepływami: kupon inverse floatera to 12% − 7% = 5%, czyli 2,5 mln zł rocznie: $2{,}5/1{,}07 + 2{,}5/1{,}07^2 + 52{,}5/1{,}07^3 = 47{,}3757$ mln zł.',
       },
       {
-        text: 'Inverse floater stracił dwa razy więcej niż obligacja stałokuponowa, bo przejął całą jej zmianę ceny przy połowie wartości. Jego duration (5,67) jest dłuższe niż termin do wykupu (3 lata).',
+        text: 'Inverse floater stracił dwa razy więcej niż obligacja stałokuponowa, bo przejął całą jej zmianę ceny przy połowie wartości. Jego duration (5,67 przed ustaleniem kuponu) jest dłuższe niż termin do wykupu (3 lata). Rozkład działa dla każdego r tylko wtedy, gdy floater ma cap 12% – wtedy kupon inverse floatera nie spada poniżej 0.',
       },
     ],
-    result: 'Kupony sumują się do 6 mln zł; D_inv ≈ 5,67; przy wzroście stóp do 7%: obligacja −2,62%, inverse floater −5,25% (47,38 mln zł).',
+    result: 'Kupony sumują się do 6 mln zł; D_inv ≈ 5,67 przed ustaleniem kuponu (4,67 po ustaleniu); przy wzroście stóp do 7%: obligacja −2,62%, inverse floater −5,25% (47,38 mln zł).',
   },
   {
     id: 'fl-knf2009-3',
@@ -297,18 +297,18 @@ export const FLOATER_EXERCISES: readonly PracticeExercise[] = [
     source: { label: 'III etap, 16.08.2009, zadanie 2 pkt 4', url: FL_KNF_2009_III },
     steps: [
       {
-        text: 'Floater zamienny = zwykły floater z marżą m + 20 opcji kupna. Opcje są takie same jak w poprzednim zadaniu (ich wartość nie zależy od kuponu): 57,36 zł. Warunek: $F(m) + 57{,}36 = 1000$.',
+        text: 'Floater zamienny = zwykły floater z marżą q + 20 opcji kupna. Opcje są takie same jak w poprzednim zadaniu (ich wartość nie zależy od kuponu): 57,36 zł. Warunek: $F(q) + 57{,}36 = 1000$.',
       },
       {
-        text: 'Floater z marżą 300 p.b. jest wart 1000 zł. Floater z marżą m płaci co pół roku mniej o $1000 \\cdot (0{,}03 - m)/2$. Te płatności mają ryzyko emitenta, więc dyskontujemy je stopą WIBOR + 300 p.b.: $i = 9\\%/2 = 4{,}5\\%$, $n = 6$:',
+        text: 'Floater z marżą 300 p.b. jest wart 1000 zł. Floater z marżą q płaci co pół roku mniej o $1000 \\cdot (0{,}03 - q)/2$. Te płatności mają ryzyko emitenta, więc dyskontujemy je stopą WIBOR + 300 p.b.: $i = 9\\%/2 = 4{,}5\\%$, $n = 6$:',
         tex: 'a = \\dfrac{1 - 1{,}045^{-6}}{0{,}045} = 5{,}1579',
       },
       {
         text: 'Równanie:',
-        tex: '1000 \\cdot \\dfrac{0{,}03 - m}{2} \\cdot 5{,}1579 = 57{,}36 \\;\\Rightarrow\\; 0{,}03 - m = \\dfrac{114{,}72}{5157{,}9} = 0{,}02224 \\;\\Rightarrow\\; m = 0{,}78\\%',
+        tex: '1000 \\cdot \\dfrac{0{,}03 - q}{2} \\cdot 5{,}1579 = 57{,}36 \\;\\Rightarrow\\; 0{,}03 - q = \\dfrac{114{,}72}{5157{,}9} = 0{,}02224 \\;\\Rightarrow\\; q = 0{,}78\\%',
       },
       {
-        text: 'Sprawdzenie: brakująca płatność 11,12 zł co pół roku, $F(m) = 1000 - 11{,}12 \\cdot 5{,}1579 = 942{,}64$ zł, a $942{,}64 + 57{,}36 = 1000{,}00$ zł.',
+        text: 'Sprawdzenie: brakująca płatność 11,12 zł co pół roku, $F(q) = 1000 - 11{,}12 \\cdot 5{,}1579 = 942{,}64$ zł, a $942{,}64 + 57{,}36 = 1000{,}00$ zł.',
       },
       {
         text: 'Wrażliwość: opcja 56,56 zł (r = ln 1,06) daje 81 p.b.; dyskontowanie brakującej marży stopą wolną od ryzyka 6% (a = 5,4172) daje 88 p.b., ale to słabszy wariant, bo te płatności są ryzykowne.',

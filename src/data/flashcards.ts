@@ -219,8 +219,8 @@ export const FLASHCARDS: readonly Flashcard[] = [
     topic: 'Floatery',
     front: 'Kupon floatera za okres k',
     backText:
-      'Stopa referencyjna z dnia resetu na początku okresu plus marża, podzielona przez liczbę płatności w roku f.',
-    backTex: 'C_k = N \\cdot \\dfrac{r_{k-1} + m}{f}',
+      'Stopa referencyjna z dnia resetu na początku okresu plus marża q, podzielona przez liczbę płatności w roku m.',
+    backTex: 'C_k = N \\cdot \\dfrac{r_{k-1} + q}{m}',
   },
   {
     id: 'fc-fl-reset',
@@ -247,7 +247,7 @@ export const FLASHCARDS: readonly Flashcard[] = [
     front: 'Duration floatera',
     backText:
       'Duration Macaulaya floatera bez ryzyka kredytowego równa się czasowi do najbliższego resetu, nie terminowi do wykupu.',
-    backTex: 'D_{Mac} = \\tau, \\qquad D_{Mod} = \\dfrac{\\tau}{1 + r}',
+    backTex: 'D_{Mac} = \\tau, \\qquad D_{Mod} = \\dfrac{\\tau}{1 + r/m}',
   },
   {
     id: 'fc-fl-risk',
@@ -263,7 +263,7 @@ export const FLASHCARDS: readonly Flashcard[] = [
     topic: 'Floatery',
     front: 'Marża kwotowana vs marża wymagana (discount margin)',
     backText:
-      'Marża kwotowana m jest zapisana w warunkach emisji. Marża wymagana d to marża, jakiej rynek oczekuje dziś od emitenta. Gdy d > m, floater jest poniżej nominału; gdy d < m, powyżej.',
+      'Marża kwotowana q jest zapisana w warunkach emisji. Marża wymagana d to marża, jakiej rynek oczekuje dziś od emitenta. Gdy d > q, floater jest poniżej nominału; gdy d < q, powyżej.',
   },
   {
     id: 'fc-fl-margin-price',
@@ -271,8 +271,8 @@ export const FLASHCARDS: readonly Flashcard[] = [
     topic: 'Floatery',
     front: 'Cena floatera w dniu resetu przy marży wymaganej d',
     backText:
-      'Nominał minus wartość bieżąca brakujących płatności N·(d − m)/f przez n okresów, dyskontowanych stopą i = (r + d)/f.',
-    backTex: 'P = N - N \\cdot \\dfrac{d - m}{f} \\cdot \\dfrac{1 - (1+i)^{-n}}{i}',
+      'Nominał minus wartość bieżąca brakujących płatności N·(d − q)/m przez n okresów, dyskontowanych stopą i = (r + d)/m.',
+    backTex: 'P = N - N \\cdot \\dfrac{d - q}{m} \\cdot \\dfrac{1 - (1+i)^{-n}}{i}',
   },
   {
     id: 'fc-fl-cap',
@@ -298,7 +298,7 @@ export const FLASHCARDS: readonly Flashcard[] = [
     backText:
       'Cap to seria opcji kupna na stopę (capletów), floor to seria opcji sprzedaży na stopę (floorletów). Wypłata jest ustalana w dniu resetu i płacona na końcu okresu.',
     backTex:
-      '\\text{caplet}_k = N\\dfrac{\\max(r_{k-1} + m - c_{max};\\, 0)}{f}, \\quad \\text{floorlet}_k = N\\dfrac{\\max(c_{min} - r_{k-1} - m;\\, 0)}{f}',
+      '\\text{caplet}_k = N\\dfrac{\\max(r_{k-1} + q - c_{max};\\, 0)}{m}, \\quad \\text{floorlet}_k = N\\dfrac{\\max(c_{min} - r_{k-1} - q;\\, 0)}{m}',
   },
   {
     id: 'fc-fl-collar',
@@ -324,7 +324,7 @@ export const FLASHCARDS: readonly Flashcard[] = [
     topic: 'Floatery',
     front: 'Duration inverse floatera',
     backText:
-      'Duration ważone wartością części. W dniu resetu D^fl = 0, więc inverse floater przejmuje całe ryzyko stopy obligacji stałokuponowej i jego duration może przekroczyć termin do wykupu (np. 5,67 dla obligacji 3-letniej 6% podzielonej po połowie).',
+      'Duration ważone wartością części. Tuż przed ustaleniem kuponu D^fl = 0, a tuż po ustaleniu D^fl = długość okresu (np. 1 rok). Inverse floater przejmuje prawie całe ryzyko stopy obligacji stałokuponowej, więc jego duration może przekroczyć termin do wykupu (obligacja 3-letnia 6% podzielona po połowie: 5,67 przed i 4,67 po ustaleniu rocznego kuponu).',
     backTex: 'D^{inv} = \\dfrac{P^{st} D^{st} - P^{fl} D^{fl}}{P^{inv}}',
   },
   {
@@ -333,7 +333,7 @@ export const FLASHCARDS: readonly Flashcard[] = [
     topic: 'Floatery',
     front: 'Obligacja zamienna – rozkład',
     backText:
-      'Obligacja zwykła plus k europejskich opcji kupna na akcje z ceną wykonania K = N/k. Działa także dla floatera zamiennego, bo wartość opcji nie zależy od kuponu.',
+      'Obligacja zwykła plus k europejskich opcji kupna na akcje z ceną wykonania K = N/k (uproszczenie egzaminacyjne: zamiana tylko w dniu wykupu, bez dywidend i rozwodnienia). Działa także dla floatera zamiennego, bo wartość opcji nie zależy od kuponu.',
     backTex: '\\max(N;\\, kS_T) = N + k\\max(S_T - K;\\, 0), \\quad V = B + k \\cdot C_{BS}',
   },
   {

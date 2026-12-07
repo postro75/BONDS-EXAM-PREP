@@ -12,11 +12,11 @@ interface HeaderProps {
 const NAV_TABS: readonly { id: TabId; label: string }[] = [
   { id: 'start', label: 'Start' },
   { id: 'podstawy', label: 'Podstawy' },
-  { id: 'teoria', label: 'Teoria' },
-  { id: 'wzory', label: 'Wzory' },
   { id: 'wycena', label: 'Wycena' },
+  { id: 'teoria', label: 'Teoria' },
   { id: 'duration', label: 'Duration' },
   { id: 'floatery', label: 'Floatery' },
+  { id: 'wzory', label: 'Wzory' },
   { id: 'zadanie', label: 'Zadania' },
   { id: 'kalkulator', label: 'Kalkulator' },
   { id: 'test', label: 'Test' },

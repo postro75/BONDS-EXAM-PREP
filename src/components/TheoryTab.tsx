@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Check, ChevronDown, ChevronUp } from 'lucide-react';
 import { THEORY_TOPICS } from '../data/theory';
 import { TabId } from '../types';
+import { MathTex } from './MathTex';
 import { RichMathText } from './RichMathText';
 
 interface TheoryTabProps {
@@ -42,14 +43,16 @@ export function TheoryTab({
       <div className="flex flex-col gap-4 border-b border-slate-200 pb-6 dark:border-slate-800 sm:flex-row sm:items-end sm:justify-between">
         <div className="space-y-1.5">
           <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
-            Materiał do nauki · Wariant 2
+            Materiał do nauki · Struktura terminowa stóp
           </p>
           <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100 sm:text-3xl">
-            Zakres tematów do egzaminu
+            Krzywa dochodowości, stopy terminowe i stopa zwrotu
           </h1>
           <p className="max-w-2xl text-sm leading-relaxed text-slate-600 dark:text-slate-400 sm:text-base">
-            Dziewięć zagadnień obejmujących wycenę obligacji, krzywą dochodowości, stopy terminowe i
-            teorię oczekiwań. Oznaczaj przerobione tematy, aby śledzić postęp.
+            Dziewięć zagadnień: stopy spot i terminowe, teorie struktury terminowej, wycena stopami
+            spot, miary rentowności i całkowita stopa zwrotu. Każdy temat ma krótkie wyprowadzenie
+            lub przykład liczbowy. Zakładka zakłada znajomość zakładek Podstawy i Wycena. Oznaczaj
+            przerobione tematy, aby śledzić postęp.
           </p>
         </div>
 
@@ -195,6 +198,30 @@ export function TheoryTab({
                       </li>
                     ))}
                   </ul>
+
+                  {topic.derivation && (
+                    <div className="mt-5 rounded-lg border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
+                      <p className="mb-2 text-xs font-semibold text-slate-500 dark:text-slate-400">
+                        {topic.derivation.title}
+                      </p>
+                      <div className="space-y-3 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+                        {topic.derivation.steps.map((step, sIdx) => (
+                          <div key={sIdx} className="space-y-1.5">
+                            {step.text && (
+                              <p>
+                                <RichMathText text={step.text} />
+                              </p>
+                            )}
+                            {step.tex && (
+                              <div className="overflow-x-auto">
+                                <MathTex tex={step.tex} display />
+                              </div>
+                            )}
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
 
                   {/* Ilustracja kształtów krzywej dochodowości w temacie 2 */}
                   {topic.id === 2 && (

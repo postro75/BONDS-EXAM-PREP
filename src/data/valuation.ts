@@ -46,17 +46,17 @@ export const VALUATION_SECTIONS: readonly ValuationSection[] = [
     formulas: [
       {
         label: 'Obligacja kuponowa (kupon roczny)',
-        tex: 'P = \\sum_{t=1}^{n} \\frac{C}{(1+y)^t} + \\frac{N}{(1+y)^n}',
+        tex: 'P = \\sum_{t=1}^{T} \\frac{C}{(1+y)^t} + \\frac{N}{(1+y)^T}',
       },
       {
         label: 'Ta sama cena w postaci renty',
-        tex: 'P = C \\cdot \\frac{1 - (1+y)^{-n}}{y} + \\frac{N}{(1+y)^n}',
+        tex: 'P = C \\cdot \\frac{1 - (1+y)^{-T}}{y} + \\frac{N}{(1+y)^T}',
       },
       {
         label: 'Wycena stopami spot',
-        tex: 'P = \\sum_{t=1}^{n} \\frac{CF_t}{(1+s_t)^t}',
+        tex: 'P = \\sum_{t=1}^{T} \\frac{CF_t}{(1+s_t)^t}',
       },
-      { label: 'Obligacja zerokuponowa', tex: 'P = \\frac{N}{(1+y)^n}' },
+      { label: 'Obligacja zerokuponowa', tex: 'P = \\frac{N}{(1+y)^T}' },
     ],
     keyTakeaway:
       'Cena = suma zdyskontowanych przepływów. Wyższa stopa dyskontowa oznacza niższą cenę (zależność odwrotna i wypukła).',
@@ -75,13 +75,13 @@ export const VALUATION_SECTIONS: readonly ValuationSection[] = [
     id: 'polroczne',
     title: '3. Kupony płacone częściej niż raz w roku',
     paragraphs: [
-      'Przy $m$ płatnościach w roku kupon okresowy to $C/m$, stopa na okres to $y/m$, a liczba okresów to $n \\cdot m$. YTM podawana na rynku jest wtedy stopą nominalną (roczną, kapitalizowaną $m$ razy).',
+      'Przy $m$ płatnościach w roku kupon okresowy to $C/m$, stopa na okres to $y/m$, a liczba okresów to $T \\cdot m$. YTM podawana na rynku jest wtedy stopą nominalną (roczną, kapitalizowaną $m$ razy).',
       'Efektywna roczna stopa zwrotu jest wyższa od nominalnej: $EAR = (1 + y/m)^m - 1$. Na przykład YTM 8% przy kuponach półrocznych daje $EAR = 1{,}04^2 - 1 = 8{,}16\\%$.',
     ],
     formulas: [
       {
         label: 'Kupony płacone m razy w roku',
-        tex: 'P = \\sum_{k=1}^{n m} \\frac{C/m}{(1+y/m)^k} + \\frac{N}{(1+y/m)^{n m}}',
+        tex: 'P = \\sum_{k=1}^{T m} \\frac{C/m}{(1+y/m)^k} + \\frac{N}{(1+y/m)^{T m}}',
       },
     ],
   },
@@ -91,10 +91,10 @@ export const VALUATION_SECTIONS: readonly ValuationSection[] = [
     paragraphs: [
       'YTM to wewnętrzna stopa zwrotu (IRR): taka stopa $y$, przy której PV przepływów równa się cenie rynkowej (brudnej). Zakłada trzymanie do wykupu i reinwestycję kuponów po stopie $y$.',
       'Dla obligacji o więcej niż dwóch przepływach YTM wyznacza się iteracyjnie: liczymy cenę dla dwóch stóp, między którymi leży cena rynkowa, i interpolujemy liniowo (albo używamy kalkulatora: bisekcja, Newton).',
-      'Szybkie przybliżenie do sprawdzenia wyniku: $YTM \\approx \\dfrac{C + (N-P)/n}{(N+P)/2}$.',
+      'Szybkie przybliżenie do sprawdzenia wyniku: $YTM \\approx \\dfrac{C + (N-P)/T}{(N+P)/2}$ ($T$ – lata do wykupu).',
     ],
     formulas: [
-      { label: 'Definicja YTM', tex: 'P_{\\text{rynk}} = \\sum_{t=1}^{n} \\frac{CF_t}{(1+y)^t}' },
+      { label: 'Definicja YTM', tex: 'P_{\\text{rynk}} = \\sum_{t=1}^{T} \\frac{CF_t}{(1+y)^t}' },
       {
         label: 'Interpolacja liniowa',
         tex: 'y \\approx y_1 + \\frac{P(y_1) - P}{P(y_1) - P(y_2)} \\cdot (y_2 - y_1)',
@@ -195,16 +195,18 @@ export const VALUATION_EXAMPLES: readonly WorkedExample[] = [
     title: 'Przykład 5 · YTM z ceny rynkowej (interpolacja)',
     statement: 'Nominał 1000 zł, kupon 8% roczny, 3 lata do wykupu, cena 950 zł. Wyznacz YTM.',
     steps: [
-      { text: 'Cena < nominał, więc YTM > 8%. Liczymy cenę dla 9% i 10%:' },
-      { tex: 'P(9\\%) = 974{,}69, \\qquad P(10\\%) = 950{,}26' },
+      { text: 'Cena < nominał, więc YTM > 8%. Szukamy dwóch stóp, dla których ceny „otoczą” cenę rynkową 950 zł:' },
+      { tex: 'P(9\\%) = 974{,}69, \\qquad P(10\\%) = 950{,}26, \\qquad P(11\\%) = 926{,}69' },
       {
-        tex: 'y \\approx 9\\% + \\frac{974{,}69 - 950}{974{,}69 - 950{,}26} \\cdot 1\\% = 10{,}01\\%',
+        text: 'Cena 950 zł jest niższa niż P(10%) = 950,26, więc YTM leży między 10% a 11%. Para 9% i 10% dałaby ekstrapolację, a nie interpolację. Interpolujemy między 10% a 11%:',
+        tex: 'y \\approx 10\\% + \\frac{950{,}26 - 950}{950{,}26 - 926{,}69} \\cdot 1\\% = 10{,}011\\%',
       },
+      { text: 'Reguła: cena rynkowa musi leżeć między P(y₁) a P(y₂). Im węższy przedział, tym dokładniejsza interpolacja – tu wynik zgadza się z dokładnym do trzeciego miejsca po przecinku.' },
       {
         text: 'Przybliżenie kontrolne: (80 + 50/3) / 975 = 9,91%. Rentowność bieżąca: 80/950 = 8,42%, czyli c < CY < YTM.',
       },
     ],
-    result: 'YTM ≈ 10,01% (dokładnie 10,011%)',
+    result: 'YTM ≈ 10,01% (interpolacja 10–11%: 10,011%; dokładnie 10,011%)',
   },
   {
     id: 'p6',

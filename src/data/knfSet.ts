@@ -5,7 +5,7 @@ import { PracticeExercise, PracticeSection } from './practiceSet';
  * Treść to własne streszczenie (nie cytat): arkusze KNF są chronione prawem autorskim,
  * dlatego przy każdym zadaniu jest link do oryginalnego PDF.
  * KNF nie publikuje kluczy odpowiedzi – rozwiązania są własne, przeliczone numerycznie.
- * Konwencja wypukłości: ΔP/P ≈ −D_Mod·Δy + ½·C·(Δy)².
+ * Konwencja wypukłości: ΔP/P ≈ −D_Mod·Δy + ½·Conv·(Δy)².
  */
 
 const KNF_2017_II =
@@ -31,11 +31,11 @@ export const KNF_EXERCISES: readonly PracticeExercise[] = [
     steps: [
       { text: 'a) Obligacja 4-letnia: przepływy 5, 5, 5, 105 przy $y = 5\\%$ (kupon = rentowność, więc cena al pari):' },
       {
-        tex: 'P = 100{,}00, \\qquad D = \\dfrac{1}{P}\\sum_t \\dfrac{t \\cdot CF_t}{1{,}05^t} = 3{,}7232, \\qquad C = \\dfrac{1}{P}\\sum_t \\dfrac{t(t+1)\\,CF_t}{1{,}05^{t+2}} = 16{,}474',
+        tex: 'P = 100{,}00, \\qquad D_{Mac} = \\dfrac{1}{P}\\sum_t \\dfrac{t \\cdot CF_t}{1{,}05^t} = 3{,}7232, \\qquad Conv = \\dfrac{1}{P}\\sum_t \\dfrac{t(t+1)\\,CF_t}{1{,}05^{t+2}} = 16{,}474',
       },
       {
         text: 'Bon 1-roczny (zerokuponowy):',
-        tex: 'P = \\dfrac{100}{1{,}05} = 95{,}238, \\qquad D = 1, \\qquad C = \\dfrac{1 \\cdot 2}{1{,}05^2} = 1{,}814',
+        tex: 'P = \\dfrac{100}{1{,}05} = 95{,}238, \\qquad D_{Mac} = 1, \\qquad Conv = \\dfrac{1 \\cdot 2}{1{,}05^2} = 1{,}814',
       },
       {
         text: 'b) Zobowiązanie to 150 000 zł za 3 lata, więc jego PV i duration:',
@@ -64,7 +64,7 @@ export const KNF_EXERCISES: readonly PracticeExercise[] = [
       },
     ],
     result:
-      'Obligacja: P = 100, D = 3,7232, C = 16,474; bon: P = 95,238, D = 1, C = 1,814. Portfel: 73,44% obligacji (≈951,6 szt.) i 26,56% bonów (≈361,3 szt.), PV = 129 575,64 zł, BPV ≈ 37,02 zł. Najmniej wrażliwy: same bony (1360,5 szt., BPV ≈ 12,34 zł)',
+      'Obligacja: P = 100, D_Mac = 3,7232, Conv = 16,474; bon: P = 95,238, D_Mac = 1, Conv = 1,814. Portfel: 73,44% obligacji (≈951,6 szt.) i 26,56% bonów (≈361,3 szt.), PV = 129 575,64 zł, BPV ≈ 37,02 zł. Najmniej wrażliwy: same bony (1360,5 szt., BPV ≈ 12,34 zł)',
   },
   {
     id: 'knf2026-1',

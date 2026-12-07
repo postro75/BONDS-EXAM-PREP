@@ -80,7 +80,7 @@ export function QuizTab({
   const poolWrongIds = lastWrongQuestionIds.filter((id) => poolQuestions.some((q) => q.id === id));
   const poolCalcCount = poolQuestions.filter((q) => q.typ === 'obliczeniowe').length;
   const [shuffleQuestionsOpt, setShuffleQuestionsOpt] = useState(false);
-  const [shuffleAnswersOpt, setShuffleAnswersOpt] = useState(false);
+  const [shuffleAnswersOpt, setShuffleAnswersOpt] = useState(true);
   const [useTimerOpt, setUseTimerOpt] = useState(false);
 
   const [questions, setQuestions] = useState<ActiveQuestion[]>([]);
