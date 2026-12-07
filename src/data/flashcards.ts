@@ -507,7 +507,7 @@ export const FLASHCARDS: readonly Flashcard[] = [
     topic: 'Floatery',
     front: 'Duration inverse floatera',
     backText:
-      'Duration ważone wartością części. Tuż przed ustaleniem kuponu D^fl = 0, a tuż po ustaleniu D^fl = długość okresu (np. 1 rok). Inverse floater przejmuje prawie całe ryzyko stopy obligacji stałokuponowej, więc jego duration może przekroczyć termin do wykupu (obligacja 3-letnia 6% podzielona po połowie: 5,67 przed i 4,67 po ustaleniu rocznego kuponu).',
+      'Duration ważone wartością części. Tuż przed ustaleniem kuponu D^fl = 0, a tuż po ustaleniu D^fl = długość okresu (np. 1 rok). Inverse floater przejmuje prawie całe ryzyko stopy obligacji stałokuponowej, więc jego duration może przekroczyć termin do wykupu (obligacja 3-letnia 6% podzielona po połowie: 5,67 przed i 4,67 po ustaleniu rocznego kuponu). To nie średni termin przepływów (2,83), tylko miara wrażliwości: D_Mod przed ustaleniem = 5,67/1,06 = 5,35.',
     backTex: 'D^{inv} = \\dfrac{P^{st} D^{st} - P^{fl} D^{fl}}{P^{inv}}',
   },
   {

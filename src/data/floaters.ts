@@ -361,5 +361,5 @@ export const FL_SUMMARY_ROWS: readonly { measure: string; tex: string; value: st
   { measure: 'KNF 2016: cena 18 mies. przed wykupem', tex: 'P', value: '101,49 zł' },
   { measure: 'KNF 2009: obligacja zamienna', tex: 'V', value: '1030,27 zł' },
   { measure: 'KNF 2009: marża floatera zamiennego', tex: 'q', value: '78 p.b.' },
-  { measure: 'Inverse floater 12% − r (3 lata): duration przed / po ustaleniu kuponu', tex: 'D^{inv}', value: '5,67 / 4,67' },
+  { measure: 'Inverse floater 12% − r (3 lata): duration przed / po ustaleniu kuponu', tex: 'D^{inv}', value: '5,67 / 4,67 (D_Mod przed: 5,35)' },
 ];

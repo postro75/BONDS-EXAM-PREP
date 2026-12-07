@@ -233,7 +233,7 @@ export const FLOATER_EXERCISES: readonly PracticeExercise[] = [
     section: 'Cap, floor i inverse floater',
     title: 'Własne · Inverse floater z podziału obligacji stałokuponowej',
     statement:
-      'Bank ma obligację stałokuponową: 100 mln zł, 3 lata, kupon 6% rocznie. Stopa rynkowa wynosi 6% dla wszystkich terminów. Bank dzieli ją na floater 50 mln zł z kuponem równym WIBOR i inverse floater 50 mln zł z kuponem 12% − WIBOR (kupony roczne, dziś dzień resetu). a) Sprawdź, że kupony się sumują. b) Oblicz duration Macaulaya inverse floatera. c) Stopy natychmiast rosną do 7% (przed ustaleniem kuponów). O ile procent zmieni się cena obligacji stałokuponowej, a o ile inverse floatera?',
+      'Bank ma obligację stałokuponową: 100 mln zł, 3 lata, kupon 6% rocznie. Stopa rynkowa wynosi 6% dla wszystkich terminów. Bank dzieli ją na floater 50 mln zł z kuponem równym WIBOR i inverse floater 50 mln zł z kuponem 12% − WIBOR (kupony roczne, dziś dzień resetu). a) Sprawdź, że kupony się sumują. b) Oblicz duration inverse floatera (ważone wartością części, duration floatera = czas do resetu) oraz jego duration zmodyfikowane. c) Stopy natychmiast rosną do 7% (przed ustaleniem kuponów). O ile procent zmieni się cena obligacji stałokuponowej, a o ile inverse floatera?',
     steps: [
       {
         text: 'a) Łączny kupon: $50 \\cdot r + 50 \\cdot (12\\% - r) = 50 \\cdot 12\\% = 6$ mln zł, czyli 6% od 100 mln zł, niezależnie od r.',
@@ -241,6 +241,10 @@ export const FLOATER_EXERCISES: readonly PracticeExercise[] = [
       {
         text: 'b) Przy 6% obligacja stałokuponowa kosztuje 100 mln zł, floater w dniu resetu 50 mln zł, więc inverse floater 50 mln zł. Duration Macaulaya obligacji stałokuponowej wynosi 2,8334. Kupony nie są jeszcze ustalone, więc duration floatera wynosi 0 (po ustaleniu rocznego kuponu byłoby to 1 rok i D_inv = (283,34 − 50)/50 = 4,67):',
         tex: 'D^{inv} = \\dfrac{100 \\cdot 2{,}8334 - 50 \\cdot 0}{50} = 5{,}6668',
+      },
+      {
+        text: 'To nie jest średni termin przepływów inverse floatera (przy dzisiejszych kuponach 3, 3 i 53 mln zł wyszłoby 2,83, ale kupon zmienia się razem ze stopą). Wrażliwość ceny opisuje duration zmodyfikowane (tu równe efektywnemu):',
+        tex: 'D^{inv}_{Mod} = \\dfrac{5{,}6668}{1{,}06} = 5{,}35',
       },
       {
         text: 'c) Obligacja stałokuponowa przy 7%:',
@@ -254,10 +258,10 @@ export const FLOATER_EXERCISES: readonly PracticeExercise[] = [
         text: 'Sprawdzenie przepływami: kupon inverse floatera to 12% − 7% = 5%, czyli 2,5 mln zł rocznie: $2{,}5/1{,}07 + 2{,}5/1{,}07^2 + 52{,}5/1{,}07^3 = 47{,}3757$ mln zł.',
       },
       {
-        text: 'Inverse floater stracił dwa razy więcej niż obligacja stałokuponowa, bo przejął całą jej zmianę ceny przy połowie wartości. Jego duration (5,67 przed ustaleniem kuponu) jest dłuższe niż termin do wykupu (3 lata). Rozkład działa dla każdego r tylko wtedy, gdy floater ma cap 12% – wtedy kupon inverse floatera nie spada poniżej 0.',
+        text: 'Inverse floater stracił dwa razy więcej niż obligacja stałokuponowa, bo przejął całą jej zmianę ceny przy połowie wartości. Zgadza się to z D_Mod: −5,35 · 1 pkt proc. ≈ −5,35%, a dokładnie −5,25% (różnica to wypukłość). Duration (5,67 przed ustaleniem kuponu) jest dłuższe niż termin do wykupu (3 lata). Rozkład działa dla każdego r tylko wtedy, gdy floater ma cap 12% – wtedy kupon inverse floatera nie spada poniżej 0.',
       },
     ],
-    result: 'Kupony sumują się do 6 mln zł; D_inv ≈ 5,67 przed ustaleniem kuponu (4,67 po ustaleniu); przy wzroście stóp do 7%: obligacja −2,62%, inverse floater −5,25% (47,38 mln zł).',
+    result: 'Kupony sumują się do 6 mln zł; D_inv ≈ 5,67 przed ustaleniem kuponu (4,67 po ustaleniu), D_Mod ≈ 5,35; przy wzroście stóp do 7%: obligacja −2,62%, inverse floater −5,25% (47,38 mln zł).',
   },
   {
     id: 'fl-knf2009-3',
