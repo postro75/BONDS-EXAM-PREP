@@ -244,11 +244,11 @@ export const FLOATER_EXERCISES: readonly PracticeExercise[] = [
       },
       {
         text: 'c) Obligacja stałokuponowa przy 7%:',
-        tex: 'P^{st} = \\dfrac{6}{1{,}07} + \\dfrac{6}{1{,}07^2} + \\dfrac{106}{1{,}07^3} = 97{,}3757 \\text{ mln zł} \;\\Rightarrow\; -2{,}62\\%',
+        tex: 'P^{st} = \\dfrac{6}{1{,}07} + \\dfrac{6}{1{,}07^2} + \\dfrac{106}{1{,}07^3} = 97{,}3757 \\text{ mln zł} \\;\\Rightarrow\\; -2{,}62\\%',
       },
       {
         text: 'Floater po resecie przy 7% nadal kosztuje 50 mln zł, więc:',
-        tex: 'P^{inv} = 97{,}3757 - 50 = 47{,}3757 \\text{ mln zł} \;\\Rightarrow\; -5{,}25\\%',
+        tex: 'P^{inv} = 97{,}3757 - 50 = 47{,}3757 \\text{ mln zł} \\;\\Rightarrow\\; -5{,}25\\%',
       },
       {
         text: 'Sprawdzenie przepływami: kupon inverse floatera to 12% − 7% = 5%, czyli 2,5 mln zł rocznie: $2{,}5/1{,}07 + 2{,}5/1{,}07^2 + 52{,}5/1{,}07^3 = 47{,}3757$ mln zł.',

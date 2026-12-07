@@ -33,8 +33,8 @@ const EXACT_RULES: readonly MathRule[] = [
     tex: '\\dfrac{P_1}{P_0} - 1 = \\dfrac{841{,}46}{793{,}83} - 1 = 6{,}00\\% = s_1',
   },
   {
-    pattern: 'P₁ = 90/1,08 + 1090/1,09² = 1000,52',
-    tex: 'P_1 = \\dfrac{90}{1{,}08} + \\dfrac{1090}{1{,}09^2} = 1000{,}52',
+    pattern: 'P₁ = 90/1,080094 + 1090/1,090141² = 1000,52',
+    tex: 'P_1 = \\dfrac{90}{1{,}080094} + \\dfrac{1090}{1{,}090141^2} = 1000{,}52',
   },
   {
     pattern: 'W₂ = 90·1,080094 + 90 + 990,66 = 1177,86',
@@ -89,8 +89,8 @@ const EXACT_RULES: readonly MathRule[] = [
     tex: 'P_2 = \\dfrac{1090}{1{,}10} = 990{,}66',
   },
   {
-    pattern: '1000/1,09² = 841,46',
-    tex: '\\dfrac{1000}{1{,}09^2} = 841{,}46',
+    pattern: '1000/1,090141² = 841,46',
+    tex: '\\dfrac{1000}{1{,}090141^2} = 841{,}46',
   },
   // Warianty odpowiedzi w pytaniu 30 oraz wzory w teorii
   {

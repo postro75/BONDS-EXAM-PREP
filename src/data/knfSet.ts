@@ -123,7 +123,7 @@ export const KNF_EXERCISES: readonly PracticeExercise[] = [
     steps: [
       {
         text: 'Ceny na 1 zł nominału:',
-        tex: 'P_{kupna} = \\dfrac{1}{(1 - 0{,}0015)^{10}} = 1{,}01512, \\qquad P_{sprzedaży} = \\dfrac{1}{1{,}011^4} = 0{,}95718',
+        tex: 'P_{\\text{kupna}} = \\dfrac{1}{(1 - 0{,}0015)^{10}} = 1{,}01512, \\qquad P_{\\text{sprzedaży}} = \\dfrac{1}{1{,}011^4} = 0{,}95718',
       },
       {
         tex: 'r = \\left(\\dfrac{0{,}95718}{1{,}01512}\\right)^{1/6} - 1 = -0{,}975\\%',

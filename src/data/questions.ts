@@ -71,7 +71,7 @@ export const QUIZ_QUESTIONS: readonly RawQuizQuestion[] = [
       'Krzywa spot (obligacje zerokuponowe, wolne od ryzyka): 1 rok 6%, 2 lata 7%, 3 lata 8%. Obowiązuje teoria oczekiwań. Jaka jest oczekiwana za rok cena trzyletniej obligacji zerokuponowej o nominale 1000?',
     odpowiedzi: ['857,34', '873,44', '793,83', '841,46'],
     poprawna: 3,
-    wyjasnienie: 'Zostają 2 lata; dyskonto po E(₁s₂) = f(1,3): 1000/1,09² = 841,46.',
+    wyjasnienie: 'Zostają 2 lata; dyskonto po E(₁s₂) = f(1,3): 1000/1,090141² = 841,46 (f(1,3) = 9,0141%).',
   },
   {
     id: 8,
@@ -124,7 +124,7 @@ export const QUIZ_QUESTIONS: readonly RawQuizQuestion[] = [
       'Krzywa spot (obligacje zerokuponowe, wolne od ryzyka): 1 rok 6%, 2 lata 7%, 3 lata 8%. Obowiązuje teoria oczekiwań.  Trzyletnia obligacja kuponowa: nominał 1000, kupon roczny 9% (płatny na koniec roku). Ile wynosi oczekiwana cena tej obligacji za rok (po wypłacie kuponu)?',
     odpowiedzi: ['1000,00', '1028,79', '1018,61', '1000,52'],
     poprawna: 3,
-    wyjasnienie: 'P₁ = 90/1,08 + 1090/1,09² = 1000,52 (dyskonto oczekiwanymi stopami).',
+    wyjasnienie: 'P₁ = 90/1,080094 + 1090/1,090141² = 1000,52 (dyskonto oczekiwanymi stopami).',
   },
   {
     id: 13,
