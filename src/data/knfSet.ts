@@ -10,12 +10,22 @@ import { PracticeExercise, PracticeSection } from './practiceSet';
 
 const KNF_2017_II =
   'https://www.knf.gov.pl/knf/pl/komponenty/img/Test_DI_II_etap_21_05_2017_59023.pdf';
+const KNF_I_2024 = 'https://www.knf.gov.pl/knf/pl/komponenty/img/DI_I_etap_17_03_3024.pdf';
+const KNF_I_2023 = 'https://www.knf.gov.pl/knf/pl/komponenty/img/2023_I_83224.DI_83224.pdf';
+const KNF_I_2019 =
+  'https://www.knf.gov.pl/knf/pl/komponenty/img/test_DI_I_etap_24_03_2019_65757.pdf';
+const KNF_I_2016 =
+  'https://www.knf.gov.pl/knf/pl/komponenty/img/test_DI_I_etap_23_10_2016_49212.pdf';
+const KNF_I_2012_10 =
+  'https://www.knf.gov.pl/knf/pl/komponenty/img/test_DI_I_etap_%2028_10_2012_32854.pdf';
+const KNF_I_2012_03 = 'https://www.knf.gov.pl/knf/pl/komponenty/img/test_di_25_03_2012_31153.pdf';
 const KNF_2026_I = 'https://www.knf.gov.pl/knf/pl/komponenty/img/I_DI_29_03_2026_98888.pdf';
 const KNF_2025_II =
   'https://www.knf.gov.pl/knf/pl/komponenty/img/2025_06_22_DI_II_etap_94857.pdf';
 
 export const KNF_SECTIONS: readonly PracticeSection[] = [
   'Immunizacja (II etap)',
+  'Immunizacja (I etap, pytania testowe)',
   'Duration i stopa zwrotu w horyzoncie (I etap)',
   'Ryzyko cenowe a ryzyko reinwestycji (II etap)',
 ];
@@ -66,6 +76,131 @@ export const KNF_EXERCISES: readonly PracticeExercise[] = [
     ],
     result:
       'Obligacja: P = 100, D_Mac = 3,7232, Conv = 16,474; bon: P = 95,238, D_Mac = 1, Conv = 1,814. Portfel: 73,44% obligacji (≈951,6 szt.) i 26,56% bonów (≈361,3 szt.), PV = 129 575,64 zł, BPV ≈ 37,02 zł. Najmniej wrażliwy: same bony (1360,5 szt., BPV ≈ 12,34 zł)',
+  },
+  {
+    id: 'knfI2024-74',
+    check: { label: 'udział obligacji 15-letnich (ułamek, 3 miejsca po przecinku)', value: 0.181, tol: 0.001 },
+    section: 'Immunizacja (I etap, pytania testowe)',
+    title: 'KNF 2024 · Renta odroczona immunizowana zerokuponami 5- i 15-letnimi',
+    statement:
+      'Streszczenie: instytucja ma wypłacić 200 000 zł rocznie przez 5 lat, pierwsza płatność za 5 lat (t = 5, …, 9). Zobowiązanie immunizuje portfelem zerokuponów 5- i 15-letnich, stopa 10% dla wszystkich. Jaki jest udział obligacji 15-letnich w wartości portfela? Warianty: 0,181 / 0,253 / 0,486 / 0,819.',
+    source: { label: 'I etap, 17.03.2024, pytanie 74', url: KNF_I_2024 },
+    steps: [
+      {
+        text: 'PV zobowiązania (płatności w latach 5–9):',
+        tex: 'PV_L = 200\\,000 \\cdot \\sum_{t=5}^{9} 1{,}1^{-t} = 200\\,000 \\cdot 2{,}58916 = 517\\,831{,}67 \\text{ zł}',
+      },
+      {
+        text: 'Duration zobowiązania:',
+        tex: 'D_L = \\dfrac{\\sum_{t=5}^{9} t \\cdot 1{,}1^{-t}}{\\sum_{t=5}^{9} 1{,}1^{-t}} = \\dfrac{17{,}6325}{2{,}5892} = 6{,}8101',
+      },
+      {
+        text: 'Warunek D portfela = D zobowiązania, zerokupony mają D równe terminowi:',
+        tex: 'w_{15} = \\dfrac{6{,}8101 - 5}{15 - 5} = 0{,}181',
+      },
+      {
+        text: 'To barbell: krótki i długi zerokupon wokół duration zobowiązania. Wariant 0,819 to udział obligacji 5-letnich.',
+      },
+    ],
+    result: 'Odpowiedź A: 0,181 (18,1% w 15-latkach, 81,9% w 5-latkach)',
+  },
+  {
+    id: 'knfI2023-50',
+    check: { label: 'udział obligacji A (%)', value: 57.39, tol: 0.1 },
+    section: 'Immunizacja (I etap, pytania testowe)',
+    title: 'KNF 2023 · Wydatek za 2 lata: obligacja 3-letnia + zerokupon roczny',
+    statement:
+      'Streszczenie: spółka za 2 lata potrzebuje 1 000 000 zł. Dostępne są obligacja A (3 lata, kupon 10% rocznie) i roczna obligacja zerokuponowa B, obie o nominale 1000 zł, rentowność 8%. Jakie udziały A i B immunizują wydatek? Warianty: 70,73/29,27 · 57,47/42,53 · 19,85/80,15 · 42,53/57,47 (%).',
+    source: { label: 'I etap, 16.04.2023, pytanie 50', url: KNF_I_2023 },
+    steps: [
+      {
+        text: 'Obligacja A: przepływy 100, 100, 1100 przy 8%:',
+        tex: 'P_A = 92{,}59 + 85{,}73 + 873{,}22 = 1051{,}54, \\qquad D_A = \\dfrac{1 \\cdot 92{,}59 + 2 \\cdot 85{,}73 + 3 \\cdot 873{,}22}{1051{,}54} = 2{,}742',
+      },
+      {
+        text: 'Zerokupon roczny ma D_B = 1. Warunek D portfela = 2:',
+        tex: 'w_A \\cdot 2{,}742 + (1 - w_A) \\cdot 1 = 2 \\;\\Rightarrow\\; w_A = \\dfrac{1}{1{,}742} = 57{,}4\\%, \\qquad w_B = 42{,}6\\%',
+      },
+      {
+        text: 'Najbliższy wariant to 57,47% / 42,53% (różnica wynika z zaokrągleń). Wariant D to te same liczby zamienione miejscami.',
+      },
+    ],
+    result: 'Odpowiedź B: w_A ≈ 57,5%, w_B ≈ 42,5% (dokładnie 57,39% / 42,61%)',
+  },
+  {
+    id: 'knfI2016-72',
+    check: { label: 'udział obligacji 5-letnich (ułamek, 4 miejsca po przecinku)', value: 0.7516, tol: 0.0005 },
+    section: 'Immunizacja (I etap, pytania testowe)',
+    title: 'KNF 2016 i 2019 · Świadczenie przez 10 lat, zerokupony 5- i 20-letnie',
+    statement:
+      'Streszczenie: fundusz emerytalny wypłaca 10 000 zł rocznie przez 10 lat, pierwsza płatność za 5 lat (t = 5, …, 14). Immunizuje to portfelem zerokuponów 5- i 20-letnich, YTM 10% dla wszystkich. W 2016 pytano o udział obligacji 5-letnich (warianty 0,2472 / 0,6945 / 0,7258 / 0,7516), w 2019 o udział 20-letnich (0,1941 / 0,2484 / 0,3150 / 0,7516).',
+    source: { label: 'I etap, 23.10.2016, pyt. 72 (to samo zadanie: I etap 24.03.2019, pyt. 8)', url: KNF_I_2016 },
+    steps: [
+      {
+        text: 'PV i duration zobowiązania (płatności w latach 5–14):',
+        tex: 'PV_L = 10\\,000 \\cdot \\sum_{t=5}^{14} 1{,}1^{-t} = 41\\,968{,}22 \\text{ zł}, \\qquad D_L = \\dfrac{36{,}6192}{4{,}1968} = 8{,}7255',
+      },
+      {
+        tex: 'w_{20} = \\dfrac{8{,}7255 - 5}{20 - 5} = 0{,}2484, \\qquad w_5 = 1 - 0{,}2484 = 0{,}7516',
+      },
+      {
+        text: 'W 2019 KNF dał jako wariant D liczbę 0,7516, czyli udział 5-latek. To typowa pułapka: pytanie dotyczy 20-latek.',
+      },
+    ],
+    result: '2016: odpowiedź D (w₅ = 0,7516); 2019: odpowiedź B (w₂₀ = 0,2484)',
+  },
+  {
+    id: 'knfI2012-94',
+    check: { label: 'kwota w obligacjach 5-letnich (zł)', value: 22767, tol: 2 },
+    section: 'Immunizacja (I etap, pytania testowe)',
+    title: 'KNF 2012 · Kwota w zerokuponach 5-letnich',
+    statement:
+      'Streszczenie: fundusz wypłaca 10 000 zł rocznie przez 5 lat, pierwsza płatność za 5 lat. Immunizuje to zerokuponami 5- i 20-letnimi, YTM 10%. Ile złotych należy zainwestować w obligacje 5-letnie? Warianty: 21 592 / 22 766 / 24 715 / 33 331 zł.',
+    source: { label: 'I etap, 25.03.2012, pytanie 94', url: KNF_I_2012_03 },
+    steps: [
+      {
+        tex: 'PV_L = 10\\,000 \\cdot \\sum_{t=5}^{9} 1{,}1^{-t} = 25\\,891{,}58 \\text{ zł}, \\qquad D_L = 6{,}8101',
+      },
+      {
+        tex: 'w_{20} = \\dfrac{6{,}8101 - 5}{15} = 0{,}1207, \\qquad w_5 = 0{,}8793',
+      },
+      {
+        tex: 'V_5 = 0{,}8793 \\cdot 25\\,891{,}58 = 22\\,767 \\text{ zł}',
+      },
+      {
+        text: 'Zobowiązanie ma ten sam kształt co w zadaniu KNF 2024 (5 płatności od roku 5), więc D_L = 6,8101 jest takie samo. Zmienia się tylko długa noga: 20 lat zamiast 15.',
+      },
+    ],
+    result: 'Odpowiedź B: ok. 22 766 zł (dokładnie 22 767 zł)',
+  },
+  {
+    id: 'knfI2012-76',
+    check: { label: 'udział zerokuponów 5-letnich (%)', value: 27, tol: 0.5 },
+    section: 'Immunizacja (I etap, pytania testowe)',
+    title: 'KNF 2012 · Duration 8,65 z zerokuponów 5- i 10-letnich',
+    statement:
+      'Streszczenie: portfel dłużny ma duration 8,65 roku. Zarządzający chce go zabezpieczyć środkami z emisji zerokuponów 5- i 10-letnich. W jakiej proporcji? Warianty (5-letnie/10-letnie): 13/87 · 27/73 · 35/65 · 47/53 (%).',
+    source: { label: 'I etap, 25.03.2012, pytanie 76', url: KNF_I_2012_03 },
+    steps: [
+      { tex: 'w_5 \\cdot 5 + (1 - w_5) \\cdot 10 = 8{,}65 \\;\\Rightarrow\\; w_5 = \\dfrac{10 - 8{,}65}{10 - 5} = 27\\%' },
+      { text: 'Sprawdzenie: 0,27·5 + 0,73·10 = 8,65.' },
+    ],
+    result: 'Odpowiedź B: 27% w 5-letnich, 73% w 10-letnich',
+  },
+  {
+    id: 'knfI2012-77',
+    check: { label: 'udział depozytów 6-miesięcznych (%)', value: 30, tol: 0.5 },
+    section: 'Immunizacja (I etap, pytania testowe)',
+    title: 'KNF 2012 · Duration 0,85 z depozytów 6-miesięcznych i rocznych',
+    statement:
+      'Streszczenie: portfel dłużny ma duration 0,85 roku. Zabezpieczenie ma powstać z depozytów 6-miesięcznych i rocznych. W jakiej proporcji? Warianty (6M/12M): 23/77 · 30/70 · 46/54 · 70/30 (%).',
+    source: { label: 'I etap, 28.10.2012, pytanie 77', url: KNF_I_2012_10 },
+    steps: [
+      { text: 'Depozyt to przepływ jednorazowy, więc jego duration równa się terminowi: 0,5 i 1 rok.' },
+      { tex: 'w_{6M} \\cdot 0{,}5 + (1 - w_{6M}) \\cdot 1 = 0{,}85 \\;\\Rightarrow\\; w_{6M} = \\dfrac{1 - 0{,}85}{1 - 0{,}5} = 30\\%' },
+      { text: 'Wariant 70/30 to te same liczby zamienione miejscami.' },
+    ],
+    result: 'Odpowiedź B: 30% depozytów 6-miesięcznych, 70% rocznych',
   },
   {
     id: 'knf2026-1',

@@ -584,7 +584,7 @@ export function TaskTab({ initialSet = 'wariant2' }: { initialSet?: TaskSet }) {
           sections={KNF_SECTIONS}
           eyebrow={`Egzamin na doradcę inwestycyjnego · ${KNF_EXERCISES.length} zadań`}
           heading="Zadania KNF: immunizacja i duration"
-          intro="Zadania z arkuszy KNF na doradcę inwestycyjnego, opisane własnymi słowami (pełna treść jest w PDF pod linkiem przy zadaniu). KNF nie publikuje kluczy odpowiedzi, więc rozwiązania są własne i przeliczone numerycznie. Przejrzane arkusze: II etap 2016–2026 (bez 2019-12, 2020 i 2021) oraz I etap z 29.03.2026."
+          intro="Zadania z arkuszy KNF na doradcę inwestycyjnego, opisane własnymi słowami (pełna treść jest w PDF pod linkiem przy zadaniu). KNF nie publikuje kluczy odpowiedzi, więc rozwiązania są własne i przeliczone numerycznie. Przejrzane arkusze: wszystkie I etapy 2009–2026 oraz II etap 2016–2026 (bez 2019-12, 2020 i 2021)."
         />
       )}
       {set === 'floatery' && (
