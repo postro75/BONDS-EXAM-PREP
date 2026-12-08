@@ -8,6 +8,8 @@ export interface TheoryTopic {
   subtitle: string;
   relatedParts?: string;
   points: string[];
+  /** Krótkie wyprowadzenie albo przykład liczbowy (tekst i/lub wzór TeX). */
+  derivation?: { title: string; steps: { text?: string; tex?: string }[] };
   keyTakeaway: string;
 }
 
@@ -24,6 +26,8 @@ export interface FormulaItem {
 
 export interface FormulaGroup {
   id: number;
+  /** Dział, do którego należy grupa (filtr w zakładce Wzory). */
+  section: string;
   title: string;
   subpartRef: string;
   intro?: string;

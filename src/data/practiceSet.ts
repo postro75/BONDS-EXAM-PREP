@@ -3,7 +3,7 @@
  * Fragmenty w $...$ są składane jako wzory (KaTeX).
  * Wszystkie liczby przeliczone numerycznie (kapitalizacja roczna, o ile nie podano inaczej);
  * zaokrąglenia dopiero w wynikach pośrednich pokazywanych w krokach.
- * Konwencja wypukłości jak w zakładkach: ΔP/P ≈ −D_Mod·Δy + ½·C·(Δy)², C – wypukłość.
+ * Konwencja wypukłości jak w zakładkach: ΔP/P ≈ −D_Mod·Δy + ½·Conv·(Δy)², Conv – wypukłość.
  */
 
 export type PracticeSection = string;
@@ -20,6 +20,8 @@ export interface PracticeExercise {
   statement: string;
   steps: PracticeStep[];
   result: string;
+  /** Kluczowy wynik do samodzielnego sprawdzenia (porównanie z tolerancją) */
+  check?: { label: string; value: number; tol: number };
   /** Źródło zadania (np. arkusz egzaminu KNF) – wyświetlane pod treścią */
   source?: { label: string; url: string };
 }
@@ -33,6 +35,7 @@ export const PRACTICE_SECTIONS: readonly PracticeSection[] = [
 export const PRACTICE_EXERCISES: readonly PracticeExercise[] = [
   {
     id: 'z1',
+    check: { label: 'cena przy YTM 7% (zł)', value: 966.13, tol: 0.02 },
     section: 'Podstawy',
     title: 'Zadanie 1 · Cena, rentowność bieżąca, premia i dyskonto',
     statement:
@@ -63,6 +66,7 @@ export const PRACTICE_EXERCISES: readonly PracticeExercise[] = [
   },
   {
     id: 'z2',
+    check: { label: 'YTM (%)', value: 5.92, tol: 0.01 },
     section: 'Podstawy',
     title: 'Zadanie 2 · YTM obligacji zerokuponowej',
     statement:
@@ -80,12 +84,13 @@ export const PRACTICE_EXERCISES: readonly PracticeExercise[] = [
   },
   {
     id: 'z3',
+    check: { label: 'cena (zł)', value: 1027.09, tol: 0.02 },
     section: 'Wycena',
     title: 'Zadanie 3 · Kupony półroczne i stopa efektywna',
     statement:
       'Nominał 1000 zł, kupon 7% rocznie płatny co pół roku, 3 lata do wykupu, YTM 6% (nominalna, kapitalizacja półroczna). Wyznacz cenę i efektywną roczną rentowność.',
     steps: [
-      { text: 'Kupon okresowy $C/m = 35$ zł, stopa na półrocze $y/m = 3\\%$, liczba okresów $n \\cdot m = 6$.' },
+      { text: 'Kupon okresowy $C/m = 35$ zł, stopa na półrocze $y/m = 3\\%$, liczba okresów $n = T \\cdot m = 6$.' },
       {
         tex: 'P = 35 \\cdot \\dfrac{1 - 1{,}03^{-6}}{0{,}03} + \\dfrac{1000}{1{,}03^6} = 189{,}60 + 837{,}48 = 1027{,}09',
       },
@@ -99,6 +104,7 @@ export const PRACTICE_EXERCISES: readonly PracticeExercise[] = [
   },
   {
     id: 'z4',
+    check: { label: 'cena wolna od arbitrażu (zł)', value: 1029.19, tol: 0.02 },
     section: 'Wycena',
     title: 'Zadanie 4 · Wycena stopami spot i YTM',
     statement:
@@ -120,6 +126,7 @@ export const PRACTICE_EXERCISES: readonly PracticeExercise[] = [
   },
   {
     id: 'z5',
+    check: { label: 'YTM (%)', value: 5.01, tol: 0.01 },
     section: 'Wycena',
     title: 'Zadanie 5 · YTM z ceny rynkowej (interpolacja liniowa)',
     statement:
@@ -142,6 +149,7 @@ export const PRACTICE_EXERCISES: readonly PracticeExercise[] = [
   },
   {
     id: 'z6',
+    check: { label: 'cena czysta (zł)', value: 1014.68, tol: 0.02 },
     section: 'Wycena',
     title: 'Zadanie 6 · Cena brudna, odsetki narosłe i cena czysta',
     statement:
@@ -164,6 +172,7 @@ export const PRACTICE_EXERCISES: readonly PracticeExercise[] = [
   },
   {
     id: 'z7',
+    check: { label: 'duration Macaulaya (lata)', value: 3.6667, tol: 0.005 },
     section: 'Duration i wypukłość',
     title: 'Zadanie 7 · Duration Macaulaya, zmodyfikowane i DV01',
     statement:
@@ -185,6 +194,7 @@ export const PRACTICE_EXERCISES: readonly PracticeExercise[] = [
   },
   {
     id: 'z8',
+    check: { label: 'wypukłość Conv', value: 15.54, tol: 0.01 },
     section: 'Duration i wypukłość',
     title: 'Zadanie 8 · Wypukłość i zmiana ceny przy ±2 p.p.',
     statement:
@@ -195,7 +205,7 @@ export const PRACTICE_EXERCISES: readonly PracticeExercise[] = [
         tex: '\\begin{array}{c|c|c|c} t & t(t+1) & PV_t & t(t+1) \\cdot PV_t \\\\ \\hline 1 & 2 & 56{,}07 & 112{,}15 \\\\ 2 & 6 & 52{,}41 & 314{,}44 \\\\ 3 & 12 & 48{,}98 & 587{,}73 \\\\ 4 & 20 & 808{,}67 & 16\\,173{,}38 \\\\ \\hline \\Sigma & & & 17\\,187{,}70 \\end{array}',
       },
       {
-        tex: 'C = \\dfrac{17\\,187{,}70}{966{,}13 \\cdot 1{,}07^2} = \\dfrac{17\\,187{,}70}{1106{,}12} = 15{,}5387',
+        tex: 'Conv = \\dfrac{17\\,187{,}70}{966{,}13 \\cdot 1{,}07^2} = \\dfrac{17\\,187{,}70}{1106{,}12} = 15{,}5387',
       },
       {
         text: 'Wzrost YTM o 2 p.p. ($\\Delta y = +0{,}02$):',
@@ -213,10 +223,11 @@ export const PRACTICE_EXERCISES: readonly PracticeExercise[] = [
         text: 'Samo duration myli się o ok. 3 zł w obu kierunkach (zawsze zaniża cenę). Z wypukłością błąd spada do ok. 0,11 zł.',
       },
     ],
-    result: 'C = 15,5387; przy +2 p.p. cena ≈ 902,92 zł (dokładnie 902,81); przy −2 p.p. ≈ 1035,35 zł (dokładnie 1035,46)',
+    result: 'Conv = 15,5387; przy +2 p.p. cena ≈ 902,92 zł (dokładnie 902,81); przy −2 p.p. ≈ 1035,35 zł (dokładnie 1035,46)',
   },
   {
     id: 'z9',
+    check: { label: 'duration efektywne (4 miejsca po przecinku)', value: 3.4282, tol: 0.0005 },
     section: 'Duration i wypukłość',
     title: 'Zadanie 9 · Duration i wypukłość efektywna',
     statement:
@@ -230,16 +241,17 @@ export const PRACTICE_EXERCISES: readonly PracticeExercise[] = [
         tex: 'D_{Eff} = \\dfrac{P_{-} - P_{+}}{2 \\cdot P_0 \\cdot \\Delta y} = \\dfrac{66{,}2425}{2 \\cdot 966{,}1279 \\cdot 0{,}01} = \\dfrac{66{,}2425}{19{,}3226} = 3{,}4282',
       },
       {
-        tex: 'C_{Eff} = \\dfrac{P_{-} + P_{+} - 2P_0}{P_0 \\cdot (\\Delta y)^2} = \\dfrac{1{,}5017}{966{,}1279 \\cdot 0{,}0001} = 15{,}54',
+        tex: 'Conv_{Eff} = \\dfrac{P_{-} + P_{+} - 2P_0}{P_0 \\cdot (\\Delta y)^2} = \\dfrac{1{,}5017}{966{,}1279 \\cdot 0{,}0001} = 15{,}54',
       },
       {
-        text: 'Wyniki są bardzo bliskie $D_{Mod} = 3{,}4268$ i $C = 15{,}5387$, bo obligacja nie ma opcji wbudowanych.',
+        text: 'Wyniki są bardzo bliskie $D_{Mod} = 3{,}4268$ i $Conv = 15{,}5387$, bo obligacja nie ma opcji wbudowanych.',
       },
     ],
-    result: 'D_Eff = 3,4282; C_Eff = 15,54',
+    result: 'D_Eff = 3,4282; Conv_Eff = 15,54',
   },
   {
     id: 'z10',
+    check: { label: 'udział zerokuponu 1-letniego (%)', value: 25.0, tol: 0.1 },
     section: 'Duration i wypukłość',
     title: 'Zadanie 10 · Immunizacja portfela',
     statement:
@@ -260,6 +272,7 @@ export const PRACTICE_EXERCISES: readonly PracticeExercise[] = [
   },
   {
     id: 'z11',
+    check: { label: 'liczba obligacji do sprzedaży (szt.)', value: 4969, tol: 1 },
     section: 'Duration i wypukłość',
     title: 'Zadanie 11 · Zabezpieczenie pozycji przez DV01',
     statement:

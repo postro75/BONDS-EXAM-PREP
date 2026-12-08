@@ -23,16 +23,16 @@ export const FL_SECTIONS: readonly DcSection[] = [
     formulas: [
       {
         label: 'Kupon za okres k (ustalony w dniu resetu k − 1)',
-        tex: 'C_k = N \\cdot \\dfrac{r_{k-1} + m}{f}',
-        note: 'Dla kuponu rocznego f = 1. W zadaniu KNF z 2016 r. marża m = 0, więc C_k = N · r_(k−1).',
+        tex: 'C_k = N \\cdot \\dfrac{r_{k-1} + q}{m}',
+        note: 'Dla kuponu rocznego m = 1. W zadaniu KNF z 2016 r. marża q = 0, więc C_k = N · r_(k−1). Oznaczenia jak w całej aplikacji: m – liczba płatności w roku, q – marża kwotowana.',
       },
     ],
     symbols: [
       { tex: 'C_k', desc: 'kupon wypłacany na końcu okresu k' },
       { tex: 'N', desc: 'nominał obligacji' },
       { tex: 'r_{k-1}', desc: 'stopa referencyjna z dnia resetu na początku okresu k (np. WIBOR 6M)' },
-      { tex: 'm', desc: 'marża kwotowana (stała przez całe życie obligacji), np. 100 p.b. = 1%' },
-      { tex: 'f', desc: 'liczba płatności kuponu w roku (1 – rocznie, 2 – półrocznie)' },
+      { tex: 'q', desc: 'marża kwotowana (stała przez całe życie obligacji), np. 100 p.b. = 1%' },
+      { tex: 'm', desc: 'liczba płatności kuponu w roku (1 – rocznie, 2 – półrocznie)' },
     ],
   },
   {
@@ -83,14 +83,14 @@ export const FL_SECTIONS: readonly DcSection[] = [
       },
       {
         label: 'Cena czysta',
-        tex: 'P_{czysta} = P - NO, \\qquad NO = C_{ustalony} \\cdot \\dfrac{\\text{dni od resetu}}{\\text{dni w okresie}}',
+        tex: 'P_{czysta} = P - AI, \\qquad AI = C_{ustalony} \\cdot \\dfrac{\\text{dni od resetu}}{\\text{dni w okresie}}',
       },
     ],
     symbols: [
       { tex: 'C_{ustalony}', desc: 'kupon ustalony w ostatnim resecie, wypłacany w najbliższym' },
       { tex: '\\tau', desc: 'czas do najbliższego resetu w latach (np. 0,5)' },
       { tex: 'r', desc: 'bieżąca roczna stopa dyskontowa dla tego emitenta' },
-      { tex: 'NO', desc: 'narosłe odsetki (część kuponu należna sprzedającemu)' },
+      { tex: 'AI', desc: 'odsetki narosłe (accrued interest) (część kuponu należna sprzedającemu)' },
     ],
     example: {
       title: 'Przykład: egzamin DI z 20.03.2016, pytanie 32',
@@ -123,7 +123,8 @@ export const FL_SECTIONS: readonly DcSection[] = [
     formulas: [
       {
         label: 'Duration floatera',
-        tex: 'D_{Mac} = \\tau, \\qquad D_{Mod} = \\dfrac{\\tau}{1 + r}',
+        tex: 'D_{Mac} = \\tau, \\qquad D_{Mod} = \\dfrac{\\tau}{1 + r/m}',
+        note: 'r – roczna stopa nominalna, m – liczba płatności w roku. Dla kuponu rocznego D_Mod = τ/(1 + r).',
       },
       {
         label: 'Przybliżona zmiana ceny',
@@ -160,18 +161,19 @@ export const FL_SECTIONS: readonly DcSection[] = [
     title: 'Marża kwotowana a marża wymagana',
     subtitle: 'Kiedy floater nie jest wart nominału w dniu resetu',
     description: [
-      'Marża kwotowana m jest wpisana w warunki emisji. Marża wymagana d (discount margin) to marża, jakiej rynek oczekuje dziś od tego emitenta. Gdy d = m, floater w dniu resetu kosztuje N.',
-      'Gdy d > m (np. pogorszyła się ocena kredytowa emitenta), floater płaci w każdym okresie o N·(d − m)/f mniej, niż powinien. Jego cena to nominał minus wartość bieżąca tych „brakujących” płatności. Przy d < m cena jest powyżej nominału.',
+      'Marża kwotowana q jest wpisana w warunki emisji. Marża wymagana d (discount margin) to marża, jakiej rynek oczekuje dziś od tego emitenta. Gdy d = q, floater w dniu resetu kosztuje N.',
+      'Gdy d > q (np. pogorszyła się ocena kredytowa emitenta), floater płaci w każdym okresie o N·(d − q)/m mniej, niż powinien. Jego cena to nominał minus wartość bieżąca tych „brakujących” płatności. Przy d < q cena jest powyżej nominału.',
       'Brakujące płatności dyskontujemy stopą rynkową dla tego emitenta (stopa referencyjna + d), bo mają takie samo ryzyko kredytowe jak cały floater. Uproszczenie: przyjmujemy, że przyszła stopa referencyjna równa się dzisiejszej.',
     ],
     formulas: [
       {
         label: 'Cena floatera w dniu resetu przy marży wymaganej d',
-        tex: 'P = N - N \\cdot \\dfrac{d - m}{f} \\cdot a, \\qquad a = \\dfrac{1 - (1 + i)^{-n}}{i}, \\qquad i = \\dfrac{r + d}{f}',
+        tex: 'P = N - N \\cdot \\dfrac{d - q}{m} \\cdot a, \\qquad a = \\dfrac{1 - (1 + i)^{-n}}{i}, \\qquad i = \\dfrac{r + d}{m}',
       },
     ],
     symbols: [
-      { tex: 'm', desc: 'marża kwotowana (w warunkach emisji)' },
+      { tex: 'q', desc: 'marża kwotowana (w warunkach emisji)' },
+      { tex: 'm', desc: 'liczba płatności kuponu w roku' },
       { tex: 'd', desc: 'marża wymagana przez rynek (discount margin)' },
       { tex: 'a', desc: 'czynnik renty: wartość bieżąca 1 zł płaconego w każdym z n okresów' },
       { tex: 'i', desc: 'stopa dyskontowa na jeden okres odsetkowy' },
@@ -196,7 +198,7 @@ export const FL_SECTIONS: readonly DcSection[] = [
     title: 'Obligacja zamienna (także floater zamienny)',
     subtitle: 'Obligacja zwykła + opcje kupna na akcje',
     description: [
-      'Obligacja zamienna daje posiadaczowi prawo, by w dniu wykupu zamiast nominału wziąć k akcji emitenta. Posiadacz wybiera lepszą możliwość, więc jego wypłata to obligacja plus k europejskich opcji kupna z ceną wykonania K = N / k.',
+      'Obligacja zamienna daje posiadaczowi prawo, by zamiast nominału wziąć k akcji emitenta. W zadaniach egzaminacyjnych zwykle przyjmuje się uproszczenie: zamiana tylko w dniu wykupu, bez dywidend i bez rozwodnienia kapitału. W praktyce zamiana bywa możliwa przez większą część życia obligacji (opcja amerykańska), a emitent często ma prawo wcześniejszego wykupu. Posiadacz wybiera lepszą możliwość, więc jego wypłata to obligacja plus k europejskich opcji kupna z ceną wykonania K = N / k.',
       'Wartość opcji nie zależy od kuponu, dlatego ten sam rozkład działa dla obligacji o stałym kuponie i dla floatera. Za opcję zamiany inwestor płaci niższym kuponem albo niższą marżą.',
     ],
     formulas: [
@@ -246,8 +248,8 @@ export const FL_SECTIONS: readonly DcSection[] = [
           tex: 'V = 972{,}91 + 20 \\cdot 2{,}8679 = 972{,}91 + 57{,}36 = 1030{,}27 \\text{ zł}',
         },
         {
-          text: 'Floater zamienny z tymi samymi parametrami (porównywalny floater bez zamiany: WIBOR 6M + 300 p.b. po nominale). Marża m, przy której cena = 1000 zł, spełnia 1000 · (0,03 − m)/2 · a = 57,36, gdzie a = 5,1579 (i = 4,5%, n = 6):',
-          tex: '0{,}03 - m = \\dfrac{2 \\cdot 57{,}36}{1000 \\cdot 5{,}1579} = 0{,}02224 \\;\\Rightarrow\\; m = 0{,}78\\% \\approx 78 \\text{ p.b.}',
+          text: 'Floater zamienny z tymi samymi parametrami (porównywalny floater bez zamiany: WIBOR 6M + 300 p.b. po nominale). Marża q, przy której cena = 1000 zł, spełnia 1000 · (0,03 − q)/2 · a = 57,36, gdzie a = 5,1579 (i = 4,5%, n = 6):',
+          tex: '0{,}03 - q = \\dfrac{2 \\cdot 57{,}36}{1000 \\cdot 5{,}1579} = 0{,}02224 \\;\\Rightarrow\\; q = 0{,}78\\% \\approx 78 \\text{ p.b.}',
         },
       ],
     },
@@ -260,16 +262,16 @@ export const FL_SECTIONS: readonly DcSection[] = [
       'Floater z capem ma kupon ograniczony od góry przez stopę c_max. W każdym okresie, w którym stopa kuponu przekroczyłaby c_max, inwestor traci nadwyżkę. Taka wypłata to opcja kupna na stopę procentową (caplet), a cap to seria capletów. Inwestor sprzedał cap emitentowi, więc floater z capem jest wart mniej niż zwykły floater.',
       'Floater z floorem ma kupon ograniczony od dołu przez c_min. Inwestor dostaje dopłatę, gdy stopa kuponu spadnie poniżej c_min: to opcja sprzedaży na stopę (floorlet), a floor to seria floorletów. Inwestor kupił floor, więc floater z floorem jest wart więcej niż zwykły.',
       'Floater z capem i floorem jednocześnie (collar) to zwykły floater + kupiony floor − sprzedany cap. Tak jak kupon, wypłata opcji jest ustalana w dniu resetu i płacona na końcu okresu.',
-      'Skutek dla ceny w dniu resetu: gdy cap jest aktywny (stopa rynkowa powyżej c_max), floater kosztuje mniej niż N, nawet bez ryzyka kredytowego. Własność P = N dotyczy tylko floatera bez opcji.',
+      'Skutek dla ceny w dniu resetu: gdy cap jest aktywny (stopa rynkowa powyżej c_max), floater z samym capem kosztuje mniej niż N, nawet bez ryzyka kredytowego. W collarze liczy się różnica wartości opcji: cena jest niższa od N tylko wtedy, gdy Cap > Floor. Własność P = N dotyczy floatera bez opcji.',
     ],
     formulas: [
       {
         label: 'Kupon z ograniczeniami',
-        tex: 'C_k = N \\cdot \\dfrac{\\min\\!\\big(\\max(r_{k-1} + m;\\, c_{min});\\, c_{max}\\big)}{f}',
+        tex: 'C_k = N \\cdot \\dfrac{\\min\\!\\big(\\max(r_{k-1} + q;\\, c_{min});\\, c_{max}\\big)}{m}',
       },
       {
         label: 'Wypłata capletu i floorletu za okres k (płatna na końcu okresu)',
-        tex: '\\text{caplet}_k = N \\cdot \\dfrac{\\max(r_{k-1} + m - c_{max};\\, 0)}{f}, \\qquad \\text{floorlet}_k = N \\cdot \\dfrac{\\max(c_{min} - r_{k-1} - m;\\, 0)}{f}',
+        tex: '\\text{caplet}_k = N \\cdot \\dfrac{\\max(r_{k-1} + q - c_{max};\\, 0)}{m}, \\qquad \\text{floorlet}_k = N \\cdot \\dfrac{\\max(c_{min} - r_{k-1} - q;\\, 0)}{m}',
       },
       {
         label: 'Wycena przez rozkład',
@@ -286,7 +288,7 @@ export const FL_SECTIONS: readonly DcSection[] = [
       title: 'Przykład: ostatni okres floatera z capem 7%',
       steps: [
         {
-          text: 'Floater o nominale 1000 zł, kupon roczny równy WIBOR (m = 0), cap 7%, został rok do wykupu. Dziś jest reset i WIBOR = 8%. Kupon wyniesie min(8%; 7%) = 7%, czyli 70 zł:',
+          text: 'Floater o nominale 1000 zł, kupon roczny równy WIBOR (q = 0), cap 7%, został rok do wykupu. Dziś jest reset i WIBOR = 8%. Kupon wyniesie min(8%; 7%) = 7%, czyli 70 zł:',
           tex: 'P^{cap} = \\dfrac{1000 + 70}{1{,}08} = 990{,}74 \\text{ zł}',
         },
         {
@@ -302,8 +304,9 @@ export const FL_SECTIONS: readonly DcSection[] = [
     subtitle: 'Kupon rośnie, gdy stopy spadają',
     description: [
       'Inverse floater płaci kupon X − r: gdy stopa referencyjna rośnie, kupon maleje. Zwykle kupon ma dolną granicę 0, czyli wbudowany floor na poziomie 0%.',
-      'Inverse floater najłatwiej zrozumieć przez rozkład. Obligację stałokuponową o kuponie c dzielimy na dwie części o tym samym nominale: floater z kuponem r i inverse floater z kuponem 2c − r. Łączny kupon to r + (2c − r) = 2c na połowę nominału, czyli c na cały nominał.',
-      'Cena inverse floatera to cena obligacji stałokuponowej minus cena floatera. W dniu resetu floater jest wart nominał, więc cała zmiana ceny obligacji stałokuponowej przypada na inverse floater. Dlatego jego duration jest kilka razy większe niż obligacji stałokuponowej i może przekroczyć termin do wykupu.',
+      'Inverse floater najłatwiej zrozumieć przez rozkład. Obligację stałokuponową o kuponie c dzielimy na dwie części o tym samym nominale: floater z kuponem r i inverse floater z kuponem 2c − r. Łączny kupon to r + (2c − r) = 2c na połowę nominału, czyli c na cały nominał. Jeśli kupon inverse floatera ma dolną granicę 0 (floor przy r = 2c), to floater musi mieć cap na poziomie 2c – inaczej przy r > 2c kupony obu części nie sumowałyby się do c.',
+      'Cena inverse floatera to cena obligacji stałokuponowej minus cena floatera. Floater jest mało wrażliwy na stopy, więc prawie cała zmiana ceny obligacji stałokuponowej przypada na inverse floater. Dlatego jego duration jest wielokrotnością duration obligacji stałokuponowej i może przekroczyć termin do wykupu.',
+      'Uwaga na moment pomiaru. Duration floatera to czas do najbliższego resetu: tuż przed ustaleniem nowego kuponu wynosi 0, a tuż po ustaleniu – całą długość okresu odsetkowego (np. 1 rok przy kuponie rocznym). Od tego zależy wynik dla inverse floatera.',
     ],
     formulas: [
       {
@@ -317,7 +320,7 @@ export const FL_SECTIONS: readonly DcSection[] = [
       {
         label: 'Duration inverse floatera (duration ważone wartością)',
         tex: 'D^{inv} = \\dfrac{P^{st} \\cdot D^{st} - P^{fl} \\cdot D^{fl}}{P^{inv}}',
-        note: 'W dniu resetu duration floatera wynosi 0, więc D_inv = D_st · P_st / P_inv.',
+        note: 'Tuż przed ustaleniem kuponu D_fl = 0, więc D_inv = D_st · P_st / P_inv. Tuż po ustaleniu kuponu D_fl = długość okresu odsetkowego.',
       },
     ],
     symbols: [
@@ -333,11 +336,19 @@ export const FL_SECTIONS: readonly DcSection[] = [
           text: 'Obligacja stałokuponowa: 100 mln zł, 3 lata, kupon 6% rocznie, stopa rynkowa 6%. Dzielimy ją na floater 50 mln zł (kupon r) i inverse floater 50 mln zł (kupon 12% − r). Dziś obie części kosztują po 50 mln zł.',
         },
         {
-          text: 'Duration Macaulaya obligacji stałokuponowej wynosi 2,8334, a floatera w dniu resetu 0:',
+          text: 'Duration Macaulaya obligacji stałokuponowej wynosi 2,8334. Tuż przed ustaleniem kuponów (nowa stopa jeszcze nieznana) duration floatera wynosi 0:',
           tex: 'D^{inv} = \\dfrac{100 \\cdot 2{,}8334 - 50 \\cdot 0}{50} = 5{,}6668 \\text{ roku}',
         },
         {
-          text: 'To więcej niż 3 lata do wykupu: inverse floater jest „lewarowaną” obligacją stałokuponową.',
+          text: 'Tuż po ustaleniu kuponów na najbliższy rok floater ma duration 1 rok (czas do następnego resetu):',
+          tex: 'D^{inv} = \\dfrac{100 \\cdot 2{,}8334 - 50 \\cdot 1}{50} = 4{,}6668 \\text{ roku}',
+        },
+        {
+          text: 'W obu ujęciach duration przekracza 3 lata do wykupu: inverse floater jest „lewarowaną” obligacją stałokuponową.',
+        },
+        {
+          text: 'Jak czytać 5,67: to nie jest średni termin przepływów inverse floatera przy dzisiejszej stopie (ten wyniósłby 2,83, ale pomija zmianę kuponu wraz ze stopą). To miara wrażliwości ceny w konwencji „duration floatera = czas do resetu”. Po podzieleniu przez 1,06 daje zmodyfikowane (tu: efektywne) duration przed ustaleniem kuponu:',
+          tex: 'D^{inv}_{Mod} = \\dfrac{5{,}6668}{1{,}06} = 5{,}35',
         },
       ],
     },
@@ -345,10 +356,10 @@ export const FL_SECTIONS: readonly DcSection[] = [
 ];
 
 export const FL_SUMMARY_ROWS: readonly { measure: string; tex: string; value: string }[] = [
-  { measure: 'Cena w dniu resetu (d = m)', tex: 'P', value: 'N' },
+  { measure: 'Cena w dniu resetu (d = q)', tex: 'P', value: 'N' },
   { measure: 'Duration Macaulaya (τ – czas do resetu)', tex: 'D_{Mac}', value: 'τ' },
   { measure: 'KNF 2016: cena 18 mies. przed wykupem', tex: 'P', value: '101,49 zł' },
   { measure: 'KNF 2009: obligacja zamienna', tex: 'V', value: '1030,27 zł' },
-  { measure: 'KNF 2009: marża floatera zamiennego', tex: 'm', value: '78 p.b.' },
-  { measure: 'Inverse floater 12% − r (3 lata): duration', tex: 'D^{inv}', value: '5,67' },
+  { measure: 'KNF 2009: marża floatera zamiennego', tex: 'q', value: '78 p.b.' },
+  { measure: 'Inverse floater 12% − r (3 lata): duration przed / po ustaleniu kuponu', tex: 'D^{inv}', value: '5,67 / 4,67 (D_Mod przed: 5,35)' },
 ];

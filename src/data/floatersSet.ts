@@ -19,6 +19,7 @@ export const FLOATER_SECTIONS: readonly PracticeSection[] = [
 export const FLOATER_EXERCISES: readonly PracticeExercise[] = [
   {
     id: 'fl-knf2016',
+    check: { label: 'wartość obligacji (zł)', value: 101.49, tol: 0.01 },
     section: 'Wycena floatera',
     title: 'KNF 2016 · Floater 18 miesięcy przed wykupem',
     statement:
@@ -47,6 +48,7 @@ export const FLOATER_EXERCISES: readonly PracticeExercise[] = [
   },
   {
     id: 'fl-reset',
+    check: { label: 'cena dziś (zł)', value: 1000.0, tol: 0.01 },
     section: 'Wycena floatera',
     title: 'Własne · Dlaczego w dniu resetu P = N',
     statement:
@@ -68,6 +70,7 @@ export const FLOATER_EXERCISES: readonly PracticeExercise[] = [
   },
   {
     id: 'fl-clean',
+    check: { label: 'cena czysta (zł)', value: 996.42, tol: 0.02 },
     section: 'Wycena floatera',
     title: 'Własne · Cena brudna i czysta między resetami',
     statement:
@@ -82,7 +85,7 @@ export const FLOATER_EXERCISES: readonly PracticeExercise[] = [
       },
       {
         text: 'Narosłe odsetki za 4 z 12 miesięcy:',
-        tex: 'NO = 60 \\cdot \\dfrac{4}{12} = 20{,}00 \\text{ zł}',
+        tex: 'AI = 60 \\cdot \\dfrac{4}{12} = 20{,}00 \\text{ zł}',
       },
       {
         text: 'Cena czysta:',
@@ -96,6 +99,7 @@ export const FLOATER_EXERCISES: readonly PracticeExercise[] = [
   },
   {
     id: 'fl-duration',
+    check: { label: 'zmiana ceny floatera (%)', value: -0.93, tol: 0.01 },
     section: 'Ryzyko i marża',
     title: 'Własne · Floater a obligacja stałokuponowa przy wzroście stóp',
     statement:
@@ -118,6 +122,7 @@ export const FLOATER_EXERCISES: readonly PracticeExercise[] = [
   },
   {
     id: 'fl-margin',
+    check: { label: 'cena w punkcie a) (zł)', value: 986.79, tol: 0.02 },
     section: 'Ryzyko i marża',
     title: 'Własne · Marża kwotowana a marża wymagana',
     statement:
@@ -139,6 +144,7 @@ export const FLOATER_EXERCISES: readonly PracticeExercise[] = [
   },
   {
     id: 'fl-credit',
+    check: { label: 'cena w punkcie b) (zł)', value: 957.88, tol: 0.02 },
     section: 'Ryzyko i marża',
     title: 'Własne · Wzrost stóp a obniżenie ratingu emitenta',
     statement:
@@ -163,6 +169,7 @@ export const FLOATER_EXERCISES: readonly PracticeExercise[] = [
   },
   {
     id: 'fl-collar',
+    check: { label: 'suma kuponów (zł)', value: 225, tol: 0.01 },
     section: 'Cap, floor i inverse floater',
     title: 'Własne · Kupony floatera z capem i floorem',
     statement:
@@ -192,6 +199,7 @@ export const FLOATER_EXERCISES: readonly PracticeExercise[] = [
   },
   {
     id: 'fl-caplet',
+    check: { label: 'cena floatera z capem (zł)', value: 990.74, tol: 0.02 },
     section: 'Cap, floor i inverse floater',
     title: 'Własne · Wartość capa i floora w ostatnim okresie',
     statement:
@@ -221,37 +229,43 @@ export const FLOATER_EXERCISES: readonly PracticeExercise[] = [
   },
   {
     id: 'fl-inverse',
+    check: { label: 'zmiana ceny inverse floatera (%)', value: -5.25, tol: 0.01 },
     section: 'Cap, floor i inverse floater',
     title: 'Własne · Inverse floater z podziału obligacji stałokuponowej',
     statement:
-      'Bank ma obligację stałokuponową: 100 mln zł, 3 lata, kupon 6% rocznie. Stopa rynkowa wynosi 6% dla wszystkich terminów. Bank dzieli ją na floater 50 mln zł z kuponem równym WIBOR i inverse floater 50 mln zł z kuponem 12% − WIBOR (kupony roczne, dziś dzień resetu). a) Sprawdź, że kupony się sumują. b) Oblicz duration Macaulaya inverse floatera. c) Stopy natychmiast rosną do 7% (przed ustaleniem kuponów). O ile procent zmieni się cena obligacji stałokuponowej, a o ile inverse floatera?',
+      'Bank ma obligację stałokuponową: 100 mln zł, 3 lata, kupon 6% rocznie. Stopa rynkowa wynosi 6% dla wszystkich terminów. Bank dzieli ją na floater 50 mln zł z kuponem równym WIBOR i inverse floater 50 mln zł z kuponem 12% − WIBOR (kupony roczne, dziś dzień resetu). a) Sprawdź, że kupony się sumują. b) Oblicz duration inverse floatera (ważone wartością części, duration floatera = czas do resetu) oraz jego duration zmodyfikowane. c) Stopy natychmiast rosną do 7% (przed ustaleniem kuponów). O ile procent zmieni się cena obligacji stałokuponowej, a o ile inverse floatera?',
     steps: [
       {
         text: 'a) Łączny kupon: $50 \\cdot r + 50 \\cdot (12\\% - r) = 50 \\cdot 12\\% = 6$ mln zł, czyli 6% od 100 mln zł, niezależnie od r.',
       },
       {
-        text: 'b) Przy 6% obligacja stałokuponowa kosztuje 100 mln zł, floater w dniu resetu 50 mln zł, więc inverse floater 50 mln zł. Duration Macaulaya obligacji stałokuponowej 2,8334, floatera w dniu resetu 0:',
+        text: 'b) Przy 6% obligacja stałokuponowa kosztuje 100 mln zł, floater w dniu resetu 50 mln zł, więc inverse floater 50 mln zł. Duration Macaulaya obligacji stałokuponowej wynosi 2,8334. Kupony nie są jeszcze ustalone, więc duration floatera wynosi 0 (po ustaleniu rocznego kuponu byłoby to 1 rok i D_inv = (283,34 − 50)/50 = 4,67):',
         tex: 'D^{inv} = \\dfrac{100 \\cdot 2{,}8334 - 50 \\cdot 0}{50} = 5{,}6668',
       },
       {
+        text: 'To nie jest średni termin przepływów inverse floatera (przy dzisiejszych kuponach 3, 3 i 53 mln zł wyszłoby 2,83, ale kupon zmienia się razem ze stopą). Wrażliwość ceny opisuje duration zmodyfikowane (tu równe efektywnemu):',
+        tex: 'D^{inv}_{Mod} = \\dfrac{5{,}6668}{1{,}06} = 5{,}35',
+      },
+      {
         text: 'c) Obligacja stałokuponowa przy 7%:',
-        tex: 'P^{st} = \\dfrac{6}{1{,}07} + \\dfrac{6}{1{,}07^2} + \\dfrac{106}{1{,}07^3} = 97{,}3757 \\text{ mln zł} \;\\Rightarrow\; -2{,}62\\%',
+        tex: 'P^{st} = \\dfrac{6}{1{,}07} + \\dfrac{6}{1{,}07^2} + \\dfrac{106}{1{,}07^3} = 97{,}3757 \\text{ mln zł} \\;\\Rightarrow\\; -2{,}62\\%',
       },
       {
         text: 'Floater po resecie przy 7% nadal kosztuje 50 mln zł, więc:',
-        tex: 'P^{inv} = 97{,}3757 - 50 = 47{,}3757 \\text{ mln zł} \;\\Rightarrow\; -5{,}25\\%',
+        tex: 'P^{inv} = 97{,}3757 - 50 = 47{,}3757 \\text{ mln zł} \\;\\Rightarrow\\; -5{,}25\\%',
       },
       {
         text: 'Sprawdzenie przepływami: kupon inverse floatera to 12% − 7% = 5%, czyli 2,5 mln zł rocznie: $2{,}5/1{,}07 + 2{,}5/1{,}07^2 + 52{,}5/1{,}07^3 = 47{,}3757$ mln zł.',
       },
       {
-        text: 'Inverse floater stracił dwa razy więcej niż obligacja stałokuponowa, bo przejął całą jej zmianę ceny przy połowie wartości. Jego duration (5,67) jest dłuższe niż termin do wykupu (3 lata).',
+        text: 'Inverse floater stracił dwa razy więcej niż obligacja stałokuponowa, bo przejął całą jej zmianę ceny przy połowie wartości. Zgadza się to z D_Mod: −5,35 · 1 pkt proc. ≈ −5,35%, a dokładnie −5,25% (różnica to wypukłość). Duration (5,67 przed ustaleniem kuponu) jest dłuższe niż termin do wykupu (3 lata). Rozkład działa dla każdego r tylko wtedy, gdy floater ma cap 12% – wtedy kupon inverse floatera nie spada poniżej 0.',
       },
     ],
-    result: 'Kupony sumują się do 6 mln zł; D_inv ≈ 5,67; przy wzroście stóp do 7%: obligacja −2,62%, inverse floater −5,25% (47,38 mln zł).',
+    result: 'Kupony sumują się do 6 mln zł; D_inv ≈ 5,67 przed ustaleniem kuponu (4,67 po ustaleniu), D_Mod ≈ 5,35; przy wzroście stóp do 7%: obligacja −2,62%, inverse floater −5,25% (47,38 mln zł).',
   },
   {
     id: 'fl-knf2009-3',
+    check: { label: 'wartość obligacji zamiennej (zł)', value: 1030.27, tol: 0.05 },
     section: 'Obligacje zamienne',
     title: 'KNF 2009 · Obligacja zamienna z kuponem stałym',
     statement:
@@ -290,6 +304,7 @@ export const FLOATER_EXERCISES: readonly PracticeExercise[] = [
   },
   {
     id: 'fl-knf2009-4',
+    check: { label: 'marża (p.b.)', value: 78, tol: 1 },
     section: 'Obligacje zamienne',
     title: 'KNF 2009 · Floater zamienny: marża, przy której cena = nominał',
     statement:
@@ -297,18 +312,18 @@ export const FLOATER_EXERCISES: readonly PracticeExercise[] = [
     source: { label: 'III etap, 16.08.2009, zadanie 2 pkt 4', url: FL_KNF_2009_III },
     steps: [
       {
-        text: 'Floater zamienny = zwykły floater z marżą m + 20 opcji kupna. Opcje są takie same jak w poprzednim zadaniu (ich wartość nie zależy od kuponu): 57,36 zł. Warunek: $F(m) + 57{,}36 = 1000$.',
+        text: 'Floater zamienny = zwykły floater z marżą q + 20 opcji kupna. Opcje są takie same jak w poprzednim zadaniu (ich wartość nie zależy od kuponu): 57,36 zł. Warunek: $F(q) + 57{,}36 = 1000$.',
       },
       {
-        text: 'Floater z marżą 300 p.b. jest wart 1000 zł. Floater z marżą m płaci co pół roku mniej o $1000 \\cdot (0{,}03 - m)/2$. Te płatności mają ryzyko emitenta, więc dyskontujemy je stopą WIBOR + 300 p.b.: $i = 9\\%/2 = 4{,}5\\%$, $n = 6$:',
+        text: 'Floater z marżą 300 p.b. jest wart 1000 zł. Floater z marżą q płaci co pół roku mniej o $1000 \\cdot (0{,}03 - q)/2$. Te płatności mają ryzyko emitenta, więc dyskontujemy je stopą WIBOR + 300 p.b.: $i = 9\\%/2 = 4{,}5\\%$, $n = 6$:',
         tex: 'a = \\dfrac{1 - 1{,}045^{-6}}{0{,}045} = 5{,}1579',
       },
       {
         text: 'Równanie:',
-        tex: '1000 \\cdot \\dfrac{0{,}03 - m}{2} \\cdot 5{,}1579 = 57{,}36 \\;\\Rightarrow\\; 0{,}03 - m = \\dfrac{114{,}72}{5157{,}9} = 0{,}02224 \\;\\Rightarrow\\; m = 0{,}78\\%',
+        tex: '1000 \\cdot \\dfrac{0{,}03 - q}{2} \\cdot 5{,}1579 = 57{,}36 \\;\\Rightarrow\\; 0{,}03 - q = \\dfrac{114{,}72}{5157{,}9} = 0{,}02224 \\;\\Rightarrow\\; q = 0{,}78\\%',
       },
       {
-        text: 'Sprawdzenie: brakująca płatność 11,12 zł co pół roku, $F(m) = 1000 - 11{,}12 \\cdot 5{,}1579 = 942{,}64$ zł, a $942{,}64 + 57{,}36 = 1000{,}00$ zł.',
+        text: 'Sprawdzenie: brakująca płatność 11,12 zł co pół roku, $F(q) = 1000 - 11{,}12 \\cdot 5{,}1579 = 942{,}64$ zł, a $942{,}64 + 57{,}36 = 1000{,}00$ zł.',
       },
       {
         text: 'Wrażliwość: opcja 56,56 zł (r = ln 1,06) daje 81 p.b.; dyskontowanie brakującej marży stopą wolną od ryzyka 6% (a = 5,4172) daje 88 p.b., ale to słabszy wariant, bo te płatności są ryzykowne.',
@@ -318,6 +333,7 @@ export const FLOATER_EXERCISES: readonly PracticeExercise[] = [
   },
   {
     id: 'fl-premium',
+    check: { label: 'premia konwersyjna (%)', value: 71.71, tol: 0.02 },
     section: 'Obligacje zamienne',
     title: 'Własne · Wartość konwersyjna i premia konwersyjna',
     statement:

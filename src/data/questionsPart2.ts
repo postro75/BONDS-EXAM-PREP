@@ -4,7 +4,7 @@ import { RawQuizQuestion } from '../types';
  * Pula 36 pytań do części: Podstawy, Wycena, Duration i wypukłość (23 obliczeniowe, 13 teoretycznych).
  * Pytania 131–136 (immunizacja: barbell vs bullet) są własne, nie pochodzą z egzaminów KNF.
  * Identyfikatory 101–136, aby nie kolidowały z pulą zadania (1–30).
- * Wszystkie wyniki przeliczone numerycznie. Konwencja: ΔP/P ≈ −D_Mod·Δy + ½·C·(Δy)².
+ * Wszystkie wyniki przeliczone numerycznie. Konwencja: ΔP/P ≈ −D_Mod·Δy + ½·Conv·(Δy)².
  */
 export const QUIZ_QUESTIONS_PART2: readonly RawQuizQuestion[] = [
   {
@@ -188,7 +188,7 @@ export const QUIZ_QUESTIONS_PART2: readonly RawQuizQuestion[] = [
     odpowiedzi: ['14,24', '20,00', '17,80', '18,87'],
     poprawna: 2,
     wyjasnienie:
-      'Dla zerokuponowej C = T(T+1)/(1+y)² = 4·5/1,06² = 20/1,1236 = 17,80. 20,00 to licznik bez dzielenia przez (1+y)².',
+      'Dla zerokuponowej Conv = T(T+1)/(1+y)² = 4·5/1,06² = 20/1,1236 = 17,80. 20,00 to licznik bez dzielenia przez (1+y)².',
   },
   {
     id: 119,
@@ -206,7 +206,7 @@ export const QUIZ_QUESTIONS_PART2: readonly RawQuizQuestion[] = [
     typ: 'obliczeniowe',
     temat: 'Wypukłość',
     pytanie:
-      'Obligacja kosztuje 950 zł, D_Mod = 7, wypukłość C = 60. Oszacuj cenę po wzroście YTM o 1,5 p.p. (duration + wypukłość).',
+      'Obligacja kosztuje 950 zł, D_Mod = 7, wypukłość Conv = 60. Oszacuj cenę po wzroście YTM o 1,5 p.p. (duration + wypukłość).',
     odpowiedzi: ['850,25 zł', '856,66 zł', '843,84 zł', '863,08 zł'],
     poprawna: 1,
     wyjasnienie:
@@ -218,10 +218,10 @@ export const QUIZ_QUESTIONS_PART2: readonly RawQuizQuestion[] = [
     temat: 'Podstawy',
     pytanie: 'Kiedy inwestor faktycznie zrealizuje stopę zwrotu równą YTM z dnia zakupu?',
     odpowiedzi: [
-      'Gdy stopy procentowe nie zmienią się do dnia pierwszego kuponu',
-      'Zawsze, gdy obligacja jest skarbowa',
-      'Gdy trzyma obligację do wykupu, emitent płaci w terminie, a kupony są reinwestowane po stopie równej YTM',
-      'Gdy kupił obligację po cenie równej nominałowi',
+      'Gdy stopy nie zmienią się do dnia wypłaty pierwszego kuponu obligacji',
+      'Zawsze, gdy emitentem obligacji jest Skarb Państwa',
+      'Gdy trzyma do wykupu, emitent płaci, a kupony reinwestuje po YTM',
+      'Gdy kupił obligację po cenie równej nominałowi i trzyma ją rok',
     ],
     poprawna: 2,
     wyjasnienie:
@@ -245,8 +245,8 @@ export const QUIZ_QUESTIONS_PART2: readonly RawQuizQuestion[] = [
     odpowiedzi: [
       'Cenę czystą pomniejszoną o odsetki narosłe',
       'Nominał powiększony o odsetki narosłe',
-      'Cenę czystą, bo to ona jest kwotowana',
-      'Cenę brudną: cenę czystą powiększoną o odsetki narosłe',
+      'Cenę czystą, bo to ona jest kwotowana na rynku',
+      'Cenę czystą powiększoną o odsetki narosłe',
     ],
     poprawna: 3,
     wyjasnienie:
@@ -258,9 +258,9 @@ export const QUIZ_QUESTIONS_PART2: readonly RawQuizQuestion[] = [
     temat: 'Wycena',
     pytanie: 'Co dzieje się z ceną obligacji z premią w miarę zbliżania się terminu wykupu, jeśli YTM się nie zmienia?',
     odpowiedzi: [
-      'Nie zmienia się',
-      'Spada w kierunku nominału (pull to par)',
-      'Spada poniżej nominału',
+      'Nie zmienia się, bo YTM jest stała',
+      'Spada w kierunku nominału',
+      'Spada poniżej nominału przed wykupem',
       'Rośnie, bo kupony są wyższe od YTM',
     ],
     poprawna: 1,
@@ -294,9 +294,9 @@ export const QUIZ_QUESTIONS_PART2: readonly RawQuizQuestion[] = [
     pytanie: 'Do jakich instrumentów przede wszystkim stosuje się duration efektywne zamiast zmodyfikowanego?',
     odpowiedzi: [
       'Do obligacji stałokuponowych z kuponem rocznym',
-      'Do lokat bankowych',
-      'Do obligacji zerokuponowych',
-      'Do obligacji z opcjami wbudowanymi (np. callable) i MBS, których przepływy zależą od poziomu stóp',
+      'Do lokat bankowych o stałym oprocentowaniu',
+      'Do obligacji zerokuponowych o długim terminie',
+      'Do obligacji z opcjami (np. callable) i MBS',
     ],
     poprawna: 3,
     wyjasnienie:
@@ -309,13 +309,13 @@ export const QUIZ_QUESTIONS_PART2: readonly RawQuizQuestion[] = [
     pytanie: 'Dwie obligacje bez opcji mają tę samą cenę i duration, ale różną wypukłość. Którą woli inwestor i dlaczego?',
     odpowiedzi: [
       'Tę o mniejszej wypukłości, bo jest mniej ryzykowna',
-      'Tę o większej wypukłości, bo przy spadku stóp zyskuje więcej, a przy wzroście traci mniej',
-      'Jest mu to obojętne, bo decyduje tylko duration',
+      'Tę o większej, bo zyskuje więcej i traci mniej',
+      'Jest mu to obojętne, bo o ryzyku decyduje tylko duration',
       'Tę o większej wypukłości, ale tylko gdy stopy rosną',
     ],
     poprawna: 1,
     wyjasnienie:
-      'Składnik ½·C·(Δy)² jest dodatni niezależnie od kierunku zmiany stóp, więc większa wypukłość poprawia wynik zarówno przy spadku, jak i przy wzroście rentowności.',
+      'Składnik ½·Conv·(Δy)² jest dodatni niezależnie od kierunku zmiany stóp, więc większa wypukłość poprawia wynik zarówno przy spadku, jak i przy wzroście rentowności.',
   },
   {
     id: 129,
@@ -354,13 +354,13 @@ export const QUIZ_QUESTIONS_PART2: readonly RawQuizQuestion[] = [
     pytanie: 'Dwa portfele mają tę samą wartość bieżącą i to samo duration równe horyzontowi zobowiązania: bullet (zerokupon zapadający w horyzoncie) i barbell (zerokupony krótki i długi). Który ma większą wypukłość?',
     odpowiedzi: [
       'Bullet, bo jego przepływ leży dokładnie w horyzoncie',
-      'Barbell, bo jego przepływy są bardziej rozproszone w czasie',
+      'Barbell, bo jego przepływy są bardziej rozproszone',
       'Oba mają taką samą wypukłość, bo mają równe duration',
       'Zależy to wyłącznie od poziomu stóp procentowych',
     ],
     poprawna: 1,
     wyjasnienie:
-      'Przy tym samym duration wypukłość rośnie z rozproszeniem przepływów. Np. przy H = 10 i y = 6%: bullet C = 97,90, barbell 2 + 20 lat C = 169,10. Dlatego barbell zyskuje przy równoległych przesunięciach krzywej.',
+      'Przy tym samym duration wypukłość rośnie z rozproszeniem przepływów. Np. przy H = 10 i y = 6%: bullet Conv = 97,90, barbell 2 + 20 lat Conv = 169,10. Dlatego barbell zyskuje przy równoległych przesunięciach krzywej.',
   },
   {
     id: 132,
@@ -388,8 +388,8 @@ export const QUIZ_QUESTIONS_PART2: readonly RawQuizQuestion[] = [
     temat: 'Immunizacja',
     pytanie: 'Portfel immunizowany w strukturze barbell (zerokupony 2- i 20-letnie, horyzont 10 lat). Krzywa staje się bardziej stroma: stopa 2-letnia spada, 20-letnia rośnie, 10-letnia bez zmian. Co się dzieje?',
     odpowiedzi: [
-      'Wartość barbella spada poniżej wartości zobowiązania (niedobór)',
-      'Barbell zyskuje dzięki większej wypukłości',
+      'Wartość barbella spada poniżej wartości zobowiązania',
+      'Barbell zyskuje dzięki większej wypukłości portfela',
       'Nic, bo duration portfela nadal równa się horyzontowi',
       'Zyskuje tylko część krótka, a wynik netto zawsze wynosi zero',
     ],
@@ -404,9 +404,9 @@ export const QUIZ_QUESTIONS_PART2: readonly RawQuizQuestion[] = [
     pytanie: 'Dlaczego portfel immunizowany trzeba okresowo rebalansować?',
     odpowiedzi: [
       'Bo wypukłość portfela z czasem staje się ujemna',
-      'Bo po zmianie stóp i z upływem czasu duration portfela przestaje równać się pozostałemu horyzontowi',
+      'Bo duration przestaje równać się pozostałemu horyzontowi',
       'Bo przepisy wymagają zmiany składu portfela co roku',
-      'Bo wartość bieżąca zobowiązania jest stała',
+      'Bo wartość bieżąca zobowiązania pozostaje stała w czasie',
     ],
     poprawna: 1,
     wyjasnienie:

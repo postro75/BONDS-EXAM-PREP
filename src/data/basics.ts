@@ -160,36 +160,36 @@ export const BASICS_SECTIONS: readonly BasicsSection[] = [
     title: 'Duration (czas trwania)',
     subtitle: 'Średni ważony czas otrzymania przepływów i miara wrażliwości ceny',
     points: [
-      'Duration Macaulaya $D$ – średni ważony czas (w latach) do otrzymania przepływów; wagami są udziały wartości bieżącej każdego przepływu w cenie.',
-      'Dla obligacji zerokuponowej $D = T$; dla obligacji kuponowej $D < T$.',
-      'Duration rośnie wraz z terminem wykupu, maleje wraz ze wzrostem kuponu i wraz ze wzrostem rentowności.',
-      'Duration zmodyfikowana $D_{mod}$ przybliża procentową zmianę ceny przy małej zmianie rentowności.',
+      'Duration Macaulaya $D_{Mac}$ – średni ważony czas (w latach) do otrzymania przepływów; wagami są udziały wartości bieżącej każdego przepływu w cenie.',
+      'Dla obligacji zerokuponowej $D_{Mac} = T$; dla obligacji kuponowej $D_{Mac} < T$.',
+      'Duration rośnie wraz z terminem wykupu (dla typowych obligacji; wyjątkiem bywają bardzo długie obligacje z głębokim dyskontem), maleje wraz ze wzrostem kuponu i wraz ze wzrostem rentowności.',
+      'Duration zmodyfikowana $D_{Mod}$ przybliża procentową zmianę ceny przy małej zmianie rentowności.',
       'DV01 (BPV) – zmiana wartości obligacji przy zmianie rentowności o 1 punkt bazowy (0,01 p.p.).',
       'Zastosowanie: porównywanie ryzyka stopy procentowej, immunizacja portfela (dopasowanie duration aktywów do horyzontu inwestycji).',
     ],
     formulas: [
       {
         label: 'Duration Macaulaya',
-        tex: 'D = \\dfrac{1}{P} \\sum_{t=1}^{T} t \\cdot \\dfrac{CF_t}{(1+y)^t}',
+        tex: 'D_{Mac} = \\dfrac{1}{P} \\sum_{t=1}^{T} t \\cdot \\dfrac{CF_t}{(1+y)^t}',
       },
       {
         label: 'Duration zmodyfikowana',
-        tex: 'D_{mod} = \\dfrac{D}{1+y}',
+        tex: 'D_{Mod} = \\dfrac{D_{Mac}}{1+y}',
       },
       {
         label: 'Przybliżona zmiana ceny',
-        tex: '\\dfrac{\\Delta P}{P} \\approx -D_{mod} \\cdot \\Delta y',
+        tex: '\\dfrac{\\Delta P}{P} \\approx -D_{Mod} \\cdot \\Delta y',
       },
       {
         label: 'DV01',
-        tex: 'DV01 \\approx D_{mod} \\cdot P \\cdot 0{,}0001',
+        tex: 'DV01 \\approx D_{Mod} \\cdot P \\cdot 0{,}0001',
       },
     ],
     example: {
       title: 'Przykład: N = 1000, kupon 5%, 3 lata, y = 6%',
       lines: [
-        '$D = \\dfrac{1 \\cdot 47{,}17 + 2 \\cdot 44{,}50 + 3 \\cdot 881{,}60}{973{,}27} = 2{,}86$ roku.',
-        '$D_{mod} = 2{,}86 / 1{,}06 = 2{,}70$.',
+        '$D_{Mac} = \\dfrac{1 \\cdot 47{,}17 + 2 \\cdot 44{,}50 + 3 \\cdot 881{,}60}{973{,}27} = 2{,}86$ roku.',
+        '$D_{Mod} = 2{,}86 / 1{,}06 = 2{,}70$.',
         'Wzrost $y$ o 1 p.p. → $\\Delta P / P \\approx -2{,}70\\%$ (faktycznie −2,65%).',
         '$DV01 \\approx 2{,}70 \\cdot 973{,}27 \\cdot 0{,}0001 = 0{,}26$ zł na obligację.',
       ],
@@ -214,7 +214,7 @@ export const BASICS_SECTIONS: readonly BasicsSection[] = [
       },
       {
         label: 'Zmiana ceny z poprawką',
-        tex: '\\dfrac{\\Delta P}{P} \\approx -D_{mod} \\cdot \\Delta y + \\tfrac{1}{2} \\cdot Conv \\cdot (\\Delta y)^2',
+        tex: '\\dfrac{\\Delta P}{P} \\approx -D_{Mod} \\cdot \\Delta y + \\tfrac{1}{2} \\cdot Conv \\cdot (\\Delta y)^2',
       },
     ],
     example: {

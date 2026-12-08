@@ -170,10 +170,10 @@ export function BasicsTab({ onNavigateTab }: BasicsTabProps) {
       <div className="flex flex-wrap items-center gap-4 text-sm">
         <button
           type="button"
-          onClick={() => onNavigateTab('teoria')}
+          onClick={() => onNavigateTab('wycena')}
           className="font-medium text-sky-700 hover:text-sky-800 hover:underline dark:text-sky-400 dark:hover:text-sky-300"
         >
-          Dalej: tematy egzaminacyjne
+          Dalej: wycena obligacji
         </button>
         <span className="text-slate-300 dark:text-slate-700" aria-hidden="true">·</span>
         <button

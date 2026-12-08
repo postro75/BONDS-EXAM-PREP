@@ -5,7 +5,7 @@ import { PracticeExercise, PracticeSection } from './practiceSet';
  * Treść to własne streszczenie (nie cytat): arkusze KNF są chronione prawem autorskim,
  * dlatego przy każdym zadaniu jest link do oryginalnego PDF.
  * KNF nie publikuje kluczy odpowiedzi – rozwiązania są własne, przeliczone numerycznie.
- * Konwencja wypukłości: ΔP/P ≈ −D_Mod·Δy + ½·C·(Δy)².
+ * Konwencja wypukłości: ΔP/P ≈ −D_Mod·Δy + ½·Conv·(Δy)².
  */
 
 const KNF_2017_II =
@@ -23,6 +23,7 @@ export const KNF_SECTIONS: readonly PracticeSection[] = [
 export const KNF_EXERCISES: readonly PracticeExercise[] = [
   {
     id: 'knf2017-4',
+    check: { label: 'udział obligacji 4-letniej w portfelu (%)', value: 73.44, tol: 0.02 },
     section: 'Immunizacja (II etap)',
     title: 'KNF 2017 · Immunizacja zobowiązania portfelem bon + obligacja',
     statement:
@@ -31,11 +32,11 @@ export const KNF_EXERCISES: readonly PracticeExercise[] = [
     steps: [
       { text: 'a) Obligacja 4-letnia: przepływy 5, 5, 5, 105 przy $y = 5\\%$ (kupon = rentowność, więc cena al pari):' },
       {
-        tex: 'P = 100{,}00, \\qquad D = \\dfrac{1}{P}\\sum_t \\dfrac{t \\cdot CF_t}{1{,}05^t} = 3{,}7232, \\qquad C = \\dfrac{1}{P}\\sum_t \\dfrac{t(t+1)\\,CF_t}{1{,}05^{t+2}} = 16{,}474',
+        tex: 'P = 100{,}00, \\qquad D_{Mac} = \\dfrac{1}{P}\\sum_t \\dfrac{t \\cdot CF_t}{1{,}05^t} = 3{,}7232, \\qquad Conv = \\dfrac{1}{P}\\sum_t \\dfrac{t(t+1)\\,CF_t}{1{,}05^{t+2}} = 16{,}474',
       },
       {
         text: 'Bon 1-roczny (zerokuponowy):',
-        tex: 'P = \\dfrac{100}{1{,}05} = 95{,}238, \\qquad D = 1, \\qquad C = \\dfrac{1 \\cdot 2}{1{,}05^2} = 1{,}814',
+        tex: 'P = \\dfrac{100}{1{,}05} = 95{,}238, \\qquad D_{Mac} = 1, \\qquad Conv = \\dfrac{1 \\cdot 2}{1{,}05^2} = 1{,}814',
       },
       {
         text: 'b) Zobowiązanie to 150 000 zł za 3 lata, więc jego PV i duration:',
@@ -64,10 +65,11 @@ export const KNF_EXERCISES: readonly PracticeExercise[] = [
       },
     ],
     result:
-      'Obligacja: P = 100, D = 3,7232, C = 16,474; bon: P = 95,238, D = 1, C = 1,814. Portfel: 73,44% obligacji (≈951,6 szt.) i 26,56% bonów (≈361,3 szt.), PV = 129 575,64 zł, BPV ≈ 37,02 zł. Najmniej wrażliwy: same bony (1360,5 szt., BPV ≈ 12,34 zł)',
+      'Obligacja: P = 100, D_Mac = 3,7232, Conv = 16,474; bon: P = 95,238, D_Mac = 1, Conv = 1,814. Portfel: 73,44% obligacji (≈951,6 szt.) i 26,56% bonów (≈361,3 szt.), PV = 129 575,64 zł, BPV ≈ 37,02 zł. Najmniej wrażliwy: same bony (1360,5 szt., BPV ≈ 12,34 zł)',
   },
   {
     id: 'knf2026-1',
+    check: { label: 'duration nowego portfela (wariant z arkusza)', value: 2.61, tol: 0.01 },
     section: 'Duration i stopa zwrotu w horyzoncie (I etap)',
     title: 'KNF 2026 · Duration portfela po dokupieniu obligacji',
     statement:
@@ -95,6 +97,7 @@ export const KNF_EXERCISES: readonly PracticeExercise[] = [
   },
   {
     id: 'knf2026-57',
+    check: { label: 'duration Macaulaya', value: 7.875, tol: 0.005 },
     section: 'Duration i stopa zwrotu w horyzoncie (I etap)',
     title: 'KNF 2026 · Duration z wrażliwości ceny',
     statement:
@@ -111,6 +114,7 @@ export const KNF_EXERCISES: readonly PracticeExercise[] = [
   },
   {
     id: 'knf2026-100',
+    check: { label: 'roczna stopa zwrotu (%, 3 miejsca po przecinku)', value: -0.975, tol: 0.002 },
     section: 'Duration i stopa zwrotu w horyzoncie (I etap)',
     title: 'KNF 2026 · Stopa zwrotu z zerokuponu sprzedanego przed wykupem',
     statement:
@@ -119,7 +123,7 @@ export const KNF_EXERCISES: readonly PracticeExercise[] = [
     steps: [
       {
         text: 'Ceny na 1 zł nominału:',
-        tex: 'P_{kupna} = \\dfrac{1}{(1 - 0{,}0015)^{10}} = 1{,}01512, \\qquad P_{sprzedaży} = \\dfrac{1}{1{,}011^4} = 0{,}95718',
+        tex: 'P_{\\text{kupna}} = \\dfrac{1}{(1 - 0{,}0015)^{10}} = 1{,}01512, \\qquad P_{\\text{sprzedaży}} = \\dfrac{1}{1{,}011^4} = 0{,}95718',
       },
       {
         tex: 'r = \\left(\\dfrac{0{,}95718}{1{,}01512}\\right)^{1/6} - 1 = -0{,}975\\%',
@@ -132,6 +136,7 @@ export const KNF_EXERCISES: readonly PracticeExercise[] = [
   },
   {
     id: 'knf2025-4',
+    check: { label: 'cena przy YTM 9% (zł)', value: 918.56, tol: 0.02 },
     section: 'Ryzyko cenowe a ryzyko reinwestycji (II etap)',
     title: 'KNF 2025 · Horyzont krótszy i dłuższy niż duration',
     statement:
