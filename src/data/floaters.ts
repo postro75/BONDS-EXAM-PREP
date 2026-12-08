@@ -117,14 +117,14 @@ export const FL_SECTIONS: readonly DcSection[] = [
     title: 'Duration i ryzyko floatera',
     subtitle: 'Wrażliwość na stopy kończy się na najbliższym resecie',
     description: [
-      'Między resetami cena zależy od stopy tylko przez czynnik dyskontowy (1 + r)^τ, więc duration Macaulaya floatera bez ryzyka kredytowego równa się czasowi do najbliższego resetu, a nie terminowi do wykupu.',
+      'Między resetami cena zależy od stopy tylko przez czynnik dyskontowy (1 + r/m)^{mτ} (przy kapitalizacji rocznej (1 + r)^τ), więc duration Macaulaya floatera bez ryzyka kredytowego równa się czasowi do najbliższego resetu, a nie terminowi do wykupu.',
       'Dlatego floater ma bardzo małe ryzyko stopy procentowej, ale ma ryzyko dochodu: przyszłe kupony nie są znane. Zostaje też ryzyko kredytowe: jeśli rynek zażąda wyższej marży niż kwotowana, cena spadnie poniżej nominału także w dniu resetu (patrz następna sekcja).',
     ],
     formulas: [
       {
         label: 'Duration floatera',
         tex: 'D_{Mac} = \\tau, \\qquad D_{Mod} = \\dfrac{\\tau}{1 + r/m}',
-        note: 'r – roczna stopa nominalna, m – liczba płatności w roku. Dla kuponu rocznego D_Mod = τ/(1 + r).',
+        note: 'r – roczna stopa nominalna, m – liczba płatności w roku, dyskonto (1 + r/m)^{mτ}. Przy kapitalizacji rocznej, przyjętej w przykładach tego działu, P = (N + C)/(1 + r)^τ i D_Mod = τ/(1 + r).',
       },
       {
         label: 'Przybliżona zmiana ceny',
