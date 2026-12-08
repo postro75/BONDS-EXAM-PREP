@@ -202,3 +202,106 @@
   .reaction-pop { animation: none; }
   .reaction-bounce, .reaction-shake { animation: none; }
 }
+
+/* Materiał szkoleniowy „Egzaminy KNF” – typografia treści z Markdown */
+.knf-prose {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--color-slate-700);
+  overflow-wrap: anywhere;
+}
+.dark .knf-prose {
+  color: var(--color-slate-300);
+}
+.knf-prose > * + * {
+  margin-top: 0.85rem;
+}
+.knf-prose h3 {
+  margin-top: 1.75rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--color-slate-900);
+}
+.knf-prose h4 {
+  margin-top: 1.25rem;
+  font-weight: 600;
+  color: var(--color-slate-800);
+}
+.dark .knf-prose h3,
+.dark .knf-prose h4 {
+  color: var(--color-slate-100);
+}
+.knf-prose strong {
+  font-weight: 600;
+  color: var(--color-slate-900);
+}
+.dark .knf-prose strong {
+  color: var(--color-slate-100);
+}
+.knf-prose ul,
+.knf-prose ol {
+  padding-left: 1.4rem;
+}
+.knf-prose ul {
+  list-style: disc;
+}
+.knf-prose ol {
+  list-style: decimal;
+}
+.knf-prose li + li {
+  margin-top: 0.4rem;
+}
+.knf-prose blockquote {
+  border-left: 3px solid var(--color-sky-600);
+  background: var(--color-sky-50);
+  padding: 0.6rem 0.9rem;
+  border-radius: 0 0.5rem 0.5rem 0;
+  font-size: 0.9rem;
+}
+.dark .knf-prose blockquote {
+  background: color-mix(in oklab, var(--color-sky-950) 50%, transparent);
+  border-left-color: var(--color-sky-500);
+}
+.knf-prose hr {
+  border-color: var(--color-slate-200);
+  margin: 1.5rem 0;
+}
+.dark .knf-prose hr {
+  border-color: var(--color-slate-800);
+}
+.knf-prose .katex-display {
+  background: var(--color-slate-50);
+  border-radius: 0.5rem;
+  padding: 0.6rem 0.75rem;
+}
+.dark .knf-prose .katex-display {
+  background: color-mix(in oklab, var(--color-slate-950) 60%, transparent);
+}
+.knf-table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.knf-prose table {
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+  min-width: 100%;
+}
+.knf-prose th,
+.knf-prose td {
+  border: 1px solid var(--color-slate-200);
+  padding: 0.35rem 0.6rem;
+  text-align: left;
+  white-space: nowrap;
+}
+.knf-prose th {
+  background: var(--color-slate-100);
+  font-weight: 600;
+}
+.dark .knf-prose th,
+.dark .knf-prose td {
+  border-color: var(--color-slate-700);
+}
+.dark .knf-prose th {
+  background: var(--color-slate-800);
+}

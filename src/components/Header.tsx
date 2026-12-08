@@ -18,6 +18,7 @@ const NAV_TABS: readonly { id: TabId; label: string }[] = [
   { id: 'floatery', label: 'Floatery' },
   { id: 'wzory', label: 'Wzory' },
   { id: 'zadanie', label: 'Zadania' },
+  { id: 'egzaminy', label: 'Egzaminy KNF' },
   { id: 'kalkulator', label: 'Kalkulator' },
   { id: 'test', label: 'Test' },
   { id: 'fiszki', label: 'Fiszki' },

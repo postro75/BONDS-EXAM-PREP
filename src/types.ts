@@ -1,4 +1,4 @@
-export type TabId = 'start' | 'podstawy' | 'teoria' | 'wzory' | 'zadanie' | 'kalkulator' | 'test' | 'fiszki' | 'wycena' | 'duration' | 'floatery';
+export type TabId = 'start' | 'podstawy' | 'teoria' | 'wzory' | 'zadanie' | 'kalkulator' | 'test' | 'fiszki' | 'wycena' | 'duration' | 'floatery' | 'egzaminy';
 
 export type ThemeMode = 'light' | 'dark';
 
