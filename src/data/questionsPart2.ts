@@ -351,7 +351,7 @@ export const QUIZ_QUESTIONS_PART2: readonly RawQuizQuestion[] = [
     id: 131,
     typ: 'teoria',
     temat: 'Immunizacja',
-    pytanie: 'Dwa portfele mają tę samą wartość bieżącą i to samo duration równe horyzontowi zobowiązania: bullet (zerokupon zapadający w horyzoncie) i barbell (zerokupony krótki i długi). Który ma większą wypukłość?',
+    pytanie: 'Dwa portfele mają tę samą wartość bieżącą i to samo duration równe horyzontowi zobowiązania: bullet (obligacja zerokuponowa zapadająca w horyzoncie) i barbell (krótka i długa obligacja zerokuponowa). Który ma większą wypukłość?',
     odpowiedzi: [
       'Bullet, bo jego przepływ leży dokładnie w horyzoncie',
       'Barbell, bo jego przepływy są bardziej rozproszone',
@@ -366,27 +366,27 @@ export const QUIZ_QUESTIONS_PART2: readonly RawQuizQuestion[] = [
     id: 132,
     typ: 'obliczeniowe',
     temat: 'Immunizacja',
-    pytanie: 'Zobowiązanie przypada za 10 lat. Portfel ma się składać z zerokuponów 2- i 20-letnich i mieć duration 10 lat. Jaki udział (w wartości bieżącej) powinien mieć zerokupon 20-letni?',
+    pytanie: 'Zobowiązanie przypada za 10 lat. Portfel ma się składać z obligacji zerokuponowych 2- i 20-letnich i mieć duration 10 lat. Jaki udział (w wartości bieżącej) powinna mieć 20-letnia obligacja zerokuponowa?',
     odpowiedzi: ['50,00%', '55,56%', '44,44%', '40,00%'],
     poprawna: 2,
     wyjasnienie:
-      'w₂₀ = (H − t₁)/(t₂ − t₁) = (10 − 2)/(20 − 2) = 8/18 = 44,44%. Kontrola: 0,5556·2 + 0,4444·20 = 10. 55,56% to udział zerokuponu 2-letniego.',
+      'w₂₀ = (H − t₁)/(t₂ − t₁) = (10 − 2)/(20 − 2) = 8/18 = 44,44%. Kontrola: 0,5556·2 + 0,4444·20 = 10. 55,56% to udział obligacji zerokuponowej 2-letniej.',
   },
   {
     id: 133,
     typ: 'obliczeniowe',
     temat: 'Immunizacja',
-    pytanie: 'Portfel ma 55,56% wartości w zerokuponie 2-letnim i 44,44% w 20-letnim, horyzont H = 10 lat. Ile wynosi miara rozproszenia M² = Σ wₜ(t − H)²?',
+    pytanie: 'Portfel ma 55,56% wartości w 2-letniej obligacji zerokuponowej i 44,44% w 20-letniej, horyzont H = 10 lat. Ile wynosi miara rozproszenia M² = Σ wₜ(t − H)²?',
     odpowiedzi: ['0', '10', '64', '80'],
     poprawna: 3,
     wyjasnienie:
-      'M² = 0,5556·(2 − 10)² + 0,4444·(20 − 10)² = 0,5556·64 + 0,4444·100 = 35,56 + 44,44 = 80. Bullet (zerokupon 10-letni) ma M² = 0, więc niesie najmniejsze ryzyko immunizacji.',
+      'M² = 0,5556·(2 − 10)² + 0,4444·(20 − 10)² = 0,5556·64 + 0,4444·100 = 35,56 + 44,44 = 80. Bullet (10-letnia obligacja zerokuponowa) ma M² = 0, więc niesie najmniejsze ryzyko immunizacji.',
   },
   {
     id: 134,
     typ: 'teoria',
     temat: 'Immunizacja',
-    pytanie: 'Portfel immunizowany w strukturze barbell (zerokupony 2- i 20-letnie, horyzont 10 lat). Krzywa staje się bardziej stroma: stopa 2-letnia spada, 20-letnia rośnie, 10-letnia bez zmian. Co się dzieje?',
+    pytanie: 'Portfel immunizowany w strukturze barbell (obligacje zerokuponowe 2- i 20-letnie, horyzont 10 lat). Krzywa staje się bardziej stroma: stopa 2-letnia spada, 20-letnia rośnie, 10-letnia bez zmian. Co się dzieje?',
     odpowiedzi: [
       'Wartość barbella spada poniżej wartości zobowiązania',
       'Barbell zyskuje dzięki większej wypukłości portfela',
@@ -395,7 +395,7 @@ export const QUIZ_QUESTIONS_PART2: readonly RawQuizQuestion[] = [
     ],
     poprawna: 0,
     wyjasnienie:
-      'Większa wypukłość pomaga tylko przy przesunięciu równoległym. Przy wystromieniu długi koniec traci więcej, niż zyskuje krótki. W przykładzie z zakładki Duration (±100 p.b.) PV barbella to 521 840 zł wobec 558 395 zł zobowiązania. Bullet byłby na to odporny.',
+      'Większa wypukłość pomaga tylko przy przesunięciu równoległym. Przy wzroście nachylenia długi koniec traci więcej, niż zyskuje krótki. W przykładzie z zakładki Duration i immunizacja (±100 p.b.) PV barbella to 521 840 zł wobec 558 395 zł zobowiązania. Bullet byłby na to odporny.',
   },
   {
     id: 135,

@@ -8,7 +8,7 @@ const EXAM_META: readonly { date: string; label: string; topic: string }[] = [
   {
     date: 'marzec 2004',
     label: 'Zadanie 2',
-    topic: 'Spot i forward, duration, wypukłość, sztanga vs pocisk',
+    topic: 'Spot i forward, duration, wypukłość, barbell vs bullet',
   },
   {
     date: '12.12.2010',

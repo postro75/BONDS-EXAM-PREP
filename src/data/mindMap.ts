@@ -88,7 +88,7 @@ export const MIND_MAP: MindNode = {
           id: 'macaulay',
           label: 'Duration Macaulaya',
           explanation:
-            'Średni ważony czas otrzymania przepływów; wagami są udziały PV przepływów w cenie. Dla obligacji zerokuponowej równa się terminowi do wykupu, dla kuponowej jest krótsza.',
+            'Średni ważony czas otrzymania przepływów; wagami są udziały PV przepływów w cenie. Dla obligacji zerokuponowej równa się terminowi do wykupu, dla kuponowej jest krótsze.',
           tex: 'D = \\dfrac{1}{P}\\sum_{t=1}^{n} \\dfrac{t \\cdot CF_t}{(1+y)^t}',
         },
         {
@@ -133,7 +133,7 @@ export const MIND_MAP: MindNode = {
             },
             {
               id: 'zero',
-              label: 'Zerokupon',
+              label: 'Zerowy (obligacja zerokuponowa)',
               explanation:
                 'Brak kuponów, sprzedaż z dyskontem. Duration Macaulaya równa się terminowi do wykupu, brak ryzyka reinwestycji.',
             },
@@ -167,7 +167,7 @@ export const MIND_MAP: MindNode = {
               id: 'convertible',
               label: 'Convertible',
               explanation:
-                'Inwestor może zamienić obligację na akcje. Wartość ≈ obligacja zwykła + opcje kupna na akcje; dlatego kupon lub marża jest niższy niż w zwykłej obligacji emitenta.',
+                'Inwestor może zamienić obligację na akcje. Wartość ≈ obligacja zwykła + opcje kupna na akcje; dlatego kupon lub marża są niższe niż w zwykłej obligacji emitenta.',
               seeAlso: 'floatery',
             },
           ],
@@ -204,13 +204,13 @@ export const MIND_MAP: MindNode = {
       label: 'Immunizacja portfela',
       explanation:
         'Budowa portfela, który pozwala pokryć zobowiązanie mimo zmiany stóp procentowych.',
-      seeAlso: 'teoria',
+      seeAlso: 'duration',
       children: [
         {
           id: 'zasada',
           label: 'Zasada działania',
           explanation:
-            'Po zmianie stóp działają dwa przeciwne efekty: ryzyko ceny (wzrost stóp obniża wartość obligacji) i ryzyko reinwestycji (wzrost stóp podnosi dochód z reinwestowanych kuponów). Przy duration portfela równej horyzontowi te efekty się znoszą (dla małej, równoległej zmiany).',
+            'Po zmianie stóp działają dwa przeciwne efekty: ryzyko ceny (wzrost stóp obniża wartość obligacji) i ryzyko reinwestycji (wzrost stóp podnosi dochód z reinwestowanych kuponów). Przy duration portfela równym horyzontowi te efekty się znoszą (dla małej, równoległej zmiany).',
           children: [
             {
               id: 'ochrona',
@@ -261,7 +261,7 @@ export const MIND_MAP: MindNode = {
               id: 'barbell',
               label: 'Barbell',
               explanation:
-                'Obligacje krótkie i długie, bez środka. Przy tym samym duration ma większą convexity niż bullet, więc lepiej znosi duże równoległe przesunięcia, ale jest narażony na zmianę kształtu krzywej: zwykle wypada lepiej od bulleta przy spłaszczeniu krzywej, a gorzej przy jej wzroście nachylenia.',
+                'Obligacje krótkie i długie, bez środka. Przy tym samym duration ma większą convexity niż bullet, więc lepiej znosi duże równoległe przesunięcia, ale jest narażony na zmianę kształtu krzywej: zwykle wypada lepiej od bulleta przy spłaszczeniu krzywej, a gorzej przy wzroście jej nachylenia.',
             },
             {
               id: 'bullet',
@@ -278,7 +278,7 @@ export const MIND_MAP: MindNode = {
       label: 'Analiza spreadów i opcji',
       explanation:
         'Spread mierzy dodatkową rentowność obligacji względem benchmarku. Różne miary spreadu różnie traktują krzywą i opcje.',
-      seeAlso: 'teoria',
+      seeAlso: 'floatery',
       children: [
         {
           id: 'yield-spread',
@@ -363,7 +363,7 @@ export const MIND_MAP: MindNode = {
               id: 'koszty',
               label: 'Koszty transakcyjne i OTC',
               explanation:
-                'Obligacje handluje się głównie poza giełdą (OTC), z szerszymi spreadami bid-ask niż akcje. Indeks nie ponosi kosztów, fundusz tak, co obniża jego wynik względem indeksu; mała płynność utrudnia też szybkie odwzorowanie zmian składu.',
+                'Obligacjami handluje się głównie poza giełdą (OTC), z szerszymi spreadami bid-ask niż akcje. Indeks nie ponosi kosztów, fundusz tak, co obniża jego wynik względem indeksu; mała płynność utrudnia też szybkie odwzorowanie zmian składu.',
             },
           ],
         },

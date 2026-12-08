@@ -89,7 +89,7 @@ export const QUIZ_QUESTIONS: readonly RawQuizQuestion[] = [
     typ: 'obliczeniowe',
     temat: 'Wycena obligacji',
     pytanie:
-      'Krzywa spot (obligacje zerokuponowe, wolne od ryzyka): 1 rok 6%, 2 lata 7%, 3 lata 8%. Obowiązuje teoria oczekiwań.  Trzyletnia obligacja kuponowa: nominał 1000, kupon roczny 9% (płatny na koniec roku). Ile wynosi jej cena dziś?',
+      'Krzywa spot (obligacje zerokuponowe, wolne od ryzyka): 1 rok 6%, 2 lata 7%, 3 lata 8%. Obowiązuje teoria oczekiwań. Trzyletnia obligacja kuponowa: nominał 1000, kupon roczny 9% (płatny na koniec roku). Ile wynosi jej cena dziś?',
     odpowiedzi: ['1000,00', '1025,77', '1028,79', '1080,19'],
     poprawna: 2,
     wyjasnienie:
@@ -100,7 +100,7 @@ export const QUIZ_QUESTIONS: readonly RawQuizQuestion[] = [
     typ: 'obliczeniowe',
     temat: 'Miary rentowności',
     pytanie:
-      'Krzywa spot (obligacje zerokuponowe, wolne od ryzyka): 1 rok 6%, 2 lata 7%, 3 lata 8%. Obowiązuje teoria oczekiwań.  Trzyletnia obligacja kuponowa: nominał 1000, kupon roczny 9% (płatny na koniec roku). Ile wynosi jej rentowność bieżąca (current yield)?',
+      'Krzywa spot (obligacje zerokuponowe, wolne od ryzyka): 1 rok 6%, 2 lata 7%, 3 lata 8%. Obowiązuje teoria oczekiwań. Trzyletnia obligacja kuponowa: nominał 1000, kupon roczny 9% (płatny na koniec roku). Ile wynosi jej rentowność bieżąca (current yield)?',
     odpowiedzi: ['9,00%', '6,00%', '7,89%', '8,75%'],
     poprawna: 3,
     wyjasnienie: 'CY = 90/1028,79 = 8,75%. 9% to stopa kuponowa, a 7,89% to YTM.',
@@ -110,7 +110,7 @@ export const QUIZ_QUESTIONS: readonly RawQuizQuestion[] = [
     typ: 'obliczeniowe',
     temat: 'Miary rentowności',
     pytanie:
-      'Krzywa spot (obligacje zerokuponowe, wolne od ryzyka): 1 rok 6%, 2 lata 7%, 3 lata 8%. Obowiązuje teoria oczekiwań.  Trzyletnia obligacja kuponowa: nominał 1000, kupon roczny 9% (płatny na koniec roku). Ile wynosi jej rentowność do wykupu (YTM)?',
+      'Krzywa spot (obligacje zerokuponowe, wolne od ryzyka): 1 rok 6%, 2 lata 7%, 3 lata 8%. Obowiązuje teoria oczekiwań. Trzyletnia obligacja kuponowa: nominał 1000, kupon roczny 9% (płatny na koniec roku). Ile wynosi jej rentowność do wykupu (YTM)?',
     odpowiedzi: ['7,00%', '7,89%', '8,00%', '8,75%'],
     poprawna: 1,
     wyjasnienie:
@@ -121,7 +121,7 @@ export const QUIZ_QUESTIONS: readonly RawQuizQuestion[] = [
     typ: 'obliczeniowe',
     temat: 'Wycena obligacji',
     pytanie:
-      'Krzywa spot (obligacje zerokuponowe, wolne od ryzyka): 1 rok 6%, 2 lata 7%, 3 lata 8%. Obowiązuje teoria oczekiwań.  Trzyletnia obligacja kuponowa: nominał 1000, kupon roczny 9% (płatny na koniec roku). Ile wynosi oczekiwana cena tej obligacji za rok (po wypłacie kuponu)?',
+      'Krzywa spot (obligacje zerokuponowe, wolne od ryzyka): 1 rok 6%, 2 lata 7%, 3 lata 8%. Obowiązuje teoria oczekiwań. Trzyletnia obligacja kuponowa: nominał 1000, kupon roczny 9% (płatny na koniec roku). Ile wynosi oczekiwana cena tej obligacji za rok (po wypłacie kuponu)?',
     odpowiedzi: ['1000,00', '1028,79', '1018,61', '1000,52'],
     poprawna: 3,
     wyjasnienie: 'P₁ = 90/1,080094 + 1090/1,090141² = 1000,52 (dyskonto oczekiwanymi stopami).',
@@ -131,7 +131,7 @@ export const QUIZ_QUESTIONS: readonly RawQuizQuestion[] = [
     typ: 'obliczeniowe',
     temat: 'Całkowita stopa zwrotu',
     pytanie:
-      'Krzywa spot (obligacje zerokuponowe, wolne od ryzyka): 1 rok 6%, 2 lata 7%, 3 lata 8%. Obowiązuje teoria oczekiwań.  Trzyletnia obligacja kuponowa: nominał 1000, kupon roczny 9% (płatny na koniec roku). Ile wynosi oczekiwana całkowita stopa zwrotu w horyzoncie 1 roku?',
+      'Krzywa spot (obligacje zerokuponowe, wolne od ryzyka): 1 rok 6%, 2 lata 7%, 3 lata 8%. Obowiązuje teoria oczekiwań. Trzyletnia obligacja kuponowa: nominał 1000, kupon roczny 9% (płatny na koniec roku). Ile wynosi oczekiwana całkowita stopa zwrotu w horyzoncie 1 roku?',
     odpowiedzi: ['9,00%', '-2,75%', '6,00%', '8,75%'],
     poprawna: 2,
     wyjasnienie: '(90 + 1000,52)/1028,79 − 1 = 6,00%. -2,75% to sama zmiana ceny bez kuponu.',
@@ -141,7 +141,7 @@ export const QUIZ_QUESTIONS: readonly RawQuizQuestion[] = [
     typ: 'obliczeniowe',
     temat: 'Reinwestycja kuponów',
     pytanie:
-      'Krzywa spot (obligacje zerokuponowe, wolne od ryzyka): 1 rok 6%, 2 lata 7%, 3 lata 8%. Obowiązuje teoria oczekiwań.  Trzyletnia obligacja kuponowa: nominał 1000, kupon roczny 9% (płatny na koniec roku). Ile będzie warty za 2 lata kupon otrzymany po 1 roku, reinwestowany po oczekiwanej stopie?',
+      'Krzywa spot (obligacje zerokuponowe, wolne od ryzyka): 1 rok 6%, 2 lata 7%, 3 lata 8%. Obowiązuje teoria oczekiwań. Trzyletnia obligacja kuponowa: nominał 1000, kupon roczny 9% (płatny na koniec roku). Ile będzie warty za 2 lata kupon otrzymany po 1 roku, reinwestowany po oczekiwanej stopie?',
     odpowiedzi: ['95,40', '90,00', '97,21', '96,30'],
     poprawna: 2,
     wyjasnienie: '90 · (1 + f(1,2)) = 90 · 1,080094 = 97,21.',
@@ -151,7 +151,7 @@ export const QUIZ_QUESTIONS: readonly RawQuizQuestion[] = [
     typ: 'obliczeniowe',
     temat: 'Wycena obligacji',
     pytanie:
-      'Krzywa spot (obligacje zerokuponowe, wolne od ryzyka): 1 rok 6%, 2 lata 7%, 3 lata 8%. Obowiązuje teoria oczekiwań.  Trzyletnia obligacja kuponowa: nominał 1000, kupon roczny 9% (płatny na koniec roku). Ile wynosi oczekiwana cena tej obligacji za 2 lata (po wypłacie kuponu)?',
+      'Krzywa spot (obligacje zerokuponowe, wolne od ryzyka): 1 rok 6%, 2 lata 7%, 3 lata 8%. Obowiązuje teoria oczekiwań. Trzyletnia obligacja kuponowa: nominał 1000, kupon roczny 9% (płatny na koniec roku). Ile wynosi oczekiwana cena tej obligacji za 2 lata (po wypłacie kuponu)?',
     odpowiedzi: ['1028,30', '1000,00', '1009,26', '990,66'],
     poprawna: 3,
     wyjasnienie: 'Został przepływ 1090 za rok; P₂ = 1090/1,10 = 990,66.',
@@ -161,7 +161,7 @@ export const QUIZ_QUESTIONS: readonly RawQuizQuestion[] = [
     typ: 'obliczeniowe',
     temat: 'Całkowita stopa zwrotu',
     pytanie:
-      'Krzywa spot (obligacje zerokuponowe, wolne od ryzyka): 1 rok 6%, 2 lata 7%, 3 lata 8%. Obowiązuje teoria oczekiwań.  Trzyletnia obligacja kuponowa: nominał 1000, kupon roczny 9% (płatny na koniec roku). Ile wynosi oczekiwana wartość końcowa inwestycji po 2 latach (kupony z reinwestycją + cena)?',
+      'Krzywa spot (obligacje zerokuponowe, wolne od ryzyka): 1 rok 6%, 2 lata 7%, 3 lata 8%. Obowiązuje teoria oczekiwań. Trzyletnia obligacja kuponowa: nominał 1000, kupon roczny 9% (płatny na koniec roku). Ile wynosi oczekiwana wartość końcowa inwestycji po 2 latach (kupony z reinwestycją + cena)?',
     odpowiedzi: ['1177,86', '1170,66', '1087,86', '1176,06'],
     poprawna: 0,
     wyjasnienie: 'W₂ = 90·1,080094 + 90 + 990,66 = 1177,86.',
@@ -171,7 +171,7 @@ export const QUIZ_QUESTIONS: readonly RawQuizQuestion[] = [
     typ: 'obliczeniowe',
     temat: 'Całkowita stopa zwrotu',
     pytanie:
-      'Krzywa spot (obligacje zerokuponowe, wolne od ryzyka): 1 rok 6%, 2 lata 7%, 3 lata 8%. Obowiązuje teoria oczekiwań.  Trzyletnia obligacja kuponowa: nominał 1000, kupon roczny 9% (płatny na koniec roku). Ile wynosi oczekiwana annualizowana całkowita stopa zwrotu w horyzoncie 2 lat?',
+      'Krzywa spot (obligacje zerokuponowe, wolne od ryzyka): 1 rok 6%, 2 lata 7%, 3 lata 8%. Obowiązuje teoria oczekiwań. Trzyletnia obligacja kuponowa: nominał 1000, kupon roczny 9% (płatny na koniec roku). Ile wynosi oczekiwana annualizowana całkowita stopa zwrotu w horyzoncie 2 lat?',
     odpowiedzi: ['7,00%', '6,00%', '7,25%', '14,49%'],
     poprawna: 0,
     wyjasnienie:
@@ -203,7 +203,7 @@ export const QUIZ_QUESTIONS: readonly RawQuizQuestion[] = [
     typ: 'obliczeniowe',
     temat: 'Wycena obligacji',
     pytanie:
-      'Krzywa spot (obligacje zerokuponowe, wolne od ryzyka): 1 rok 6%, 2 lata 7%, 3 lata 8%. Obowiązuje teoria oczekiwań.  Trzyletnia obligacja kuponowa: nominał 1000, kupon 5%. Ile wynosi jej cena dziś?',
+      'Krzywa spot (obligacje zerokuponowe, wolne od ryzyka): 1 rok 6%, 2 lata 7%, 3 lata 8%. Obowiązuje teoria oczekiwań. Trzyletnia obligacja kuponowa: nominał 1000, kupon 5%. Ile wynosi jej cena dziś?',
     odpowiedzi: ['973,27', '1000,00', '922,69', '924,37'],
     poprawna: 3,
     wyjasnienie:
@@ -286,7 +286,7 @@ export const QUIZ_QUESTIONS: readonly RawQuizQuestion[] = [
       'Bo tak wymaga definicja rentowności bieżącej (CY)',
       'Bo YTM obligacji jest zawsze równe stopie 3-letniej',
       'Bo kupony są wolne od ryzyka, a nominał nie jest',
-      'Bo to portfel zerokuponówek; inna cena da arbitraż',
+      'Bo to portfel obligacji zerokuponowych; inna cena pozwala na arbitraż',
     ],
     poprawna: 3,
     wyjasnienie:

@@ -206,7 +206,7 @@ export const VALUATION_EXAMPLES: readonly WorkedExample[] = [
         text: 'Przybliżenie kontrolne: (80 + 50/3) / 975 = 9,91%. Rentowność bieżąca: 80/950 = 8,42%, czyli c < CY < YTM.',
       },
     ],
-    result: 'YTM ≈ 10,01% (interpolacja 10–11%: 10,011%; dokładnie 10,011%)',
+    result: 'YTM ≈ 10,01% (interpolacja między 10% a 11% i rozwiązanie dokładne dają 10,011%)',
   },
   {
     id: 'p6',

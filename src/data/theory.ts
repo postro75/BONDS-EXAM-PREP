@@ -2,26 +2,6 @@ import { TheoryTopic } from '../types';
 
 export const THEORY_TOPICS: readonly TheoryTopic[] = [
   {
-    id: 1,
-    title: 'Obligacje – podstawy',
-    subtitle: 'Instrumenty zerokuponowe i kuponowe, ryzyko oraz wartość pieniądza w czasie',
-    relatedParts: 'Zadanie wariant 2: podstawa do 4.1–4.4',
-    points: [
-      'Obligacja zerokuponowa (dyskontowa) vs kuponowa: przepływy pieniężne, nominał, kupon, termin wykupu.',
-      'Obligacje skarbowe we własnej walucie traktuje się jako wolne od ryzyka kredytowego. Nie są jednak wolne od ryzyka: pozostaje ryzyko stopy procentowej (cenowe i reinwestycji), ryzyko inflacji i ryzyko płynności.',
-      'Wartość pieniądza w czasie: dyskontowanie, kapitalizacja roczna.',
-    ],
-    derivation: {
-      title: 'Przykład: wartość pieniądza w czasie',
-      steps: [
-        { text: 'Ile jest dziś warte 1000 zł płatne za 2 lata przy stopie 7% (kapitalizacja roczna)? To cena 2-letniej obligacji zerokuponowej:', tex: 'P_0 = \\dfrac{1000}{1{,}07^2} = \\dfrac{1000}{1{,}1449} = 873{,}44' },
-        { text: 'Odwrotnie: 873,44 zł zainwestowane na 2 lata po 7% urośnie do 873,44 · 1,1449 = 1000 zł.' },
-      ],
-    },
-    keyTakeaway:
-      'Obligacja zerokuponowa wypłaca wyłącznie nominał w dniu wykupu, a obligacja kuponowa dodatkowo okresowe odsetki (kupony).',
-  },
-  {
     id: 2,
     title: 'Stopy spot i krzywa dochodowości',
     subtitle: 'Struktura terminowa stóp procentowych i kształty krzywej',
@@ -35,11 +15,34 @@ export const THEORY_TOPICS: readonly TheoryTopic[] = [
       title: 'Przykład: od stopy spot do ceny i z powrotem',
       steps: [
         { text: 'Przy s₃ = 8% trzyletnia obligacja zerokuponowa o nominale 1000 kosztuje:', tex: 'P_0 = \\dfrac{1000}{1{,}08^3} = 793{,}83' },
-        { text: 'Odwrotnie, z ceny wyznaczamy stopę spot (YTM zerokuponu):', tex: 's_3 = \\left(\\dfrac{1000}{793{,}83}\\right)^{1/3} - 1 = 8{,}00\\%' },
+        { text: 'Odwrotnie, z ceny wyznaczamy stopę spot (YTM obligacji zerokuponowej):', tex: 's_3 = \\left(\\dfrac{1000}{793{,}83}\\right)^{1/3} - 1 = 8{,}00\\%' },
       ],
     },
     keyTakeaway:
       'Krzywa spot wyznacza punkt odniesienia dla wyceny każdego pojedynczego przepływu pieniężnego przypadającego w danym roku.',
+  },
+  {
+    id: 10,
+    title: 'Bootstrapping: stopy spot z cen obligacji kuponowych',
+    subtitle: 'Wyznaczanie krzywej spot krok po kroku, od najkrótszego terminu',
+    relatedParts: 'Egzaminy KNF: marzec 2004 (pyt. 1), 18.12.2011 (pkt 1.1)',
+    points: [
+      'Obligacje zerokuponowe rzadko są dostępne na każdy termin, więc stopy spot wyznacza się z cen obligacji kuponowych.',
+      'Liczymy kolejno od najkrótszego terminu. Dla obligacji n-letniej znamy już stopy spot na lata 1, …, n − 1, więc jedyną niewiadomą jest s_n.',
+      'Od ceny odejmujemy wartość bieżącą kuponów zdyskontowanych znanymi stopami spot. Reszta to wartość bieżąca ostatniego przepływu (kupon + nominał).',
+      'Obligacja z kuponem równym YTM kosztuje 100 (par). Krzywa takich obligacji to krzywa rentowności par, a nie krzywa spot.',
+    ],
+    derivation: {
+      title: 'Przykład (egzamin KNF, marzec 2004): pięcioletnia stopa spot',
+      steps: [
+        { text: 'Wzór ogólny dla obligacji n-letniej:', tex: 's_n = \\left(\\dfrac{C + N}{P_n - \\sum_{t=1}^{n-1} \\frac{C}{(1+s_t)^t}}\\right)^{1/n} - 1' },
+        { text: 'Obligacja 5-letnia: kupon 7, cena 100, znane s₁–s₄ = 5,00%; 5,51%; 6,04%; 6,59%. Wartość bieżąca kuponów z lat 1–4:', tex: '\\dfrac{7}{1{,}05} + \\dfrac{7}{1{,}0551^2} + \\dfrac{7}{1{,}0604^3} + \\dfrac{7}{1{,}0659^4} = 24{,}2482' },
+        { tex: '(1+s_5)^5 = \\dfrac{107}{100 - 24{,}2482} = 1{,}41251 \;\\Rightarrow\; s_5 = 7{,}15\\%' },
+        { text: 'Egzamin 18.12.2011: z cen obligacji X (100,49), Y (100,94) i Z (106,81) wychodzi s₁ = 2,995%, s₂ = 4,536%, s₃ = 6,124%.' },
+      ],
+    },
+    keyTakeaway:
+      'Każdy kolejny termin dokłada jedno równanie z jedną niewiadomą. Błąd w krótszej stopie spot przenosi się na wszystkie dłuższe, więc zaokrąglaj dopiero na końcu.',
   },
   {
     id: 3,
@@ -86,8 +89,8 @@ export const THEORY_TOPICS: readonly TheoryTopic[] = [
   },
   {
     id: 5,
-    title: 'Wycena obligacji',
-    subtitle: 'Dyskontowanie stopami spot, wycena przyszła oraz efekt pull to par',
+    title: 'Wycena stopami spot i cena w przyszłości',
+    subtitle: 'Dyskontowanie krzywą spot, oczekiwana cena za t lat i efekt pull to par',
     relatedParts: 'Zadanie wariant 2: 4.3, 4.4',
     points: [
       'Cena obligacji zerokuponowej z jej stopy spot.',
@@ -150,6 +153,28 @@ export const THEORY_TOPICS: readonly TheoryTopic[] = [
       'Przy horyzoncie wieloletnim annualizujemy geometrycznie: (W_h / P₀)^(1/h) − 1, nigdy arytmetycznie przez dzielenie przez h.',
   },
   {
+    id: 11,
+    title: 'Roll-down: zjazd po krzywej dochodowości',
+    subtitle: 'Dodatkowy zysk przy rosnącej krzywej, która się nie zmienia',
+    relatedParts: 'Egzaminy KNF: marzec 2004 (pyt. 7–8)',
+    points: [
+      'Przy rosnącej (normalnej) krzywej obligacja z upływem czasu staje się krótsza, więc jest wyceniana przy niższej rentowności z krzywej.',
+      'Jeśli krzywa się nie zmienia, cena rośnie i stopa zwrotu w horyzoncie przekracza YTM z dnia zakupu.',
+      'Zysk z roll-down znika, gdy krzywa się spłaszczy albo przesunie w górę. To nie jest zysk bez ryzyka.',
+      'Ważny jest moment zmiany krzywej: zmiana przed zakupem zmienia cenę zakupu, zmiana po zakupie daje zysk lub stratę kapitałową.',
+    ],
+    derivation: {
+      title: 'Przykład (dane z egzaminu KNF, marzec 2004)',
+      steps: [
+        { text: 'Kupujemy obligację 7-letnią po 100 (kupon 8%, YTM 8%). Po roku jest to obligacja 6-letnia, a przy niezmienionej krzywej YTM obligacji 6-letnich wynosi 7,5%:', tex: 'P_1 = \\sum_{t=1}^{6} \\dfrac{8}{1{,}075^t} + \\dfrac{100}{1{,}075^6} = 102{,}35' },
+        { tex: 'R_1 = \\dfrac{8 + 102{,}35}{100} - 1 = 10{,}35\\% > 8\\%' },
+        { text: 'W zadaniu z 2004 r. portfel z obligacji 4-letnich po wzroście nachylenia krzywej do y = x + 2 (przed zakupem) zarobił 7,66% rocznie wobec 6,48% przy równoległym wzroście stóp po zakupie. Główne źródło różnicy to zjazd z 6% (4 lata) do 4% (2 lata).' },
+      ],
+    },
+    keyTakeaway:
+      'Przy stromej krzywej, która się nie zmienia, stopa zwrotu w horyzoncie krótszym niż termin wykupu jest wyższa od YTM z dnia zakupu.',
+  },
+  {
     id: 8,
     title: 'Ryzyko stopy procentowej i reinwestycji',
     subtitle: 'Ryzyko cenowe vs ryzyko reinwestycji oraz rola duration',
@@ -164,51 +189,6 @@ export const THEORY_TOPICS: readonly TheoryTopic[] = [
       'Zmiana stóp działa na cenę i reinwestycję w przeciwnych kierunkach; przy spełnieniu oczekiwań rynkowych efekt netto daje dokładnie s_h.',
   },
   {
-    id: 10,
-    title: 'Bootstrapping: stopy spot z cen obligacji kuponowych',
-    subtitle: 'Wyznaczanie krzywej spot krok po kroku, od najkrótszego terminu',
-    relatedParts: 'Egzaminy KNF: marzec 2004 (pyt. 1), 18.12.2011 (pkt 1.1)',
-    points: [
-      'Na rynku rzadko są zerokupony na każdy termin, więc stopy spot wyznacza się z cen obligacji kuponowych.',
-      'Liczymy kolejno od najkrótszego terminu. Dla obligacji n-letniej znamy już stopy spot na lata 1, …, n − 1, więc jedyną niewiadomą jest s_n.',
-      'Od ceny odejmujemy wartość bieżącą kuponów zdyskontowanych znanymi stopami spot. Reszta to wartość bieżąca ostatniego przepływu (kupon + nominał).',
-      'Obligacja z kuponem równym YTM kosztuje 100 (par). Krzywa takich obligacji to krzywa rentowności par, a nie krzywa spot.',
-    ],
-    derivation: {
-      title: 'Przykład (egzamin KNF, marzec 2004): pięcioletnia stopa spot',
-      steps: [
-        { text: 'Wzór ogólny dla obligacji n-letniej:', tex: 's_n = \\left(\\dfrac{C + N}{P_n - \\sum_{t=1}^{n-1} \\frac{C}{(1+s_t)^t}}\\right)^{1/n} - 1' },
-        { text: 'Obligacja 5-letnia: kupon 7, cena 100, znane s₁–s₄ = 5,00%; 5,51%; 6,04%; 6,59%. Wartość bieżąca kuponów z lat 1–4:', tex: '\\dfrac{7}{1{,}05} + \\dfrac{7}{1{,}0551^2} + \\dfrac{7}{1{,}0604^3} + \\dfrac{7}{1{,}0659^4} = 24{,}2482' },
-        { tex: '(1+s_5)^5 = \\dfrac{107}{100 - 24{,}2482} = 1{,}41251 \;\\Rightarrow\; s_5 = 7{,}15\\%' },
-        { text: 'Egzamin 18.12.2011: z cen obligacji X (100,49), Y (100,94) i Z (106,81) wychodzi s₁ = 2,995%, s₂ = 4,536%, s₃ = 6,124%.' },
-      ],
-    },
-    keyTakeaway:
-      'Każdy kolejny termin dokłada jedno równanie z jedną niewiadomą. Błąd w krótszej stopie spot przenosi się na wszystkie dłuższe, więc zaokrąglaj dopiero na końcu.',
-  },
-  {
-    id: 11,
-    title: 'Roll-down: zjazd po krzywej dochodowości',
-    subtitle: 'Dodatkowy zysk przy rosnącej krzywej, która się nie zmienia',
-    relatedParts: 'Egzaminy KNF: marzec 2004 (pyt. 7–8)',
-    points: [
-      'Przy rosnącej (normalnej) krzywej obligacja z upływem czasu staje się krótsza, więc jest wyceniana przy niższej rentowności z krzywej.',
-      'Jeśli krzywa się nie zmienia, cena rośnie i stopa zwrotu w horyzoncie przekracza YTM z dnia zakupu.',
-      'Zysk z roll-down znika, gdy krzywa się spłaszczy albo przesunie w górę. To nie jest zysk bez ryzyka.',
-      'Ważny jest moment zmiany krzywej: zmiana przed zakupem zmienia cenę zakupu, zmiana po zakupie daje zysk lub stratę kapitałową.',
-    ],
-    derivation: {
-      title: 'Przykład (dane z egzaminu KNF, marzec 2004)',
-      steps: [
-        { text: 'Kupujemy obligację 7-letnią po 100 (kupon 8%, YTM 8%). Po roku jest to obligacja 6-letnia, a przy niezmienionej krzywej YTM 6-latek wynosi 7,5%:', tex: 'P_1 = \\sum_{t=1}^{6} \\dfrac{8}{1{,}075^t} + \\dfrac{100}{1{,}075^6} = 102{,}35' },
-        { tex: 'R_1 = \\dfrac{8 + 102{,}35}{100} - 1 = 10{,}35\\% > 8\\%' },
-        { text: 'W zadaniu z 2004 r. portfel z obligacji 4-letnich po wystromieniu krzywej do y = x + 2 (przed zakupem) zarobił 7,66% rocznie wobec 6,48% przy równoległym wzroście stóp po zakupie. Główne źródło różnicy to zjazd z 6% (4 lata) do 4% (2 lata).' },
-      ],
-    },
-    keyTakeaway:
-      'Przy stromej krzywej, która się nie zmienia, stopa zwrotu w horyzoncie krótszym niż termin wykupu jest wyższa od YTM z dnia zakupu.',
-  },
-  {
     id: 12,
     title: 'Obligacje w walucie obcej',
     subtitle: 'Stopa zwrotu w walucie inwestora: wynik obligacji razy wynik walutowy',
@@ -216,7 +196,7 @@ export const THEORY_TOPICS: readonly TheoryTopic[] = [
     points: [
       'Inwestor liczy stopę zwrotu w swojej walucie. Wynik obligacji i zmiana kursu mnożą się, a nie dodają.',
       'Suma stopy zwrotu w walucie obcej i zmiany kursu to tylko przybliżenie dla małych wartości.',
-      'Sprawdź, jak podano kurs. Przy kursie w jednostkach waluty obcej za 1 jednostkę krajowej (np. USD za 1 EUR dla inwestora z Eurostrefy) dzielimy przez kurs końcowy.',
+      'Sprawdź, jak podano kurs. Przy kursie w jednostkach waluty obcej za 1 jednostkę krajowej (np. USD za 1 EUR dla inwestora ze strefy euro) dzielimy przez kurs końcowy.',
       'Z warunku równości stóp zwrotu można wyznaczyć kurs progowy: przy kursie lepszym dla waluty krajowej opłaca się obligacja krajowa.',
     ],
     derivation: {
@@ -230,46 +210,5 @@ export const THEORY_TOPICS: readonly TheoryTopic[] = [
     },
     keyTakeaway:
       'Przy inwestycji zagranicznej licz stopę zwrotu w walucie inwestora, mnożąc wynik obligacji przez wynik walutowy.',
-  },
-  {
-    id: 13,
-    title: 'Spread, OAS i opcje wbudowane',
-    subtitle: 'Kto posiada opcję, ile jest warta i jak reaguje na zmienność stóp',
-    relatedParts: 'Egzaminy KNF: 18.12.2011 (pkt 1.3)',
-    points: [
-      'Spread zwykły to różnica YTM obligacji i YTM obligacji skarbowej o podobnym terminie. Zawiera premię za ryzyko kredytowe i płynność oraz wpływ opcji wbudowanej.',
-      'OAS (option-adjusted spread) to spread po usunięciu wpływu opcji. Liczy się go w modelu wyceny opcji (np. drzewie dwumianowym stóp) jako stały spread, przy którym cena modelowa równa się rynkowej. Zawiera premię kredytową, płynności i ryzyko modelu.',
-      'Koszt opcji = spread − OAS. Precyzyjnie liczy się go względem Z-spreadu (stały spread nad krzywą spot).',
-      'Callable: opcję ma emitent, OAS < spread, inwestor dostaje za nią wyższą rentowność. Putable: opcję ma inwestor, OAS > spread, inwestor płaci za nią niższą rentownością.',
-      'Wartość posiadanej opcji rośnie ze zmiennością stóp. Wzrost zmienności podnosi cenę obligacji z opcją put i obniża cenę obligacji z opcją call.',
-      'Opcja europejska działa tylko w dniu wygaśnięcia. „Gwarancja” odkupu po 100 jest tyle warta, ile wypłacalność emitenta, który ją wystawił.',
-    ],
-    derivation: {
-      title: 'Przykład (egzamin KNF, 18.12.2011): wartość opcji put w obligacji Y',
-      steps: [
-        { text: 'Rozkład spreadu i ceny obligacji z opcją:', tex: '\\text{spread} = OAS + \\text{koszt opcji}, \\qquad P_{\\text{z put}} = P_{\\text{bez opcji}} + P_{put}, \\qquad P_{\\text{z call}} = P_{\\text{bez opcji}} - P_{call}' },
-        { text: 'Spread zwykły 95 pb, OAS 145 pb, YTM bonów 3%. Obligacja bez opcji o tym samym ryzyku kredytowym dawałaby 4,45%, a Y daje 3,95%:', tex: '\\text{koszt opcji} = 95 - 145 = -50 \\text{ pb} \;\\Rightarrow\; \\text{wartość opcji put} = 50 \\text{ pb p.a.}' },
-        { text: 'Przeliczenie orientacyjne na cenę przez duration zmodyfikowane:', tex: '\\dfrac{\\Delta P}{P} \\approx MD \\cdot 0{,}50\\% = \\dfrac{1{,}95}{1{,}045} \\cdot 0{,}50\\% \\approx 0{,}93\\%' },
-        { text: 'Wycena dokładna przepływów Y (5; 105): przy 3,95% cena 101,98, przy 4,45% cena 101,03, czyli ok. 0,94%. Wartość opcji to ok. 0,9–1% ceny.' },
-        { text: 'Wzrost zmienności stóp zwiększa wartość opcji put, więc cena Y rośnie, a przy niezmienionym OAS spread zwykły się zmniejsza.' },
-      ],
-    },
-    keyTakeaway:
-      'Ujemny koszt opcji nie oznacza ujemnej wartości opcji, tylko to, że opcję ma inwestor. O kierunku zmiany ceny przy wzroście zmienności decyduje to, kto posiada opcję.',
-  },
-  {
-    id: 9,
-    title: 'Umiejętności rachunkowe z tej zakładki',
-    subtitle: 'Lista kroków na przykładzie zadania wariant 2',
-    relatedParts: 'Zadanie wariant 2: 4.1–4.4',
-    points: [
-      'Liczenie stóp terminowych z krzywej spot (4.1).',
-      'Odczyt oczekiwanej krzywej za rok (4.2).',
-      'Wycena zerokuponowych dziś i za rok, stopa zwrotu w horyzoncie 1 roku (4.3).',
-      'Wycena obligacji kuponowej stopami spot, rentowność bieżąca, stopa zwrotu w horyzoncie 1 i 2 lat z reinwestycją kuponu i annualizacją (4.4).',
-      'Weryfikacja wyników regułą „oczekiwany zwrot = stopa spot dla horyzontu”.',
-    ],
-    keyTakeaway:
-      'Reguła TR_h = s_h jest najszybszym i najpewniejszym sprawdzianem poprawności obliczeń na egzaminie.',
   },
 ];

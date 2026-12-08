@@ -66,6 +66,17 @@ export default function App() {
     [achievements]
   );
 
+  // Tematy teorii przeniesione do innych zakładek nie liczą się już do postępu
+  useEffect(() => {
+    const valid = new Set(THEORY_TOPICS.map((t) => t.id));
+    if (progress.completedTheoryIds.some((id) => !valid.has(id))) {
+      setProgress((prev) => ({
+        ...prev,
+        completedTheoryIds: prev.completedTheoryIds.filter((id) => valid.has(id)),
+      }));
+    }
+  }, [progress.completedTheoryIds, setProgress]);
+
   // Wczytaj dźwięki nagród z wyprzedzeniem
   useEffect(() => {
     preloadSounds();

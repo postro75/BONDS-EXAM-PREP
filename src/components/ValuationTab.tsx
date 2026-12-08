@@ -339,7 +339,7 @@ export function ValuationTab() {
               Przykłady rozwiązane krok po kroku
             </h2>
             <p className="text-sm text-slate-600 dark:text-slate-400">
-              Najpierw spróbuj sam, potem odsłoń rozwiązanie.
+              Najpierw spróbuj samodzielnie, potem odsłoń rozwiązanie.
             </p>
           </div>
           <button

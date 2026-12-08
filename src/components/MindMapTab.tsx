@@ -2,17 +2,10 @@ import { useMemo, useState } from 'react';
 import { ChevronRight, ChevronsDownUp, ChevronsUpDown, ExternalLink } from 'lucide-react';
 import { MIND_MAP, MindNode } from '../data/mindMap';
 import { TabId } from '../types';
+import { TAB_LABELS } from '../data/navigation';
 import { InlineMath } from './InlineMath';
 import { MathTex } from './MathTex';
 
-const TAB_LABELS: Partial<Record<TabId, string>> = {
-  podstawy: 'Podstawy',
-  wycena: 'Wycena',
-  teoria: 'Teoria',
-  duration: 'Duration',
-  floatery: 'Floatery',
-  wzory: 'Wzory',
-};
 
 /** Kolory gałęzi głównych (kolejność jak w MIND_MAP.children) */
 const BRANCH_COLORS = [
@@ -201,7 +194,7 @@ export function MindMapTab({ onSelectTab }: MindMapTabProps) {
                 </div>
               </div>
             ) : null}
-            {selected.seeAlso && TAB_LABELS[selected.seeAlso] && (
+            {selected.seeAlso && (
               <button
                 type="button"
                 onClick={() => {

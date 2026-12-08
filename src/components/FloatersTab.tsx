@@ -40,15 +40,16 @@ export function FloatersTab({ onOpenFloaterPractice }: FloatersTabProps) {
     <div className="space-y-8">
       <div className="space-y-1.5 border-b border-slate-200 pb-6 dark:border-slate-800">
         <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
-          Obligacje o zmiennym oprocentowaniu · Egzamin na doradcę inwestycyjnego
+          Obligacje o zmiennym oprocentowaniu i z opcjami · Egzamin na doradcę inwestycyjnego
         </p>
         <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100 sm:text-3xl">
-          Floatery
+          Floatery i opcje wbudowane
         </h1>
         <p className="max-w-2xl text-sm leading-relaxed text-slate-600 dark:text-slate-400 sm:text-base">
           Jak wycenić floater w dniu resetu i między resetami, dlaczego ma małe duration, co się
           dzieje, gdy rynek wymaga innej marży, jak działają cap, floor i inverse floater oraz jak
-          rozłożyć obligację zamienną na obligację i opcje. Przykłady pochodzą z zadań KNF i są przeliczone numerycznie.
+          rozłożyć obligację zamienną na obligację i opcje. Na końcu: spread, OAS oraz obligacje
+          callable i putable. Przykłady pochodzą z zadań KNF i są przeliczone numerycznie.
         </p>
       </div>
 

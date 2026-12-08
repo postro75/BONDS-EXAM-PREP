@@ -21,7 +21,7 @@ export function FormulasTab() {
         </h1>
         <p className="max-w-2xl text-sm leading-relaxed text-slate-600 dark:text-slate-400 sm:text-base">
           Wzory ze wszystkich zakładek w jednym miejscu: podstawy i wycena, struktura terminowa stóp,
-          duration i wypukłość, floatery. Oznaczenia są wspólne dla całej aplikacji. O ile nie
+          duration i wypukłość, floatery oraz spready, opcje i waluty. Oznaczenia są wspólne dla całej aplikacji. O ile nie
           zaznaczono inaczej, kapitalizacja jest roczna.
         </p>
       </div>
