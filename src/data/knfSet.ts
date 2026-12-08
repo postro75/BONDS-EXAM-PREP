@@ -79,6 +79,7 @@ export const KNF_EXERCISES: readonly PracticeExercise[] = [
   },
   {
     id: 'knfI2024-74',
+    check: { label: 'udział obligacji 15-letnich (ułamek, 3 miejsca po przecinku)', value: 0.181, tol: 0.001 },
     section: 'Immunizacja (I etap, pytania testowe)',
     title: 'KNF 2024 · Renta odroczona immunizowana zerokuponami 5- i 15-letnimi',
     statement:
@@ -105,6 +106,7 @@ export const KNF_EXERCISES: readonly PracticeExercise[] = [
   },
   {
     id: 'knfI2023-50',
+    check: { label: 'udział obligacji A (%)', value: 57.39, tol: 0.1 },
     section: 'Immunizacja (I etap, pytania testowe)',
     title: 'KNF 2023 · Wydatek za 2 lata: obligacja 3-letnia + zerokupon roczny',
     statement:
@@ -127,6 +129,7 @@ export const KNF_EXERCISES: readonly PracticeExercise[] = [
   },
   {
     id: 'knfI2016-72',
+    check: { label: 'udział obligacji 5-letnich (ułamek, 4 miejsca po przecinku)', value: 0.7516, tol: 0.0005 },
     section: 'Immunizacja (I etap, pytania testowe)',
     title: 'KNF 2016 i 2019 · Świadczenie przez 10 lat, zerokupony 5- i 20-letnie',
     statement:
@@ -148,6 +151,7 @@ export const KNF_EXERCISES: readonly PracticeExercise[] = [
   },
   {
     id: 'knfI2012-94',
+    check: { label: 'kwota w obligacjach 5-letnich (zł)', value: 22767, tol: 2 },
     section: 'Immunizacja (I etap, pytania testowe)',
     title: 'KNF 2012 · Kwota w zerokuponach 5-letnich',
     statement:
@@ -171,6 +175,7 @@ export const KNF_EXERCISES: readonly PracticeExercise[] = [
   },
   {
     id: 'knfI2012-76',
+    check: { label: 'udział zerokuponów 5-letnich (%)', value: 27, tol: 0.5 },
     section: 'Immunizacja (I etap, pytania testowe)',
     title: 'KNF 2012 · Duration 8,65 z zerokuponów 5- i 10-letnich',
     statement:
@@ -184,6 +189,7 @@ export const KNF_EXERCISES: readonly PracticeExercise[] = [
   },
   {
     id: 'knfI2012-77',
+    check: { label: 'udział depozytów 6-miesięcznych (%)', value: 30, tol: 0.5 },
     section: 'Immunizacja (I etap, pytania testowe)',
     title: 'KNF 2012 · Duration 0,85 z depozytów 6-miesięcznych i rocznych',
     statement:
