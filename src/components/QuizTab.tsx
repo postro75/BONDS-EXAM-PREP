@@ -13,6 +13,7 @@ import { QUIZ_QUESTIONS_FLOATERS } from '../data/questionsFloaters';
 import { QuizHistoryEntry, QuizPool, RawQuizQuestion } from '../types';
 import { formatPl, shuffleArray } from '../utils/format';
 import { RichMathText } from './RichMathText';
+import { ExplainedQuiz } from './ExplainedQuiz';
 import { celebrate } from '../utils/sounds';
 
 interface QuizTabProps {
@@ -74,6 +75,7 @@ export function QuizTab({
   initialPool = 'wariant2',
 }: QuizTabProps) {
   const [stage, setStage] = useState<QuizStage>('setup');
+  const [variant, setVariant] = useState<'exam' | 'explained'>('exam');
   const [mode, setMode] = useState<QuizMode>('all');
   const [pool, setPool] = useState<QuizPool>(initialPool);
   const poolQuestions = QUIZ_POOLS[pool].questions;
@@ -273,6 +275,55 @@ export function QuizTab({
   }, [stage, questions, recorded]);
 
   // EKRAN KONFIGURACJI TESTU
+  const variantSwitch = (
+    <div
+      role="tablist"
+      aria-label="Rodzaj testu"
+      className="inline-flex rounded-lg border border-slate-200 bg-slate-50 p-1 dark:border-slate-800 dark:bg-slate-950/60"
+    >
+      {(
+        [
+          ['exam', 'Test egzaminacyjny'],
+          ['explained', 'Quiz z wyjaśnieniami'],
+        ] as const
+      ).map(([id, label]) => (
+        <button
+          key={id}
+          type="button"
+          role="tab"
+          aria-selected={variant === id}
+          onClick={() => setVariant(id)}
+          className={`rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${
+            variant === id
+              ? 'bg-white text-sky-800 shadow-sm dark:bg-slate-800 dark:text-sky-300'
+              : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
+          }`}
+        >
+          {label}
+        </button>
+      ))}
+    </div>
+  );
+
+  if (stage === 'setup' && variant === 'explained') {
+    return (
+      <div className="space-y-6">
+        <div className="space-y-3 border-b border-slate-200 pb-6 dark:border-slate-800">
+          {variantSwitch}
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100 sm:text-3xl">
+            Quiz z wyjaśnieniami
+          </h1>
+          <p className="max-w-2xl text-sm leading-relaxed text-slate-600 dark:text-slate-400 sm:text-base">
+            12 pytań z tematów egzaminacyjnych: bootstrapping, immunizacja, spready (G, I, Z, OAS), opcje
+            wbudowane, convexity, roll-down i obligacje walutowe. Po odpowiedzi przy każdej opcji widać, dlaczego
+            jest poprawna albo nie. Liczby przeliczono na danych z egzaminów KNF.
+          </p>
+        </div>
+        <ExplainedQuiz />
+      </div>
+    );
+  }
+
   if (stage === 'setup') {
     const bestScore =
       quizHistory.length > 0 ? Math.max(...quizHistory.map((h) => h.percent)) : null;
@@ -280,6 +331,7 @@ export function QuizTab({
     return (
       <div className="space-y-8">
         <div className="space-y-1.5 border-b border-slate-200 pb-6 dark:border-slate-800">
+          <div className="pb-2">{variantSwitch}</div>
           <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
             {QUIZ_POOLS[pool].label} · Baza {poolQuestions.length} pytań · Próg zaliczenia 51%
           </p>
