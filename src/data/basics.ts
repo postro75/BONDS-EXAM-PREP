@@ -1,7 +1,8 @@
+import type { TabId } from '../types';
+
 /**
  * Zakładka „Podstawy” – fundamenty rynku obligacji.
  * Fragmenty w $...$ są składane jako wzory (KaTeX).
- * Liczby w przykładach policzone dla obligacji: N = 1000, kupon 5% rocznie, 3 lata, YTM = 6%.
  */
 
 export interface BasicsFormula {
@@ -18,6 +19,8 @@ export interface BasicsSection {
   formulas?: BasicsFormula[];
   example?: { title: string; lines: string[] };
   keyTakeaway: string;
+  /** Zakładka ze szczegółami i przykładami (zamiast powtarzać je tutaj) */
+  seeAlso?: TabId;
 }
 
 export const BASICS_SECTIONS: readonly BasicsSection[] = [
@@ -98,14 +101,7 @@ export const BASICS_SECTIONS: readonly BasicsSection[] = [
         tex: 'P_{\\text{brudna}} = P_{\\text{czysta}} + AI',
       },
     ],
-    example: {
-      title: 'Przykład: N = 1000, kupon 5%, 3 lata',
-      lines: [
-        '$y = 6\\%$: $P = \\dfrac{50}{1{,}06} + \\dfrac{50}{1{,}06^2} + \\dfrac{1050}{1{,}06^3} = 973{,}27$ (dyskonto, bo $y > c$).',
-        '$y = 5\\%$: $P = 1000{,}00$ (al pari, bo $y = c$).',
-        '$y = 4\\%$: $P = 1027{,}75$ (premia, bo $y < c$).',
-      ],
-    },
+    seeAlso: 'wycena',
     keyTakeaway:
       'Porównanie YTM ze stopą kuponową od razu mówi, czy obligacja jest notowana poniżej, na poziomie, czy powyżej nominału.',
   },
@@ -130,6 +126,7 @@ export const BASICS_SECTIONS: readonly BasicsSection[] = [
         tex: 'y = \\left(\\dfrac{N}{P}\\right)^{1/T} - 1',
       },
     ],
+    seeAlso: 'wycena',
     keyTakeaway:
       'YTM to jedna „średnia” stopa dyskontowa dla wszystkich przepływów – miara obiecanej, a nie gwarantowanej stopy zwrotu.',
   },
@@ -144,14 +141,7 @@ export const BASICS_SECTIONS: readonly BasicsSection[] = [
       'Im niższy kupon, tym większa wrażliwość ceny – obligacje zerokuponowe są najbardziej wrażliwe przy danym terminie wykupu.',
       'Wraz ze zbliżaniem się terminu wykupu cena obligacji (przy niezmienionej rentowności) zbiega do nominału (pull to par).',
     ],
-    example: {
-      title: 'Przykład: N = 1000, kupon 5%, 3 lata',
-      lines: [
-        'Wzrost $y$ z 6% do 7%: cena spada z 973,27 do 947,51 (−25,76).',
-        'Spadek $y$ z 6% do 5%: cena rośnie z 973,27 do 1000,00 (+26,73).',
-        'Ta sama zmiana stopy o 1 p.p. daje większy wzrost niż spadek ceny – to efekt wypukłości.',
-      ],
-    },
+    seeAlso: 'wycena',
     keyTakeaway:
       'Długie obligacje o niskim kuponie są najbardziej wrażliwe na zmiany stóp procentowych.',
   },
@@ -185,15 +175,7 @@ export const BASICS_SECTIONS: readonly BasicsSection[] = [
         tex: 'DV01 \\approx D_{Mod} \\cdot P \\cdot 0{,}0001',
       },
     ],
-    example: {
-      title: 'Przykład: N = 1000, kupon 5%, 3 lata, y = 6%',
-      lines: [
-        '$D_{Mac} = \\dfrac{1 \\cdot 47{,}17 + 2 \\cdot 44{,}50 + 3 \\cdot 881{,}60}{973{,}27} = 2{,}86$ roku.',
-        '$D_{Mod} = 2{,}86 / 1{,}06 = 2{,}70$.',
-        'Wzrost $y$ o 1 p.p. → $\\Delta P / P \\approx -2{,}70\\%$ (faktycznie −2,65%).',
-        '$DV01 \\approx 2{,}70 \\cdot 973{,}27 \\cdot 0{,}0001 = 0{,}26$ zł na obligację.',
-      ],
-    },
+    seeAlso: 'duration',
     keyTakeaway:
       'Duration zmodyfikowane mówi, o ile procent w przybliżeniu zmieni się cena przy zmianie rentowności o 1 p.p.',
   },
@@ -217,13 +199,7 @@ export const BASICS_SECTIONS: readonly BasicsSection[] = [
         tex: '\\dfrac{\\Delta P}{P} \\approx -D_{Mod} \\cdot \\Delta y + \\tfrac{1}{2} \\cdot Conv \\cdot (\\Delta y)^2',
       },
     ],
-    example: {
-      title: 'Przykład: ta sama obligacja, Conv = 10,00',
-      lines: [
-        'Wzrost $y$ o 1 p.p.: $-2{,}70\\% + \\tfrac{1}{2} \\cdot 10{,}00 \\cdot 0{,}01^2 = -2{,}65\\%$ (faktycznie −2,65%).',
-        'Spadek $y$ o 1 p.p.: $+2{,}70\\% + 0{,}05\\% = +2{,}75\\%$ (faktycznie +2,75%).',
-      ],
-    },
+    seeAlso: 'duration',
     keyTakeaway:
       'Duration + wypukłość dają bardzo dokładne oszacowanie zmiany ceny także przy większych ruchach stóp.',
   },

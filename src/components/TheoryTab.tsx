@@ -16,7 +16,7 @@ export function TheoryTab({
   onToggleTopicComplete,
   onNavigateTab,
 }: TheoryTabProps) {
-  const [expandedIds, setExpandedIds] = useState<number[]>([1]);
+  const [expandedIds, setExpandedIds] = useState<number[]>([THEORY_TOPICS[0].id]);
 
   const toggleExpand = (id: number) => {
     setExpandedIds((prev) =>
@@ -49,9 +49,9 @@ export function TheoryTab({
             Krzywa dochodowości, stopy terminowe i stopa zwrotu
           </h1>
           <p className="max-w-2xl text-sm leading-relaxed text-slate-600 dark:text-slate-400 sm:text-base">
-            {THEORY_TOPICS.length} zagadnień: stopy spot i terminowe, teorie struktury terminowej, wycena
-            stopami spot, miary rentowności, całkowita stopa zwrotu, bootstrapping, roll-down, obligacje
-            w walucie obcej oraz spready i opcje wbudowane. Każdy temat ma krótkie wyprowadzenie
+            {THEORY_TOPICS.length} zagadnień: stopy spot i bootstrapping, stopy terminowe, teorie struktury
+            terminowej, wycena stopami spot, miary rentowności, całkowita stopa zwrotu, roll-down, ryzyko
+            stopy procentowej i obligacje w walucie obcej. Każdy temat ma krótkie wyprowadzenie
             lub przykład liczbowy. Zakładka zakłada znajomość zakładek Podstawy i Wycena. Oznaczaj
             przerobione tematy, aby śledzić postęp.
           </p>
@@ -110,7 +110,7 @@ export function TheoryTab({
 
       {/* Lista 9 tematów (akordeon) */}
       <div className="wide-cards wide-cards-3 divide-y divide-slate-200 overflow-hidden rounded-xl border border-slate-200 bg-white dark:divide-slate-800 dark:border-slate-800 dark:bg-slate-900">
-        {THEORY_TOPICS.map((topic) => {
+        {THEORY_TOPICS.map((topic, idx) => {
           const isExpanded = expandedIds.includes(topic.id);
           const isCompleted = completedTopicIds.includes(topic.id);
 
@@ -123,8 +123,8 @@ export function TheoryTab({
                   aria-pressed={isCompleted}
                   aria-label={
                     isCompleted
-                      ? `Odznacz temat ${topic.id}. ${topic.title} jako przerobiony`
-                      : `Oznacz temat ${topic.id}. ${topic.title} jako przerobiony`
+                      ? `Odznacz temat ${idx + 1}. ${topic.title} jako przerobiony`
+                      : `Oznacz temat ${idx + 1}. ${topic.title} jako przerobiony`
                   }
                   className="-ml-2.5 -mt-2 flex h-11 w-11 shrink-0 items-center justify-center rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600 sm:mt-0"
                 >
@@ -148,7 +148,7 @@ export function TheoryTab({
                   <div className="space-y-1">
                     <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-slate-500 dark:text-slate-400">
                       <span className="font-mono-num font-medium">
-                        Temat {topic.id} z {THEORY_TOPICS.length}
+                        Temat {idx + 1} z {THEORY_TOPICS.length}
                       </span>
                       {topic.relatedParts && (
                         <>
@@ -169,7 +169,7 @@ export function TheoryTab({
                       id={`topic-heading-${topic.id}`}
                       className="text-base font-semibold text-slate-900 dark:text-slate-100 sm:text-lg"
                     >
-                      {topic.id}. {topic.title}
+                      {idx + 1}. {topic.title}
                     </h2>
                     <p className="text-sm text-slate-600 dark:text-slate-400">{topic.subtitle}</p>
                   </div>

@@ -353,6 +353,52 @@ export const FL_SECTIONS: readonly DcSection[] = [
       ],
     },
   },
+  {
+    id: 'oas',
+    title: 'Spread, OAS i opcje wbudowane (callable, putable)',
+    subtitle: 'Kto posiada opcję, ile jest warta i jak reaguje na zmienność stóp',
+    description: [
+      'Spread zwykły to różnica YTM obligacji i YTM obligacji skarbowej o podobnym terminie. Zawiera premię za ryzyko kredytowe i płynność oraz wpływ opcji wbudowanej.',
+      'OAS (option-adjusted spread) to spread po usunięciu wpływu opcji. Liczy się go w modelu wyceny opcji (np. drzewie dwumianowym stóp) jako stały spread, przy którym cena modelowa równa się rynkowej. Zawiera premię za ryzyko kredytowe i płynności oraz ryzyko modelu.',
+      'Koszt opcji = spread − OAS. Precyzyjnie liczy się go względem Z-spreadu (stały spread nad krzywą spot).',
+      'Callable: opcję ma emitent, OAS < spread, inwestor dostaje za nią wyższą rentowność. Putable: opcję ma inwestor, OAS > spread, inwestor płaci za nią niższą rentownością.',
+      'Wartość posiadanej opcji rośnie ze zmiennością stóp. Wzrost zmienności podnosi cenę obligacji z opcją put i obniża cenę obligacji z opcją call.',
+      'Opcja europejska działa tylko w dniu wygaśnięcia. „Gwarancja” odkupu po 100 jest tyle warta, ile wypłacalność emitenta, który ją wystawił.',
+      'Ujemny koszt opcji nie oznacza ujemnej wartości opcji, tylko to, że opcję ma inwestor. O kierunku zmiany ceny przy wzroście zmienności decyduje to, kto posiada opcję.',
+    ],
+    formulas: [
+      {
+        label: 'Rozkład spreadu',
+        tex: '\\text{spread} = OAS + \\text{koszt opcji}',
+        note: 'Dokładniej: koszt opcji = Z-spread − OAS. Callable: dodatni, putable: ujemny.',
+      },
+      {
+        label: 'Cena obligacji z opcją',
+        tex: 'P_{\\text{z put}} = P_{\\text{bez opcji}} + P_{put}, \\qquad P_{\\text{z call}} = P_{\\text{bez opcji}} - P_{call}',
+      },
+    ],
+    symbols: [
+      { tex: 'OAS', desc: 'spread skorygowany o opcję (option-adjusted spread)' },
+      { tex: 'P_{put},\; P_{call}', desc: 'wartość wbudowanej opcji sprzedaży lub kupna' },
+      { tex: 'P_{\\text{bez opcji}}', desc: 'cena takiej samej obligacji bez opcji' },
+    ],
+    example: {
+      title: 'Przykład: egzamin KNF z 18.12.2011, wartość opcji put w obligacji Y',
+      steps: [
+        {
+          text: 'Spread zwykły 95 p.b., OAS 145 p.b., YTM bonów 3%. Obligacja bez opcji o tym samym ryzyku kredytowym dawałaby 4,45%, a Y daje 3,95%:',
+          tex: '\\text{koszt opcji} = 95 - 145 = -50 \\text{ p.b.} \;\\Rightarrow\; \\text{wartość opcji put} = 50 \\text{ p.b. p.a.}',
+        },
+        {
+          text: 'Przeliczenie orientacyjne na cenę przez duration zmodyfikowane:',
+          tex: '\\dfrac{\\Delta P}{P} \\approx MD \\cdot 0{,}50\\% = \\dfrac{1{,}95}{1{,}045} \\cdot 0{,}50\\% \\approx 0{,}93\\%',
+        },
+        {
+          text: 'Wycena dokładna przepływów Y (5; 105): przy 3,95% cena 101,98, przy 4,45% cena 101,03, czyli ok. 0,94%. Wartość opcji to ok. 0,9–1% ceny. Wzrost zmienności stóp zwiększa wartość opcji put, więc cena Y rośnie, a przy niezmienionym OAS spread zwykły się zmniejsza.',
+        },
+      ],
+    },
+  },
 ];
 
 export const FL_SUMMARY_ROWS: readonly { measure: string; tex: string; value: string }[] = [

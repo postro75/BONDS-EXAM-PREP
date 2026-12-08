@@ -395,7 +395,7 @@ export const QUIZ_QUESTIONS_PART2: readonly RawQuizQuestion[] = [
     ],
     poprawna: 0,
     wyjasnienie:
-      'Większa wypukłość pomaga tylko przy przesunięciu równoległym. Przy wzroście nachylenia długi koniec traci więcej, niż zyskuje krótki. W przykładzie z zakładki Duration (±100 p.b.) PV barbella to 521 840 zł wobec 558 395 zł zobowiązania. Bullet byłby na to odporny.',
+      'Większa wypukłość pomaga tylko przy przesunięciu równoległym. Przy wzroście nachylenia długi koniec traci więcej, niż zyskuje krótki. W przykładzie z zakładki Duration i immunizacja (±100 p.b.) PV barbella to 521 840 zł wobec 558 395 zł zobowiązania. Bullet byłby na to odporny.',
   },
   {
     id: 135,

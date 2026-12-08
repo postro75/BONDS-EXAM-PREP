@@ -2,6 +2,7 @@ import { Fragment, useState } from 'react';
 import { ChevronDown, ChevronUp } from 'lucide-react';
 import { BASICS_SECTIONS } from '../data/basics';
 import { TabId } from '../types';
+import { TAB_LABELS } from '../data/navigation';
 import { MathTex } from './MathTex';
 
 interface BasicsTabProps {
@@ -23,6 +24,7 @@ function InlineMath({ text }: { text: string }) {
     </>
   );
 }
+
 
 export function BasicsTab({ onNavigateTab }: BasicsTabProps) {
   const [expandedIds, setExpandedIds] = useState<string[]>([BASICS_SECTIONS[0].id]);
@@ -47,9 +49,9 @@ export function BasicsTab({ onNavigateTab }: BasicsTabProps) {
             Obligacje – podstawy
           </h1>
           <p className="max-w-2xl text-sm leading-relaxed text-slate-600 dark:text-slate-400 sm:text-base">
-            Definicje, kupon, wycena, rentowność do wykupu, zależność cena–rentowność, duration,
-            wypukłość i ryzyka. Przykłady liczbowe oparte są na jednej obligacji: nominał 1000,
-            kupon 5% rocznie, 3 lata do wykupu.
+            Krótkie wprowadzenie: definicje, rodzaje obligacji, kupon, wycena, rentowność do wykupu,
+            zależność cena–rentowność, duration, wypukłość i ryzyka. Szczegóły i przykłady liczbowe są
+            w zakładkach Wycena oraz Duration i immunizacja.
           </p>
         </div>
 
@@ -160,6 +162,19 @@ export function BasicsTab({ onNavigateTab }: BasicsTabProps) {
                     </span>
                     {section.keyTakeaway}
                   </p>
+
+                  {section.seeAlso && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        onNavigateTab(section.seeAlso!);
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                      }}
+                      className="text-sm font-medium text-sky-700 hover:text-sky-800 hover:underline dark:text-sky-400 dark:hover:text-sky-300"
+                    >
+                      Szczegóły i przykłady liczbowe: zakładka {TAB_LABELS[section.seeAlso]} →
+                    </button>
+                  )}
                 </div>
               )}
             </section>

@@ -204,7 +204,7 @@ export const MIND_MAP: MindNode = {
       label: 'Immunizacja portfela',
       explanation:
         'Budowa portfela, który pozwala pokryć zobowiązanie mimo zmiany stóp procentowych.',
-      seeAlso: 'teoria',
+      seeAlso: 'duration',
       children: [
         {
           id: 'zasada',
@@ -278,7 +278,7 @@ export const MIND_MAP: MindNode = {
       label: 'Analiza spreadów i opcji',
       explanation:
         'Spread mierzy dodatkową rentowność obligacji względem benchmarku. Różne miary spreadu różnie traktują krzywą i opcje.',
-      seeAlso: 'teoria',
+      seeAlso: 'floatery',
       children: [
         {
           id: 'yield-spread',

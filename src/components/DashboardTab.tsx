@@ -3,6 +3,7 @@ import { AlertTriangle, ArrowRight, CheckCircle2, Download, HardDrive, Upload } 
 import { FLASHCARDS } from '../data/flashcards';
 import { THEORY_TOPICS } from '../data/theory';
 import { StoredProgress, TabId } from '../types';
+import { NAV_GROUPS, TAB_LABELS } from '../data/navigation';
 import {
   downloadProgressFile,
   formatDateTimePl,
@@ -60,58 +61,35 @@ function StatCard({
   );
 }
 
-const STUDY_PATH: { tab: TabId; label: string; hint: string }[] = [
-  {
-    tab: 'podstawy',
-    label: 'Podstawy',
-    hint: 'Definicje, kupon, rentowność – od zera',
-  },
-  { tab: 'wycena', label: 'Wycena', hint: 'Cena, YTM, cena czysta i brudna' },
-  { tab: 'teoria', label: 'Teoria', hint: 'Krzywa, stopy terminowe, stopa zwrotu' },
-  { tab: 'duration', label: 'Duration', hint: 'Duration, wypukłość, immunizacja' },
-  { tab: 'floatery', label: 'Floatery', hint: 'Floatery i obligacje zamienne' },
-  { tab: 'wzory', label: 'Wzory', hint: 'Wszystkie wzory i oznaczenia' },
-  {
-    tab: 'zadanie',
-    label: 'Zadania',
-    hint: 'Przykładowe zadania z rozwiązaniami',
-  },
-  {
-    tab: 'egzaminy',
-    label: 'Egzaminy KNF',
-    hint: 'Zadania z II etapu z pełnymi rozwiązaniami',
-  },
-  { tab: 'mapa', label: 'Mapa myśli', hint: 'Cały materiał na jednej mapie z wyjaśnieniami' },
-  {
-    tab: 'kalkulator',
-    label: 'Kalkulator',
-    hint: 'Obligacje i stopy terminowe',
-  },
-  { tab: 'test', label: 'Test', hint: 'Test egzaminacyjny' },
-  { tab: 'fiszki', label: 'Fiszki', hint: 'Definicje i wzory' },
-];
+/** Krótki opis każdej zakładki na ścieżce nauki. */
+const TAB_HINTS: Partial<Record<TabId, string>> = {
+  podstawy: 'Definicje, kupon, rentowność – od zera',
+  wycena: 'Cena, YTM, cena czysta i brudna',
+  teoria: 'Krzywa spot, stopy terminowe, stopa zwrotu',
+  duration: 'Duration, wypukłość, immunizacja',
+  floatery: 'Floatery, obligacje zamienne, OAS',
+  zadanie: 'Przykładowe zadania z rozwiązaniami',
+  egzaminy: 'Zadania z II etapu z pełnymi rozwiązaniami',
+  kalkulator: 'Obligacje i stopy terminowe',
+  wzory: 'Wszystkie wzory i oznaczenia',
+  mapa: 'Cały materiał na jednej mapie',
+  fiszki: 'Definicje i wzory',
+  test: 'Test egzaminacyjny i quiz z wyjaśnieniami',
+};
+
+const STUDY_PATH: { tab: TabId; label: string; hint: string }[] = NAV_GROUPS.flatMap((g) =>
+  g.tabs.map((tab) => ({ tab, label: TAB_LABELS[tab], hint: TAB_HINTS[tab] ?? '' }))
+);
 
 const STUDY_GROUPS: {
   title: string;
   hint: string;
   steps: typeof STUDY_PATH;
-}[] = [
-  {
-    title: 'Nauka',
-    hint: 'Teoria krok po kroku',
-    steps: STUDY_PATH.slice(0, 6),
-  },
-  {
-    title: 'Ćwiczenia',
-    hint: 'Zadania i obliczenia',
-    steps: STUDY_PATH.slice(6, 8),
-  },
-  {
-    title: 'Sprawdzenie wiedzy',
-    hint: 'Test i powtórki',
-    steps: STUDY_PATH.slice(8),
-  },
-];
+}[] = NAV_GROUPS.map((g) => ({
+  title: g.label,
+  hint: g.hint,
+  steps: STUDY_PATH.filter((s) => g.tabs.includes(s.tab)),
+}));
 
 export function DashboardTab({
   progress,

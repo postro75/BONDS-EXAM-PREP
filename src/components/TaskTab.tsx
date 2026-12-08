@@ -56,6 +56,24 @@ function Variant2Task() {
             Spróbuj rozwiązać każdy podpunkt samodzielnie na kartce, a następnie odsłoń zweryfikowane
             rozwiązanie krok po kroku.
           </p>
+          <details className="max-w-2xl rounded-lg border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm text-slate-700 dark:border-slate-800 dark:bg-slate-900/60 dark:text-slate-300">
+            <summary className="cursor-pointer font-medium text-slate-900 dark:text-slate-100">
+              Umiejętności potrzebne w tym zadaniu
+            </summary>
+            <ul className="mt-2 list-disc space-y-1 pl-5">
+              <li>Liczenie stóp terminowych z krzywej spot (4.1).</li>
+              <li>Odczyt oczekiwanej krzywej za rok (4.2).</li>
+              <li>Wycena obligacji zerokuponowych dziś i za rok, stopa zwrotu w horyzoncie 1 roku (4.3).</li>
+              <li>
+                Wycena obligacji kuponowej stopami spot, rentowność bieżąca, stopa zwrotu w horyzoncie 1 i 2 lat z
+                reinwestycją kuponu i annualizacją (4.4).
+              </li>
+              <li>
+                Sprawdzenie wyników regułą „oczekiwany zwrot = stopa spot dla horyzontu” (TR_h = s_h) – najszybszy
+                sprawdzian poprawności obliczeń na egzaminie.
+              </li>
+            </ul>
+          </details>
         </div>
 
         <button
@@ -513,7 +531,7 @@ function Variant2Task() {
               <span className="font-mono-num font-medium">6,00% = s₁</span>. Horyzont 2 lata (4.4b):{' '}
               <span className="font-mono-num font-medium">7,00% = s₂</span>. Wyniki zgadzają się
               dokładnie, a nie tylko po zaokrągleniu – to nie przypadek, lecz własność teorii
-              oczekiwań (wyprowadzenie w zakładce Teoria, temat 7).
+              oczekiwań (wyprowadzenie w zakładce Krzywa i stopy, temat „Całkowita stopa zwrotu”).
             </li>
             <li className="rounded-lg bg-slate-50 p-3.5 dark:bg-slate-950/60">
               Kupon (<span className="font-mono-num">9%</span>) wyższy od stóp rynkowych, więc cena
@@ -593,7 +611,7 @@ export function TaskTab({ initialSet = 'wariant2' }: { initialSet?: TaskSet }) {
           sections={FLOATER_SECTIONS}
           eyebrow={`Floatery i obligacje zamienne · ${FLOATER_EXERCISES.length} zadań`}
           heading="Floatery: wycena, ryzyko, cap, floor i obligacje zamienne"
-          intro="Trzy zadania z egzaminów KNF na doradcę inwestycyjnego (opisane własnymi słowami, pełna treść w PDF pod linkiem) i dziewięć zadań własnych. KNF nie publikuje kluczy odpowiedzi, więc rozwiązania są własne i przeliczone numerycznie. Teoria jest w zakładce Floatery."
+          intro="Trzy zadania z egzaminów KNF na doradcę inwestycyjnego (opisane własnymi słowami, pełna treść w PDF pod linkiem) i dziewięć zadań własnych. KNF nie publikuje kluczy odpowiedzi, więc rozwiązania są własne i przeliczone numerycznie. Teoria jest w zakładce Floatery i opcje."
         />
       )}
     </div>
