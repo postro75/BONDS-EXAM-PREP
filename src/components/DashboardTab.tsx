@@ -77,6 +77,11 @@ const STUDY_PATH: { tab: TabId; label: string; hint: string }[] = [
     hint: 'Przykładowe zadania z rozwiązaniami',
   },
   {
+    tab: 'egzaminy',
+    label: 'Egzaminy KNF',
+    hint: 'Zadania z II etapu z pełnymi rozwiązaniami',
+  },
+  {
     tab: 'kalkulator',
     label: 'Kalkulator',
     hint: 'Obligacje i stopy terminowe',
