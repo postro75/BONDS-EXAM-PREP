@@ -5,6 +5,7 @@ import { AchievementToast } from './components/AchievementToast';
 import { CalculatorTab } from './components/CalculatorTab';
 import { DashboardTab } from './components/DashboardTab';
 import { ExamsTab } from './components/ExamsTab';
+import { MindMapTab } from './components/MindMapTab';
 import { DurationConvexityTab } from './components/DurationConvexityTab';
 import { FloatersTab } from './components/FloatersTab';
 import { FlashcardsTab } from './components/FlashcardsTab';
@@ -238,6 +239,7 @@ export default function App() {
         {activeTab === 'zadanie' && <TaskTab initialSet={floaterFocus ? 'floatery' : undefined} />}
 
         {activeTab === 'egzaminy' && <ExamsTab />}
+        {activeTab === 'mapa' && <MindMapTab onSelectTab={setActiveTab} />}
 
         {activeTab === 'kalkulator' && <CalculatorTab />}
 

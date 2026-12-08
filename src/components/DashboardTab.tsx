@@ -81,6 +81,7 @@ const STUDY_PATH: { tab: TabId; label: string; hint: string }[] = [
     label: 'Egzaminy KNF',
     hint: 'Zadania z II etapu z pełnymi rozwiązaniami',
   },
+  { tab: 'mapa', label: 'Mapa myśli', hint: 'Cały materiał na jednej mapie z wyjaśnieniami' },
   {
     tab: 'kalkulator',
     label: 'Kalkulator',

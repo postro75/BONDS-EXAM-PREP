@@ -536,4 +536,146 @@ export const FLASHCARDS: readonly Flashcard[] = [
     backText:
       'Niższa niż marża zwykłego floatera tego emitenta: inwestor płaci za opcję zamiany rezygnacją z części marży. PV utraconej marży = wartość opcji. W zadaniu KNF z 2009 r.: 78 p.b. zamiast 300 p.b.',
   },
+  // ── Spready, opcje wbudowane, bootstrapping, waluty (powtórka KNF) ──
+  {
+    id: 'fc-sp-bootstrap-idea',
+    category: 'pojecie',
+    topic: 'Stopy spot i krzywa dochodowości',
+    front: 'Bootstrapping – na czym polega?',
+    backText:
+      'Stopy spot wyznacza się po kolei z cen obligacji kuponowych: s₁ z obligacji 1-rocznej, potem z ceny obligacji 2-letniej odejmuje się PV pierwszego kuponu (dyskontowanego znanym s₁) i z reszty wylicza s₂, i tak dalej. Przykład: s₁ = 5%, obligacja 2-letnia z kuponem 5,5% po 100 daje s₂ ≈ 5,51%.',
+  },
+  {
+    id: 'fc-sp-bootstrap-formula',
+    category: 'wzor',
+    topic: 'Stopy spot i krzywa dochodowości',
+    front: 'Bootstrapping – wzór na stopę spot sₙ',
+    backText:
+      'Od ceny odejmujemy PV wszystkich wcześniejszych kuponów, dyskontowanych już znanymi stopami spot. Ostatni przepływ (kupon + nominał) dyskontuje się szukaną stopą sₙ.',
+    backTex: '(1+s_n)^n = \\dfrac{C + N}{P_n - \\sum_{t=1}^{n-1} \\dfrac{C}{(1+s_t)^t}}',
+  },
+  {
+    id: 'fc-sp-ytm-vs-spot',
+    category: 'pojecie',
+    topic: 'Stopy spot i krzywa dochodowości',
+    front: 'YTM a stopy spot – czym się różni dyskontowanie?',
+    backText:
+      'YTM dyskontuje wszystkie przepływy jedną stopą; stopy spot dyskontują każdy przepływ stopą właściwą dla jego terminu. Obie metody dają tę samą cenę, ale YTM jest tylko „uśrednieniem” stóp spot ważonym przepływami. Dlatego dwie obligacje o tym samym terminie i różnych kuponach mogą mieć różne YTM (efekt kuponu), choć wycena stopami spot jest spójna.',
+  },
+  {
+    id: 'fc-sp-g-i-spread',
+    category: 'pojecie',
+    topic: 'Spready i opcje wbudowane',
+    front: 'G-spread i I-spread',
+    backText:
+      'G-spread = YTM obligacji minus YTM obligacji skarbowej o tym samym terminie (zwykle interpolowana). I-spread = YTM obligacji minus stopa swap o tym samym terminie. Oba porównują pojedyncze rentowności, więc ignorują kształt krzywej.',
+  },
+  {
+    id: 'fc-sp-z-spread',
+    category: 'wzor',
+    topic: 'Spready i opcje wbudowane',
+    front: 'Z-spread – definicja',
+    backText:
+      'Stały spread Z dodany do każdej stopy spot krzywej bazowej tak, by PV przepływów równała się cenie rynkowej. Nazywany zero-volatility spread, bo zakłada stałe przepływy, czyli brak zmienności stóp wpływającej na wykonanie opcji.',
+    backTex: 'P = \\sum_{t=1}^{n} \\dfrac{CF_t}{(1 + s_t + Z)^t}',
+  },
+  {
+    id: 'fc-sp-z-vs-options',
+    category: 'pojecie',
+    topic: 'Spready i opcje wbudowane',
+    front: 'Dlaczego Z-spread nie wystarcza dla obligacji z opcjami?',
+    backText:
+      'Z-spread przyjmuje przepływy jak dla obligacji bez opcji. Przy obligacji callable część spreadu jest zapłatą za opcję sprzedaną emitentowi, a nie za ryzyko kredytowe i płynności. Z-spread miesza więc te dwa składniki; rozdziela je dopiero OAS.',
+  },
+  {
+    id: 'fc-sp-oas',
+    category: 'pojecie',
+    topic: 'Spready i opcje wbudowane',
+    front: 'OAS (option-adjusted spread)',
+    backText:
+      'Stały spread dodawany do stóp w modelu stóp procentowych (drzewo lub ścieżki Monte Carlo), przy którym modelowa wartość obligacji, z uwzględnieniem wykonania opcji w każdym węźle lub na każdej ścieżce, równa się cenie rynkowej. To spread „po wyłączeniu opcji”: zostaje w nim ryzyko kredytowe i płynności.',
+  },
+  {
+    id: 'fc-sp-option-cost',
+    category: 'wzor',
+    topic: 'Spready i opcje wbudowane',
+    front: 'Koszt opcji w punktach bazowych',
+    backText:
+      'Callable: inwestor sprzedał opcję emitentowi, więc Z > OAS i koszt opcji jest dodatni. Putable: inwestor kupił opcję, więc Z < OAS i koszt opcji jest ujemny (inwestor oddaje część spreadu).',
+    backTex: '\\text{koszt opcji} = Z\\text{-spread} - \\text{OAS}',
+  },
+  {
+    id: 'fc-sp-oas-tree',
+    category: 'pojecie',
+    topic: 'Spready i opcje wbudowane',
+    front: 'Wyznaczanie OAS na drzewie dwumianowym – kroki',
+    backText:
+      '1) Kalibracja drzewa do krzywej bazowej, tak by wyceniało obligacje bez opcji po cenach rynkowych. 2) Dodanie próbnego OAS do stopy w każdym węźle. 3) Indukcja wstecz: w węźle wartość = min(wartość kontynuacji, cena call) dla callable albo max(…, cena put) dla putable. 4) Zmiana OAS i powtórka, aż wartość modelowa = cena rynkowa.',
+  },
+  {
+    id: 'fc-sp-monte-carlo',
+    category: 'pojecie',
+    topic: 'Spready i opcje wbudowane',
+    front: 'Kiedy Monte Carlo zamiast drzewa?',
+    backText:
+      'Gdy przepływy zależą od całej ścieżki stóp, a nie tylko od bieżącego poziomu, np. przedpłaty w MBS zależą od wcześniejszych refinansowań. Symuluje się wiele ścieżek, dyskontuje przepływy stopami ścieżki + OAS i uśrednia wynik.',
+  },
+  {
+    id: 'fc-sp-oas-vol',
+    category: 'pojecie',
+    topic: 'Spready i opcje wbudowane',
+    front: 'Wpływ zakładanej zmienności stóp na OAS',
+    backText:
+      'Wyższa zmienność podnosi wartość opcji. Callable: modelowa wartość obligacji spada, więc OAS zgodny z ceną rynkową maleje. Putable: wartość obligacji rośnie, więc OAS rośnie. Dlatego OAS jest wielkością modelową i porównuje się go tylko przy tych samych założeniach.',
+  },
+  {
+    id: 'fc-sp-oas-rv',
+    category: 'pojecie',
+    topic: 'Spready i opcje wbudowane',
+    front: 'Wysoki OAS na tle podobnych obligacji – interpretacja',
+    backText:
+      'Przy podobnym ryzyku kredytowym i płynności obligacja z wyższym OAS jest relatywnie tania (inwestor dostaje więcej za te same ryzyka). Wniosek jest poprawny tylko wtedy, gdy porównywane OAS policzono tym samym modelem i tą samą zmiennością.',
+  },
+  {
+    id: 'fc-sp-ytw',
+    category: 'pojecie',
+    topic: 'Spready i opcje wbudowane',
+    front: 'YTW (yield to worst)',
+    backText:
+      'Najniższa z rentowności: do wykupu oraz do każdej daty, w której emitent może wykupić obligację (yield to call). Ostrożna miara dla obligacji callable notowanej powyżej ceny wykupu.',
+  },
+  {
+    id: 'fc-sp-negative-convexity',
+    category: 'pojecie',
+    topic: 'Spready i opcje wbudowane',
+    front: 'Price compression obligacji callable',
+    backText:
+      'Gdy stopy spadają, cena obligacji callable rośnie coraz wolniej i zbliża się do ceny wykupu, bo rośnie szansa, że emitent wykupi obligację. Krzywa cena–rentowność zagina się w dół: to wypukłość ujemna. Putable ma odwrotnie: cena nie spada poniżej ok. ceny put.',
+  },
+  {
+    id: 'fc-sp-dts',
+    category: 'wzor',
+    topic: 'Spready i opcje wbudowane',
+    front: 'Spread duration i DTS',
+    backText:
+      'Spread duration mierzy procentową zmianę ceny na zmianę spreadu o 1 pkt proc. DTS (duration times spread) mnoży ją przez poziom spreadu, bo spready szerokie zmieniają się zwykle proporcjonalnie bardziej.',
+    backTex: '\\dfrac{\\Delta P}{P} \\approx -D_{spread}\\,\\Delta s, \\qquad DTS = D_{spread} \\cdot s',
+  },
+  {
+    id: 'fc-sp-fx',
+    category: 'wzor',
+    topic: 'Całkowita stopa zwrotu',
+    front: 'Stopa zwrotu z obligacji w walucie obcej',
+    backText:
+      'Zwrot w walucie obligacji i zmiana kursu składają się multiplikatywnie. e to procentowa zmiana kursu waluty obligacji wobec złotego. Przybliżenie addytywne r ≈ r_lok + e pomija iloczyn r_lok · e.',
+    backTex: '1 + r_{PLN} = (1 + r_{lok})(1 + e)',
+  },
+  {
+    id: 'fc-sp-rolldown',
+    category: 'pojecie',
+    topic: 'Całkowita stopa zwrotu',
+    front: 'Roll-down',
+    backText:
+      'Przy rosnącej i niezmienionej krzywej obligacja z czasem „zjeżdża” na krótszy termin z niższą rentownością, więc jej cena rośnie ponad to, co wynika z samego upływu czasu. Zwrot w horyzoncie przekracza wtedy dzisiejszą YTM.',
+  },
 ];

@@ -23,7 +23,7 @@ interface FlashcardsTabProps {
   initialFilter?: FilterMode;
 }
 
-export type FilterMode = 'all' | 'pojecie' | 'wzor' | 'wycena' | 'duration' | 'floatery' | 'review';
+export type FilterMode = 'all' | 'pojecie' | 'wzor' | 'wycena' | 'duration' | 'floatery' | 'spready' | 'review';
 
 export function FlashcardsTab({
   knownIds,
@@ -50,6 +50,7 @@ export function FlashcardsTab({
     if (filter === 'wycena') return orderedCards.filter((c) => c.topic === 'Wycena');
     if (filter === 'duration') return orderedCards.filter((c) => c.topic === 'Duration i wypukłość');
     if (filter === 'floatery') return orderedCards.filter((c) => c.topic === 'Floatery');
+    if (filter === 'spready') return orderedCards.filter((c) => c.topic === 'Spready i opcje wbudowane');
     return orderedCards.filter((c) => reviewIds.includes(c.id));
   }, [order, filter, reviewIds]);
 
@@ -196,6 +197,10 @@ export function FlashcardsTab({
               {
                 id: 'floatery',
                 label: `Floatery (${FLASHCARDS.filter((c) => c.topic === 'Floatery').length})`,
+              },
+              {
+                id: 'spready',
+                label: `Spready i opcje (${FLASHCARDS.filter((c) => c.topic === 'Spready i opcje wbudowane').length})`,
               },
               { id: 'review', label: `Do powtórki (${reviewIds.length})` },
             ] as const

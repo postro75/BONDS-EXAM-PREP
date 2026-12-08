@@ -133,6 +133,53 @@ const FLOATER_GROUPS: readonly FormulaGroup[] = [
   },
 ];
 
+const SPREAD_GROUPS: readonly FormulaGroup[] = [
+  {
+    id: 401,
+    section: 'Spready, opcje i waluty',
+    title: 'Bootstrapping stóp spot',
+    subpartRef: 'Teoria · Bootstrapping',
+    formulas: [
+      { label: 'Stopa 1-roczna z obligacji 1-rocznej', tex: '1 + s_1 = \\dfrac{C + N}{P_1}' },
+      { label: 'Kolejna stopa spot z ceny obligacji n-letniej', tex: '(1+s_n)^n = \\dfrac{C + N}{P_n - \\sum_{t=1}^{n-1} \\dfrac{C}{(1+s_t)^t}}' },
+    ],
+  },
+  {
+    id: 402,
+    section: 'Spready, opcje i waluty',
+    title: 'Miary spreadu',
+    subpartRef: 'Teoria · Spread, OAS i opcje wbudowane',
+    formulas: [
+      { label: 'G-spread (względem obligacji skarbowej o tym samym terminie)', tex: 'G = y - y_{skarb}' },
+      { label: 'I-spread (względem stopy swap)', tex: 'I = y - r_{swap}' },
+      { label: 'Z-spread (stały spread nad każdą stopą spot)', tex: 'P = \\sum_{t=1}^{n} \\dfrac{CF_t}{(1 + s_t + Z)^t}' },
+      { label: 'Koszt opcji', tex: '\\text{koszt opcji} = Z - OAS', note: 'Callable: Z > OAS (koszt dodatni). Putable: Z < OAS (koszt ujemny).' },
+      { label: 'Spread duration i DTS', tex: '\\dfrac{\\Delta P}{P} \\approx -D_{spread}\\,\\Delta s, \\qquad DTS = D_{spread}\\cdot s' },
+    ],
+  },
+  {
+    id: 403,
+    section: 'Spready, opcje i waluty',
+    title: 'Obligacje z opcjami wbudowanymi',
+    subpartRef: 'Teoria · Spread, OAS i opcje wbudowane',
+    formulas: [
+      { label: 'Obligacja callable', tex: 'P_{callable} = P_{bez\\,opcji} - V_{call}' },
+      { label: 'Obligacja putable', tex: 'P_{putable} = P_{bez\\,opcji} + V_{put}' },
+      { label: 'Węzeł drzewa przy indukcji wstecz (callable)', tex: 'V = \\min\\!\\left(\\dfrac{\\tfrac12 (V_u + C) + \\tfrac12 (V_d + C)}{1 + r + OAS},\; K_{call}\\right)' },
+    ],
+  },
+  {
+    id: 404,
+    section: 'Spready, opcje i waluty',
+    title: 'Obligacje w walucie obcej i roll-down',
+    subpartRef: 'Teoria · Obligacje w walucie obcej; Roll-down',
+    formulas: [
+      { label: 'Stopa zwrotu w złotych (e – zmiana kursu waluty obligacji)', tex: '1 + r_{PLN} = (1 + r_{lok})(1 + e)' },
+      { label: 'Zwrot w horyzoncie 1 roku przy niezmienionej krzywej', tex: 'r = \\dfrac{P_1 + C - P_0}{P_0}', note: 'P₁ liczone stopami krzywej dla terminu o rok krótszego (efekt roll-down).' },
+    ],
+  },
+];
+
 export const FORMULA_GROUPS: readonly FormulaGroup[] = [
   ...BASIC_GROUPS,
   {
@@ -275,4 +322,5 @@ export const FORMULA_GROUPS: readonly FormulaGroup[] = [
   },
   ...DURATION_GROUPS,
   ...FLOATER_GROUPS,
+  ...SPREAD_GROUPS,
 ];
