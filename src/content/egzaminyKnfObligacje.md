@@ -92,15 +92,15 @@ $$CX=\frac{1}{P\,(1+y)^2}\sum_{t=1}^{7}t(t+1)\frac{CF_t}{(1+y)^t}=\frac{4153{,}8
 
 (Jeśli stosuje się konwencję z $\tfrac12$ we wzorze $\frac{\Delta P}{P}\approx-MD\,\Delta y+\tfrac12 CX(\Delta y)^2$, podaje się też $CX/2=17{,}81$.)
 
-### 5. Stopa zwrotu ABC vs XYZ przy równoległym przesunięciu +100 pb tuż po zakupie (20 pkt)
+### 5. Stopa zwrotu ABC vs XYZ przy równoległym przesunięciu +100 p.b. tuż po zakupie (20 pkt)
 
-**Założenia:** portfele kupione po 100 (przed szokiem); horyzont 2 lata; krzywa YTM rośnie o 1 pp dla wszystkich terminów i tak zostaje; kupon z roku 1 reinwestowany na rok po 1-rocznej stopie z nowej krzywej ($5\%+1\%=6\%$); po 2 latach obligację wyceniamy YTM z nowej krzywej dla **pozostałego** terminu do wykupu.
+**Założenia:** portfele kupione po 100 (przed szokiem); horyzont 2 lata; krzywa YTM rośnie o 1 p.p. dla wszystkich terminów i tak zostaje; kupon z roku 1 reinwestowany na rok po 1-rocznej stopie z nowej krzywej ($5\%+1\%=6\%$); po 2 latach obligację wyceniamy YTM z nowej krzywej dla **pozostałego** terminu do wykupu.
 
 Czas trwania portfeli:
 
 $$D_{ABC}=0{,}463\cdot5{,}62+0{,}537\cdot1{,}95=3{,}65=D_{XYZ}$$
 
-Portfele mają to samo duration (sztanga vs pocisk). Wartość obligacji po 2 latach:
+Portfele mają to samo duration (barbell vs bullet). Wartość obligacji po 2 latach:
 
 $$W_2=C\,(1+r_1)+C+P_2$$
 
@@ -119,9 +119,9 @@ $$W_{ABC}=0{,}463\cdot116{,}48+0{,}537\cdot111{,}33=113{,}714\ \Rightarrow\ r_{A
 
 $$r_{XYZ}=\left(\frac{113{,}39}{100}\right)^{1/2}-1=\boxed{6{,}48\%}$$
 
-ABC wygrywa o ok. 0,15 pp rocznie.
+ABC wygrywa o ok. 0,15 p.p. rocznie.
 
-*Wariant interpretacyjny* (każda obligacja zachowuje swoją YTM + 1 pp, bez „zjazdu po krzywej”): $r_{ABC}=5{,}79\%$, $r_{XYZ}=5{,}64\%$ – wniosek ten sam.
+*Wariant interpretacyjny* (każda obligacja zachowuje swoją YTM + 1 p.p., bez „zjazdu po krzywej”): $r_{ABC}=5{,}79\%$, $r_{XYZ}=5{,}64\%$ – wniosek ten sam.
 
 ### 6. Czynniki różnicujące i upodabniające ABC i XYZ (20 pkt)
 
@@ -132,14 +132,14 @@ ABC wygrywa o ok. 0,15 pp rocznie.
 
 **Różnicujące:**
 
-- **wypukłość:** sztanga (ABC) ma większą wypukłość niż pocisk (XYZ) przy tym samym duration, więc przy dużych równoległych zmianach stóp (w obie strony) ABC zyskuje relatywnie więcej albo traci mniej;
-- **rozkład przepływów i ryzyko reinwestycji:** ABC ma przepływy na krańcach (2-latka zapada po 2 latach, 7-latkę trzeba sprzedać przed terminem), XYZ w środku; ABC jest bardziej narażony na ryzyko ceny sprzedaży 7-latki;
-- **ryzyko zmiany kształtu krzywej:** ABC zależy od krótkiego i długiego końca krzywej, XYZ od jej środka, więc stromienie i spłaszczenie działają na nie inaczej;
+- **wypukłość:** barbell (ABC) ma większą wypukłość niż bullet (XYZ) przy tym samym duration, więc przy dużych równoległych zmianach stóp (w obie strony) ABC zyskuje relatywnie więcej albo traci mniej;
+- **rozkład przepływów i ryzyko reinwestycji:** ABC ma przepływy na krańcach (obligacja 2-letnia zapada po 2 latach, obligację 7-letnią trzeba sprzedać przed terminem), XYZ w środku; ABC jest bardziej narażony na ryzyko ceny sprzedaży obligacji 7-letniej;
+- **ryzyko zmiany kształtu krzywej:** ABC zależy od krótkiego i długiego końca krzywej, XYZ od jej środka, więc wzrost nachylenia i spłaszczenie działają na nie inaczej;
 - **dochód z kuponów i roll-down:** różne kupony (8% i 5,5% vs 6,5%) i różny efekt zjazdu po krzywej.
 
 **Wpływ na stopę zwrotu:** przy równoległym szoku (pkt 5) przewagę daje większa wypukłość ABC; przy zmianie kształtu krzywej (pkt 7) decyduje położenie przepływów na krzywej.
 
-### 7. Wystromienie krzywej tuż przed zbudowaniem portfeli: $y=x+2$ (25 pkt)
+### 7. Wzrost nachylenia krzywej tuż przed zbudowaniem portfeli: $y=x+2$ (25 pkt)
 
 Nowa krzywa: $y(x)=(x+2)\%$, czyli $y_1=3\%,\ y_2=4\%,\ y_4=6\%,\ y_5=7\%,\ y_7=9\%$. Portfele kupujemy **po nowych cenach**, horyzont 2 lata, kupon reinwestujemy po $3\%$.
 
@@ -171,7 +171,7 @@ Duration przy nowej krzywej: $D_{ABC}\approx0{,}463\cdot5{,}58+0{,}537\cdot1{,}9
 
 - XYZ w pkt 5: $6{,}48\%$, w pkt 7: $7{,}66\%$.
 - W pkt 5 szok następuje **po** zakupie (kupno po 100). Wzrost stóp obniża cenę sprzedaży, a jedyną rekompensatą jest wyższa stopa reinwestycji kuponu. Horyzont 2 lata jest krótszy od duration 3,65, więc przeważa strata cenowa.
-- W pkt 7 krzywa zmienia się **przed** zakupem. Inwestor kupuje 4-latkę już przy YTM 6% (cena 101,73), a przez 2 lata obligacja „zjeżdża” po stromej krzywej z 6% do 4% (jako 2-latka), co daje duży zysk kapitałowy (roll-down). Niska stopa reinwestycji (3%) ma tu niewielkie znaczenie.
+- W pkt 7 krzywa zmienia się **przed** zakupem. Inwestor kupuje obligację 4-letnią już przy YTM 6% (cena 101,73), a przez 2 lata obligacja „zjeżdża” po stromej krzywej z 6% do 4% (jako obligacja 2-letnia), co daje duży zysk kapitałowy (roll-down). Niska stopa reinwestycji (3%) ma tu niewielkie znaczenie.
 - Wniosek: o stopie zwrotu decyduje nie tylko poziom stóp, ale też moment zmiany względem zakupu i **kształt** krzywej. Stroma krzywa, która nie zmienia się w okresie inwestycji, daje premię z roll-down. Portfel z większą wypukłością i ekspozycją na długi koniec krzywej (ABC) wypadł lepiej od XYZ w obu scenariuszach.
 
 ## C. Instrukcja rozwiązania krok po kroku (wzory)
@@ -241,11 +241,11 @@ $$D=\frac{1}{P}\sum_{t=1}^{n}t\cdot\frac{CF_t}{(1+y)^t} \tag{7}$$
 
 **Krok 2.** Policz tabelkę: $t$, $CF_t$, $PV_t=CF_t/1{,}08^t$, $t\cdot PV_t$ (patrz część B). $\sum t\cdot PV_t=562{,}29$, $P=100$ → $D=5{,}62$.
 
-**Krok 3.** Zmodyfikowane duration (procentowa zmiana ceny przy zmianie YTM o 1 pp):
+**Krok 3.** Zmodyfikowane duration (procentowa zmiana ceny przy zmianie YTM o 1 p.p.):
 
 $$MD=\frac{D}{1+y}=\frac{5{,}6229}{1{,}08}=5{,}21 \tag{8}$$
 
-Interpretacja: wzrost YTM o 1 pp obniża cenę o ok. 5,21%:
+Interpretacja: wzrost YTM o 1 p.p. obniża cenę o ok. 5,21%:
 
 $$\frac{\Delta P}{P}\approx-MD\cdot\Delta y \tag{9}$$
 
@@ -259,15 +259,15 @@ Wypukłość poprawia przybliżenie (9):
 
 $$\frac{\Delta P}{P}\approx-MD\cdot\Delta y+\tfrac12\,CX\,(\Delta y)^2 \tag{11}$$
 
-### Pytanie 5 – stopa zwrotu portfeli przy równoległym przesunięciu +100 pb
+### Pytanie 5 – stopa zwrotu portfeli przy równoległym przesunięciu +100 p.b.
 
-**Krok 1. Ustal scenariusz:** kupujesz po 100; zaraz potem cała krzywa YTM rośnie o 1 pp i tak zostaje; trzymasz 2 lata.
+**Krok 1. Ustal scenariusz:** kupujesz po 100; zaraz potem cała krzywa YTM rośnie o 1 p.p. i tak zostaje; trzymasz 2 lata.
 
 **Krok 2. Wartość pojedynczej obligacji po 2 latach** = kupon z roku 1 reinwestowany przez rok + kupon z roku 2 + cena sprzedaży:
 
 $$W_2=C(1+r_1)+C+P_2 \tag{12}$$
 
-gdzie $r_1$ = 1-roczna stopa z nowej krzywej (6%), a $P_2$ = cena wg wzoru (1) dla **pozostałego** terminu, przy YTM z nowej krzywej dla tego terminu (np. 7-latka po 2 latach to 5-latka → YTM $7\%+1\%=8\%$). Gdy obligacja wygasa po 2 latach: $P_2=N$ (i nie ma reinwestycji drugiego kuponu).
+gdzie $r_1$ = 1-roczna stopa z nowej krzywej (6%), a $P_2$ = cena wg wzoru (1) dla **pozostałego** terminu, przy YTM z nowej krzywej dla tego terminu (np. obligacja 7-letnia po 2 latach to obligacja 5-letnia → YTM $7\%+1\%=8\%$). Gdy obligacja wygasa po 2 latach: $P_2=N$ (i nie ma reinwestycji drugiego kuponu).
 
 **Krok 3. Wartość portfela** – wagi wartościowe $w_i$ (46,3% i 53,7%):
 
@@ -281,17 +281,17 @@ Wyniki: ABC 6,64%, XYZ 6,48%.
 
 **Krok 5. Sprawdź duration portfela** (dlaczego portfele są porównywalne):
 
-$$D_{\text{portf}}=\sum_i w_i D_i=0{,}463\cdot5{,}62+0{,}537\cdot1{,}95=3{,}65=D_{4\text{-latki}} \tag{15}$$
+$$D_{\text{portf}}=\sum_i w_i D_i=0{,}463\cdot5{,}62+0{,}537\cdot1{,}95=3{,}65=D_{4\text{ l.}} \tag{15}$$
 
 ### Pytanie 6 – co różni i co łączy portfele
 
-Pytanie opisowe. Schemat odpowiedzi: (a) wspólne – to samo duration (15), ta sama wartość i horyzont; (b) różne – wypukłość (wzór 10: sztanga ma większą), rozkład przepływów w czasie, ryzyko reinwestycji, wrażliwość na zmianę **kształtu** krzywej; (c) wpływ na stopę zwrotu – przy równoległym szoku wygrywa wyższa wypukłość (wzór 11).
+Pytanie opisowe. Schemat odpowiedzi: (a) wspólne – to samo duration (15), ta sama wartość i horyzont; (b) różne – wypukłość (wzór 10: barbell ma większą), rozkład przepływów w czasie, ryzyko reinwestycji, wrażliwość na zmianę **kształtu** krzywej; (c) wpływ na stopę zwrotu – przy równoległym szoku wygrywa wyższa wypukłość (wzór 11).
 
-### Pytanie 7 – wystromienie krzywej przed zakupem ($y=x+2$)
+### Pytanie 7 – wzrost nachylenia krzywej przed zakupem ($y=x+2$)
 
 **Krok 1.** Nowa krzywa: $y(x)=(x+2)\%$, czyli 1 r. 3%, 2 l. 4%, 4 l. 6%, 5 l. 7%, 7 l. 9%.
 
-**Krok 2.** Ceny zakupu liczysz wzorem (1) z nowymi YTM (już nie 100!): 7-latka 94,97; 2-latka 102,83; 4-latka 101,73.
+**Krok 2.** Ceny zakupu liczysz wzorem (1) z nowymi YTM (już nie 100!): obligacja 7-letnia 94,97; obligacja 2-letnia 102,83; obligacja 4-letnia 101,73.
 
 **Krok 3.** Wartości po 2 latach – wzór (12) z $r_1=3\%$ i YTM z nowej krzywej dla pozostałego terminu.
 
@@ -399,7 +399,7 @@ Zrealizowana stopa zwrotu (nominalna, kapitalizacja półroczna) dla różnych h
 |---|---|---|---|---|---|---|---|---|---|---|
 | $r_H$ | 20,21% | 12,99% | 10,63% | 9,46% | 8,77% | 8,30% | **8,00%** | 7,97% | 7,72% | 7,38% |
 
-**Odpowiedź:** optymalny horyzont wynosi ok. **6,9 roku**. Jest bliski duration obligacji: 6,77 roku liczone na dziś albo $1+6{,}32=7{,}32$ roku, jeśli duration liczyć w chwili zmiany stóp. Różnica wynika z dużej zmiany stóp (200 pb) i wypukłości, bo reguła „horyzont = duration” jest dokładna tylko dla małych zmian. Przy krótszym horyzoncie inwestor zarabia więcej niż 8% (zysk kapitałowy), przy dłuższym mniej (niższa reinwestycja).
+**Odpowiedź:** optymalny horyzont wynosi ok. **6,9 roku**. Jest bliski duration obligacji: 6,77 roku liczone na dziś albo $1+6{,}32=7{,}32$ roku, jeśli duration liczyć w chwili zmiany stóp. Różnica wynika z dużej zmiany stóp (200 p.b.) i wypukłości, bo reguła „horyzont = duration” jest dokładna tylko dla małych zmian. Przy krótszym horyzoncie inwestor zarabia więcej niż 8% (zysk kapitałowy), przy dłuższym mniej (niższa reinwestycja).
 
 ## C. Instrukcja rozwiązania krok po kroku (wzory)
 
@@ -479,7 +479,7 @@ $$W_1\,(1{,}04)^{2(H-1)}=W_1^{*}\,(1{,}03)^{2(H-1)} \tag{9}$$
 
 $$H^{*}=1+\frac{\ln\left(W_1^{*}/W_1\right)}{2\ln\left(1{,}04/1{,}03\right)}=1+\frac{\ln(1{,}12085)}{2\cdot0{,}009662}=6{,}90\ \text{roku} \tag{10}$$
 
-**Krok 4. Porównanie z teorią:** dla małych zmian stóp $H^{*}\approx D$ (6,77). Różnica wynika z dużej zmiany (200 pb) i momentu zmiany (po roku). Dla $H<H^{*}$ stopa zwrotu > 8%, dla $H>H^{*}$ < 8% (tabela w rozwiązaniu).
+**Krok 4. Porównanie z teorią:** dla małych zmian stóp $H^{*}\approx D$ (6,77). Różnica wynika z dużej zmiany (200 p.b.) i momentu zmiany (po roku). Dla $H<H^{*}$ stopa zwrotu > 8%, dla $H>H^{*}$ < 8% (tabela w rozwiązaniu).
 
 
 # 3. Egzamin II etap, maj 2011 – Zadanie 4
@@ -578,9 +578,9 @@ Porównanie wszystkich par:
 
 | Kombinacja | Udziały (wartościowo) | Liczba sztuk | $C_A$ | Redington |
 |---|---|---|---|---|
-| **bon + 5-latka** | 75,69% / 24,31% | **4050,3 + 1265,7** | 6,053 > 4,085 | ✔ |
-| bon + 2-latka | 9,70% / 90,30% | 518,9 + 4611,7 | 3,580 < 4,085 | ✘ |
-| 2-latka + 5-latka | 103,57% / −3,57% | 5289,4 + (−186,0), krótka sprzedaż 5-latki | 3,216 < 4,085 | ✘ |
+| **bon + obligacja 5-letnia** | 75,69% / 24,31% | **4050,3 + 1265,7** | 6,053 > 4,085 | ✔ |
+| bon + obligacja 2-letnia | 9,70% / 90,30% | 518,9 + 4611,7 | 3,580 < 4,085 | ✘ |
+| obligacja 2-letnia + obligacja 5-letnia | 103,57% / −3,57% | 5289,4 + (−186,0), krótka sprzedaż obligacji 5-letniej | 3,216 < 4,085 | ✘ |
 
 **Odpowiedź 1.1:** portfel z ok. **4050 bonów rocznych** (387,2 tys. PLN) i ok. **1266 obligacji 5-letnich** (124,3 tys. PLN). Ma taką samą wartość bieżącą i duration jak zobowiązania oraz większą wypukłość, więc chroni przed równoległymi przesunięciami krzywej.
 
@@ -588,7 +588,7 @@ Test (Python): po przesunięciu całej krzywej o $\Delta$ nadwyżka aktywów nad
 
 $$S(\Delta)=\sum_a n_a\sum_t CF_{a,t}\,e^{-(z_t+\Delta)t}-\sum_t L_t\,e^{-(z_t+\Delta)t}$$
 
-wynosi +51,8 PLN ($\Delta=-1$ pp), +49,0 PLN ($+1$ pp), +213,1 PLN ($-2$ pp), +190,4 PLN ($+2$ pp), czyli zawsze $\ge0$. Dla pary 2-latka + 5-latka nadwyżka jest ujemna (od −22 do −93 PLN).
+wynosi +51,8 PLN ($\Delta=-1$ p.p.), +49,0 PLN ($+1$ p.p.), +213,1 PLN ($-2$ p.p.), +190,4 PLN ($+2$ p.p.), czyli zawsze $\ge0$. Dla pary obligacja 2-letnia + obligacja 5-letnia nadwyżka jest ujemna (od −22 do −93 PLN).
 
 ### 1.2 Kompozycje portfela a wypukłość (40 pkt)
 
@@ -596,7 +596,7 @@ Warunki na PV i duration to 2 równania, a instrumenty są 3, więc istnieje **r
 
 $$w_5=\frac{D_L-w_1\cdot1-(1-w_1)D_2}{D_5-D_2},\qquad w_2=1-w_1-w_5,\qquad C_A=w_1C_1+w_2C_2+w_5C_5$$
 
-| udział bonu $w_1$ | udział 2-latki | udział 5-latki | $C_A$ |
+| udział bonu $w_1$ | udział obligacji 2-letniej | udział obligacji 5-letniej | $C_A$ |
 |---|---|---|---|
 | 0% | 103,6% | −3,6% | 3,22 |
 | 10% | 89,9% | 0,1% | 3,59 |
@@ -605,9 +605,9 @@ $$w_5=\frac{D_L-w_1\cdot1-(1-w_1)D_2}{D_5-D_2},\qquad w_2=1-w_1-w_5,\qquad C_A=w
 | 30% | 62,5% | 7,5% | 4,34 |
 | 75,7% | 0% | 24,3% | 6,05 |
 
-- **Wypukłość aktywów rośnie, gdy przepływy są bardziej rozproszone wokół duration** (strategia sztangi: bon + długa obligacja). Portfel skupiony (pocisk, głównie 2-latka) ma wypukłość mniejszą niż zobowiązania, więc przy dużych zmianach stóp powstanie niedobór.
+- **Wypukłość aktywów rośnie, gdy przepływy są bardziej rozproszone wokół duration** (strategia barbell: bon + długa obligacja). Portfel skupiony (bullet, głównie obligacja 2-letnia) ma wypukłość mniejszą niż zobowiązania, więc przy dużych zmianach stóp powstanie niedobór.
 - Warunek Redingtona $C_A\ge C_L$ jest spełniony, gdy udział bonu wynosi co najmniej ok. 23%. Im większa wypukłość, tym większa nadwyżka przy równoległych szokach.
-- **Ale:** bardzo duża wypukłość (sztanga) oznacza większe narażenie na **nierównoległe** zmiany krzywej (np. wzrost stóp krótkich przy spadku długich) oraz większe ryzyko reinwestycji i sprzedaży długiej obligacji przed terminem. Immunizację trzeba okresowo rebalansować, bo duration aktywów i zobowiązań zmienia się w czasie w różnym tempie.
+- **Ale:** bardzo duża wypukłość (barbell) oznacza większe narażenie na **nierównoległe** zmiany krzywej (np. wzrost stóp krótkich przy spadku długich) oraz większe ryzyko reinwestycji i sprzedaży długiej obligacji przed terminem. Immunizację trzeba okresowo rebalansować, bo duration aktywów i zobowiązań zmienia się w czasie w różnym tempie.
 - Alternatywa to **dopasowanie przepływów (cash-flow matching)**, ale w tym zadaniu nie da się go zrobić dokładnie (brak instrumentu 3-letniego), dlatego stosujemy immunizację.
 
 ## C. Instrukcja rozwiązania krok po kroku (wzory)
@@ -646,7 +646,7 @@ $$D_L=\frac{1}{PV_L}\sum_{t}t\cdot L_t\,DF_t=1{,}860 \tag{3}$$
 $$C_L=\frac{1}{PV_L}\sum_{t}t^2\cdot L_t\,DF_t=4{,}085 \tag{4}$$
 
 **Krok 4. To samo dla każdego instrumentu** (nominał 100): cena wg wzoru (2) dla jego przepływów, duration wg (3), wypukłość wg (4).
-Wyniki: bon $P=95{,}600,\ D=1$; 2-latka $P=100{,}169,\ D=1{,}952$; 5-latka $P=98{,}244,\ D=4{,}538$.
+Wyniki: bon $P=95{,}600,\ D=1$; obligacja 2-letnia $P=100{,}169,\ D=1{,}952$; obligacja 5-letnia $P=98{,}244,\ D=4{,}538$.
 
 **Krok 5. Warunki immunizacji (Redingtona):**
 
@@ -662,21 +662,21 @@ Z (6) i (8):
 
 $$w=\frac{D_L-D_b}{D_a-D_b} \tag{9}$$
 
-Dla pary bon + 5-latka: $w_{bon}=\dfrac{1{,}860-4{,}538}{1-4{,}538}=0{,}7569$.
+Dla pary bon + obligacja 5-letnia: $w_{bon}=\dfrac{1{,}860-4{,}538}{1-4{,}538}=0{,}7569$.
 
 **Krok 7. Kwoty i liczba sztuk** (z warunku 5):
 
 $$V_a=w\cdot PV_L,\qquad n_a=\frac{V_a}{P_a} \tag{10}$$
 
-Bon: $V=387\,211{,}73$, $n=4050{,}3$; 5-latka: $V=124\,346{,}74$, $n=1265{,}7$.
+Bon: $V=387\,211{,}73$, $n=4050{,}3$; obligacja 5-letnia: $V=124\,346{,}74$, $n=1265{,}7$.
 
 **Krok 8. Sprawdzenie warunku (7):**
 
 $$C_A=w\,C_a+(1-w)\,C_b=0{,}7569\cdot1+0{,}2431\cdot21{,}788=6{,}05>4{,}085\ \checkmark \tag{11}$$
 
-**Krok 9. Sprawdź inne pary** tym samym wzorem (9): bon + 2-latka i 2-latka + 5-latka nie spełniają (7) (a druga wymaga krótkiej sprzedaży) → odrzucamy.
+**Krok 9. Sprawdź inne pary** tym samym wzorem (9): bon + obligacja 2-letnia i obligacja 2-letnia + obligacja 5-letnia nie spełniają (7) (a druga wymaga krótkiej sprzedaży) → odrzucamy.
 
-**Krok 10. Test numeryczny:** przesuń wszystkie $z_t$ o $\Delta$ (np. ±1 pp) i policz nadwyżkę:
+**Krok 10. Test numeryczny:** przesuń wszystkie $z_t$ o $\Delta$ (np. ±1 p.p.) i policz nadwyżkę:
 
 $$S(\Delta)=\sum_{a}n_a\sum_t CF_{a,t}\,e^{-(z_t+\Delta)t}-\sum_t L_t\,e^{-(z_t+\Delta)t}\ \ge 0 \tag{12}$$
 
@@ -692,7 +692,7 @@ $$C_A=w_1C_1+w_2C_2+w_5C_5 \tag{14}$$
 
 **Krok 3.** Znajdź, kiedy $C_A\ge C_L$: wychodzi $w_1\ge$ ok. 23%.
 
-**Krok 4. Wnioski (opisowe):** im bardziej rozproszone przepływy (sztanga: bon + 5-latka), tym większa wypukłość i nadwyżka przy równoległych zmianach stóp; ale większe ryzyko nierównoległych zmian krzywej i konieczność rebalansowania. Portfel skupiony wokół 2 lat („pocisk”) ma $C_A<C_L$ → niedobór przy dużych zmianach stóp.
+**Krok 4. Wnioski (opisowe):** im bardziej rozproszone przepływy (barbell: bon + obligacja 5-letnia), tym większa wypukłość i nadwyżka przy równoległych zmianach stóp; ale większe ryzyko nierównoległych zmian krzywej i konieczność rebalansowania. Portfel skupiony wokół 2 lat (bullet) ma $C_A<C_L$ → niedobór przy dużych zmianach stóp.
 
 
 # 4. Egzamin II etap, 18 grudnia 2011 – Zadanie 4
@@ -771,7 +771,7 @@ $$95{,}94=\frac{105}{1+y}\ \Rightarrow\ y=\frac{105}{95{,}94}-1=\boxed{9{,}44\%}
 
 ### 1.2 Kurs EUR/USD za rok zrównujący stopy zwrotu (40 pkt)
 
-Inwestor z Eurostrefy liczy stopy zwrotu w EUR. Kurs EUR/USD $S_0=1{,}34$ USD za 1 EUR.
+Inwestor ze strefy euro liczy stopy zwrotu w EUR. Kurs EUR/USD $S_0=1{,}34$ USD za 1 EUR.
 
 **Y (w EUR)** – cena za rok przy stopie EUR 3%:
 
@@ -789,16 +789,16 @@ Warunek $R_U^{EUR}=R_Y$:
 
 $$S_1=S_0\cdot\frac{1+R_U^{USD}}{1+R_Y}=1{,}34\cdot\frac{1{,}07923}{1{,}05946}\ \Rightarrow\ \boxed{S_1=1{,}3650\ \text{USD/EUR}}$$
 
-Interpretacja: przewaga dochodowa obligacji USD (ok. 1,98 pp) zniknie, jeśli euro umocni się o ok. 1,87%, do 1,365 USD za EUR. Przy wyższym kursie lepsza jest Y, przy niższym U.
+Interpretacja: przewaga dochodowa obligacji USD (ok. 1,98 p.p.) zniknie, jeśli euro umocni się o ok. 1,87%, do 1,365 USD za EUR. Przy wyższym kursie lepsza jest Y, przy niższym U.
 
 ### 1.3 Wartość wbudowanej opcji put i wpływ zmienności (35 pkt)
 
-- Spread zwykły Y nad bonami: **95 pb**. Obejmuje ryzyko kredytowe **i** wartość opcji.
-- OAS: **145 pb**. To sama premia za ryzyko kredytowe, po „usunięciu” opcji.
+- Spread zwykły Y nad bonami: **95 p.b.** Obejmuje ryzyko kredytowe **i** wartość opcji.
+- OAS: **145 p.b.** To premia za ryzyko kredytowe (i płynności) po „usunięciu” opcji.
 
 $$\text{spread}=OAS+\text{koszt opcji}\ \Rightarrow\ \text{koszt opcji}=95-145=-50\ \text{pb}$$
 
-Ujemny koszt opcji oznacza, że opcja jest **korzystna dla posiadacza** obligacji (put: inwestor może odsprzedać obligację emitentowi po 100). **Wartość wbudowanej opcji put wynosi 50 pb p.a.** Inwestor płaci za nią, akceptując rentowność o 50 pb niższą, niż wynikałoby z samego ryzyka kredytowego. W założeniach pkt 1.3 rentowność Y to $3\%+0{,}95\%=3{,}95\%$, a obligacja bez opcji o tym samym ryzyku kredytowym musiałaby dawać $3\%+1{,}45\%=4{,}45\%$.
+Ujemny koszt opcji oznacza, że opcja jest **korzystna dla posiadacza** obligacji (put: inwestor może odsprzedać obligację emitentowi po 100). **Wartość wbudowanej opcji put wynosi 50 p.b. p.a.** Inwestor płaci za nią, akceptując rentowność o 50 p.b. niższą, niż wynikałoby z samego ryzyka kredytowego. W założeniach pkt 1.3 rentowność Y to $3\%+0{,}95\%=3{,}95\%$, a obligacja bez opcji o tym samym ryzyku kredytowym musiałaby dawać $3\%+1{,}45\%=4{,}45\%$.
 
 Orientacyjnie w cenie:
 
@@ -879,7 +879,7 @@ $$S_1=S_0\cdot\frac{1+R_U^{USD}}{1+R_Y}=1{,}34\cdot\frac{1{,}07923}{1{,}05946}=1
 
 $$\text{spread}=OAS+\text{koszt opcji}\Rightarrow\text{koszt opcji}=95-145=-50\ \text{pb} \tag{11}$$
 
-**Krok 2. Interpretacja znaku:** ujemny koszt = opcja należy do **inwestora** (put) → jej wartość dla posiadacza = **+50 pb p.a.**
+**Krok 2. Interpretacja znaku:** ujemny koszt = opcja należy do **inwestora** (put) → jej wartość dla posiadacza = **+50 p.b. p.a.**
 
 **Krok 3. Przeliczenie orientacyjne na cenę** (wzór z duration):
 

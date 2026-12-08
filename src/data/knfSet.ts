@@ -35,7 +35,7 @@ export const KNF_EXERCISES: readonly PracticeExercise[] = [
     id: 'knf2017-4',
     check: { label: 'udział obligacji 4-letniej w portfelu (%)', value: 73.44, tol: 0.02 },
     section: 'Immunizacja (II etap)',
-    title: 'KNF 2017 · Immunizacja zobowiązania portfelem bon + obligacja',
+    title: 'KNF 2017 · Immunizacja zobowiązania portfelem z bonu i obligacji',
     statement:
       'Streszczenie: na rynku są tylko 4-letnia obligacja skarbowa (nominał 100 zł, kupon 5% rocznie) i 1-roczny bon skarbowy (nominał 100 zł), krzywa płaska 5%. a) Wyznacz cenę, duration Macaulaya i wypukłość obu instrumentów. b) Zbuduj portfel, którego wartość za 3 lata wyniesie 150 000 zł niezależnie od zmiany stóp. c) Podaj PV i BPV portfela. d) Jaki portfel o tej samej PV ma najmniejszą wrażliwość na stopy?',
     source: { label: 'II etap, 21.05.2017, zadanie 4 (s. 6)', url: KNF_2017_II },
@@ -71,7 +71,7 @@ export const KNF_EXERCISES: readonly PracticeExercise[] = [
         text: 'Kontrola: wypukłość portfela $0{,}7344 \\cdot 16{,}474 + 0{,}2656 \\cdot 1{,}814 = 12{,}58$ jest większa niż wypukłość zobowiązania $3 \\cdot 4 / 1{,}05^2 = 10{,}88$. Dlatego po natychmiastowym szoku ±100 p.b. wartość portfela za 3 lata wynosi ok. 150 013 zł, a przy ±200 p.b. ok. 150 050 zł, czyli zawsze co najmniej 150 000 zł.',
       },
       {
-        text: 'To konstrukcja typu barbell: krótki (1 rok) i długi (4 lata) instrument wokół horyzontu 3 lat. Bulletem byłby 3-letni zerokupon, ale tu go nie ma.',
+        text: 'To konstrukcja typu barbell: krótki (1 rok) i długi (4 lata) instrument wokół horyzontu 3 lat. Bulletem byłaby 3-letnia obligacja zerokuponowa, ale takiej obligacji tu nie ma.',
       },
     ],
     result:
@@ -81,9 +81,9 @@ export const KNF_EXERCISES: readonly PracticeExercise[] = [
     id: 'knfI2024-74',
     check: { label: 'udział obligacji 15-letnich (ułamek, 3 miejsca po przecinku)', value: 0.181, tol: 0.001 },
     section: 'Immunizacja (I etap, pytania testowe)',
-    title: 'KNF 2024 · Renta odroczona immunizowana zerokuponami 5- i 15-letnimi',
+    title: 'KNF 2024 · Renta odroczona immunizowana obligacjami zerokuponowymi 5- i 15-letnimi',
     statement:
-      'Streszczenie: instytucja ma wypłacić 200 000 zł rocznie przez 5 lat, pierwsza płatność za 5 lat (t = 5, …, 9). Zobowiązanie immunizuje portfelem zerokuponów 5- i 15-letnich, stopa 10% dla wszystkich. Jaki jest udział obligacji 15-letnich w wartości portfela? Warianty: 0,181 / 0,253 / 0,486 / 0,819.',
+      'Streszczenie: instytucja ma wypłacić 200 000 zł rocznie przez 5 lat, pierwsza płatność za 5 lat (t = 5, …, 9). Zobowiązanie immunizuje portfelem obligacji zerokuponowych 5- i 15-letnich, stopa 10% dla wszystkich. Jaki jest udział obligacji 15-letnich w wartości portfela? Warianty: 0,181 / 0,253 / 0,486 / 0,819.',
     source: { label: 'I etap, 17.03.2024, pytanie 74', url: KNF_I_2024 },
     steps: [
       {
@@ -95,20 +95,20 @@ export const KNF_EXERCISES: readonly PracticeExercise[] = [
         tex: 'D_L = \\dfrac{\\sum_{t=5}^{9} t \\cdot 1{,}1^{-t}}{\\sum_{t=5}^{9} 1{,}1^{-t}} = \\dfrac{17{,}6325}{2{,}5892} = 6{,}8101',
       },
       {
-        text: 'Warunek D portfela = D zobowiązania, zerokupony mają D równe terminowi:',
+        text: 'Warunek D portfela = D zobowiązania, obligacje zerokuponowe mają D równe terminowi:',
         tex: 'w_{15} = \\dfrac{6{,}8101 - 5}{15 - 5} = 0{,}181',
       },
       {
-        text: 'To barbell: krótki i długi zerokupon wokół duration zobowiązania. Wariant 0,819 to udział obligacji 5-letnich.',
+        text: 'To barbell: krótka i długa obligacja zerokuponowa wokół duration zobowiązania. Wariant 0,819 to udział obligacji 5-letnich.',
       },
     ],
-    result: 'Odpowiedź A: 0,181 (18,1% w 15-latkach, 81,9% w 5-latkach)',
+    result: 'Odpowiedź A: 0,181 (18,1% w obligacjach 15-letnich, 81,9% w obligacjach 5-letnich)',
   },
   {
     id: 'knfI2023-50',
     check: { label: 'udział obligacji A (%)', value: 57.39, tol: 0.1 },
     section: 'Immunizacja (I etap, pytania testowe)',
-    title: 'KNF 2023 · Wydatek za 2 lata: obligacja 3-letnia + zerokupon roczny',
+    title: 'KNF 2023 · Wydatek za 2 lata: obligacja 3-letnia + roczna obligacja zerokuponowa',
     statement:
       'Streszczenie: spółka za 2 lata potrzebuje 1 000 000 zł. Dostępne są obligacja A (3 lata, kupon 10% rocznie) i roczna obligacja zerokuponowa B, obie o nominale 1000 zł, rentowność 8%. Jakie udziały A i B immunizują wydatek? Warianty: 70,73/29,27 · 57,47/42,53 · 19,85/80,15 · 42,53/57,47 (%).',
     source: { label: 'I etap, 16.04.2023, pytanie 50', url: KNF_I_2023 },
@@ -118,7 +118,7 @@ export const KNF_EXERCISES: readonly PracticeExercise[] = [
         tex: 'P_A = 92{,}59 + 85{,}73 + 873{,}22 = 1051{,}54, \\qquad D_A = \\dfrac{1 \\cdot 92{,}59 + 2 \\cdot 85{,}73 + 3 \\cdot 873{,}22}{1051{,}54} = 2{,}742',
       },
       {
-        text: 'Zerokupon roczny ma D_B = 1. Warunek D portfela = 2:',
+        text: 'Roczna obligacja zerokuponowa ma D_B = 1. Warunek D portfela = 2:',
         tex: 'w_A \\cdot 2{,}742 + (1 - w_A) \\cdot 1 = 2 \\;\\Rightarrow\\; w_A = \\dfrac{1}{1{,}742} = 57{,}4\\%, \\qquad w_B = 42{,}6\\%',
       },
       {
@@ -131,9 +131,9 @@ export const KNF_EXERCISES: readonly PracticeExercise[] = [
     id: 'knfI2016-72',
     check: { label: 'udział obligacji 5-letnich (ułamek, 4 miejsca po przecinku)', value: 0.7516, tol: 0.0005 },
     section: 'Immunizacja (I etap, pytania testowe)',
-    title: 'KNF 2016 i 2019 · Świadczenie przez 10 lat, zerokupony 5- i 20-letnie',
+    title: 'KNF 2016 i 2019 · Świadczenie przez 10 lat, obligacje zerokuponowe 5- i 20-letnie',
     statement:
-      'Streszczenie: fundusz emerytalny wypłaca 10 000 zł rocznie przez 10 lat, pierwsza płatność za 5 lat (t = 5, …, 14). Immunizuje to portfelem zerokuponów 5- i 20-letnich, YTM 10% dla wszystkich. W 2016 pytano o udział obligacji 5-letnich (warianty 0,2472 / 0,6945 / 0,7258 / 0,7516), w 2019 o udział 20-letnich (0,1941 / 0,2484 / 0,3150 / 0,7516).',
+      'Streszczenie: fundusz emerytalny wypłaca 10 000 zł rocznie przez 10 lat, pierwsza płatność za 5 lat (t = 5, …, 14). Immunizuje to portfelem obligacji zerokuponowych 5- i 20-letnich, YTM 10% dla wszystkich. W 2016 pytano o udział obligacji 5-letnich (warianty 0,2472 / 0,6945 / 0,7258 / 0,7516), w 2019 o udział 20-letnich (0,1941 / 0,2484 / 0,3150 / 0,7516).',
     source: { label: 'I etap, 23.10.2016, pyt. 72 (to samo zadanie: I etap 24.03.2019, pyt. 8)', url: KNF_I_2016 },
     steps: [
       {
@@ -144,7 +144,7 @@ export const KNF_EXERCISES: readonly PracticeExercise[] = [
         tex: 'w_{20} = \\dfrac{8{,}7255 - 5}{20 - 5} = 0{,}2484, \\qquad w_5 = 1 - 0{,}2484 = 0{,}7516',
       },
       {
-        text: 'W 2019 KNF dał jako wariant D liczbę 0,7516, czyli udział 5-latek. To typowa pułapka: pytanie dotyczy 20-latek.',
+        text: 'W 2019 r. KNF podała jako wariant D liczbę 0,7516, czyli udział obligacji 5-letnich. To typowa pułapka: pytanie dotyczy obligacji 20-letnich.',
       },
     ],
     result: '2016: odpowiedź D (w₅ = 0,7516); 2019: odpowiedź B (w₂₀ = 0,2484)',
@@ -153,9 +153,9 @@ export const KNF_EXERCISES: readonly PracticeExercise[] = [
     id: 'knfI2012-94',
     check: { label: 'kwota w obligacjach 5-letnich (zł)', value: 22767, tol: 2 },
     section: 'Immunizacja (I etap, pytania testowe)',
-    title: 'KNF 2012 · Kwota w zerokuponach 5-letnich',
+    title: 'KNF 2012 · Kwota w obligacjach zerokuponowych 5-letnich',
     statement:
-      'Streszczenie: fundusz wypłaca 10 000 zł rocznie przez 5 lat, pierwsza płatność za 5 lat. Immunizuje to zerokuponami 5- i 20-letnimi, YTM 10%. Ile złotych należy zainwestować w obligacje 5-letnie? Warianty: 21 592 / 22 766 / 24 715 / 33 331 zł.',
+      'Streszczenie: fundusz wypłaca 10 000 zł rocznie przez 5 lat, pierwsza płatność za 5 lat. Immunizuje to obligacjami zerokuponowymi 5- i 20-letnimi, YTM 10%. Ile złotych należy zainwestować w obligacje 5-letnie? Warianty: 21 592 / 22 766 / 24 715 / 33 331 zł.',
     source: { label: 'I etap, 25.03.2012, pytanie 94', url: KNF_I_2012_03 },
     steps: [
       {
@@ -175,11 +175,11 @@ export const KNF_EXERCISES: readonly PracticeExercise[] = [
   },
   {
     id: 'knfI2012-76',
-    check: { label: 'udział zerokuponów 5-letnich (%)', value: 27, tol: 0.5 },
+    check: { label: 'udział obligacji zerokuponowych 5-letnich (%)', value: 27, tol: 0.5 },
     section: 'Immunizacja (I etap, pytania testowe)',
-    title: 'KNF 2012 · Duration 8,65 z zerokuponów 5- i 10-letnich',
+    title: 'KNF 2012 · Duration 8,65 z obligacji zerokuponowych 5- i 10-letnich',
     statement:
-      'Streszczenie: portfel dłużny ma duration 8,65 roku. Zarządzający chce go zabezpieczyć środkami z emisji zerokuponów 5- i 10-letnich. W jakiej proporcji? Warianty (5-letnie/10-letnie): 13/87 · 27/73 · 35/65 · 47/53 (%).',
+      'Streszczenie: portfel dłużny ma duration 8,65 roku. Zarządzający chce go zabezpieczyć środkami z emisji obligacji zerokuponowych 5- i 10-letnich. W jakiej proporcji? Warianty (5-letnie/10-letnie): 13/87 · 27/73 · 35/65 · 47/53 (%).',
     source: { label: 'I etap, 25.03.2012, pytanie 76', url: KNF_I_2012_03 },
     steps: [
       { tex: 'w_5 \\cdot 5 + (1 - w_5) \\cdot 10 = 8{,}65 \\;\\Rightarrow\\; w_5 = \\dfrac{10 - 8{,}65}{10 - 5} = 27\\%' },
@@ -251,9 +251,9 @@ export const KNF_EXERCISES: readonly PracticeExercise[] = [
     id: 'knf2026-100',
     check: { label: 'roczna stopa zwrotu (%, 3 miejsca po przecinku)', value: -0.975, tol: 0.002 },
     section: 'Duration i stopa zwrotu w horyzoncie (I etap)',
-    title: 'KNF 2026 · Stopa zwrotu z zerokuponu sprzedanego przed wykupem',
+    title: 'KNF 2026 · Stopa zwrotu z obligacji zerokuponowej sprzedanej przed wykupem',
     statement:
-      'Streszczenie: inwestor kupuje 10-letnią obligację zerokuponową przy YTM −0,15% i sprzedaje ją po 6 latach, gdy 4-letnie zerokupony mają YTM 1,1%. Ile wynosi roczna stopa zwrotu? Warianty: 0,975% / −0,975% / −1,225% / −1,175%.',
+      'Streszczenie: inwestor kupuje 10-letnią obligację zerokuponową przy YTM −0,15% i sprzedaje ją po 6 latach, gdy 4-letnie obligacje zerokuponowe mają YTM 1,1%. Ile wynosi roczna stopa zwrotu? Warianty: 0,975% / −0,975% / −1,225% / −1,175%.',
     source: { label: 'I etap, 29.03.2026, pytanie 100', url: KNF_2026_I },
     steps: [
       {

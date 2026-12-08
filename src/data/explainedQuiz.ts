@@ -86,7 +86,7 @@ export const EXPLAINED_QUIZ: readonly ExplainedQuestion[] = [
         text: 'Duration aktywów równe duration zobowiązań: $D_A = D_L$.',
         correct: true,
         explanation:
-          'Wtedy pierwszego rzędu zmiany wartości aktywów i zobowiązań przy równoległym przesunięciu się znoszą.',
+          'Wtedy przy równoległym przesunięciu zmiany pierwszego rzędu wartości aktywów i zobowiązań się znoszą.',
       },
     ],
   },
@@ -110,9 +110,9 @@ export const EXPLAINED_QUIZ: readonly ExplainedQuestion[] = [
           'Z-spread to stała $\\delta$, przy której $P_0 = \\sum_t CF_t/(1+s_t+\\delta)^t$. Uwzględnia więc całą strukturę terminową, a G-spread to różnica YTM obligacji i YTM obligacji skarbowej o podobnym terminie.',
       },
       {
-        text: 'G-spread stosuje się tylko do zerokuponów, a Z-spread tylko do obligacji kuponowych.',
+        text: 'G-spread stosuje się tylko do obligacji zerokuponowych, a Z-spread tylko do obligacji kuponowych.',
         correct: false,
-        explanation: 'Obie miary stosuje się do obligacji kuponowych. Dla zerokuponu obie dają prawie ten sam wynik.',
+        explanation: 'Obie miary stosuje się do obligacji kuponowych. Dla obligacji zerokuponowej obie dają prawie ten sam wynik.',
       },
       {
         text: 'Z-spread koryguje przepływy o wypłaty z opcji wbudowanych.',
@@ -188,9 +188,9 @@ export const EXPLAINED_QUIZ: readonly ExplainedQuestion[] = [
   },
   {
     id: 'eq-barbell',
-    topic: 'Sztanga i pocisk',
+    topic: 'Barbell i bullet',
     question:
-      'Portfel ABC to $46{,}3\\%$ obligacji 7-letniej i $53{,}7\\%$ 2-letniej (sztanga), portfel XYZ to obligacje 4-letnie (pocisk). Oba mają duration $3{,}65$ roku. Co można powiedzieć o ich wypukłości?',
+      'Portfel ABC to $46{,}3\\%$ obligacji 7-letniej i $53{,}7\\%$ 2-letniej (barbell), portfel XYZ to obligacje 4-letnie (bullet). Oba mają duration $3{,}65$ roku. Co można powiedzieć o ich wypukłości?',
     multi: false,
     hint: 'Wypukłość rośnie z rozproszeniem przepływów wokół duration.',
     options: [
@@ -198,7 +198,7 @@ export const EXPLAINED_QUIZ: readonly ExplainedQuestion[] = [
         text: 'ABC ma większą wypukłość (ok. $19{,}3$ wobec $15{,}6$), więc przy dużych równoległych zmianach stóp wypada lepiej.',
         correct: true,
         explanation:
-          'Wypukłości: obligacja 7-letnia $35{,}61$, 2-letnia $5{,}20$, więc $CX_{ABC} = 0{,}463 \\cdot 35{,}61 + 0{,}537 \\cdot 5{,}20 = 19{,}28$, a $CX_{XYZ} = 15{,}58$. Przy wzroście stóp o 100 pb po zakupie ABC zarobił $6{,}64\\%$, XYZ $6{,}48\\%$ rocznie.',
+          'Wypukłości: obligacja 7-letnia $35{,}61$, 2-letnia $5{,}20$, więc $CX_{ABC} = 0{,}463 \\cdot 35{,}61 + 0{,}537 \\cdot 5{,}20 = 19{,}28$, a $CX_{XYZ} = 15{,}58$. Przy wzroście stóp o 100 p.b. po zakupie ABC zarobił $6{,}64\\%$, XYZ $6{,}48\\%$ rocznie.',
       },
       {
         text: 'Wypukłości są równe, bo duration jest równe.',
@@ -214,7 +214,7 @@ export const EXPLAINED_QUIZ: readonly ExplainedQuestion[] = [
         text: 'ABC ma większą wypukłość, więc wygrywa przy każdej zmianie krzywej.',
         correct: false,
         explanation:
-          'Przewaga sztangi dotyczy przesunięć równoległych. Przy zmianie kształtu krzywej (np. wystromieniu) wynik może być odwrotny.',
+          'Przewaga barbella dotyczy przesunięć równoległych. Przy zmianie kształtu krzywej (np. wzroście jej nachylenia) wynik może być odwrotny.',
       },
     ],
   },
@@ -296,7 +296,7 @@ export const EXPLAINED_QUIZ: readonly ExplainedQuestion[] = [
         text: '$\\dfrac{\\Delta P}{P} \\approx -MD \\cdot \\Delta y + \\tfrac12\\, CX \\cdot (\\Delta y)^2$',
         correct: true,
         explanation:
-          'Dla obligacji 7-letniej (kupon i YTM $8\\%$): $MD = 5{,}21$, $CX = 35{,}61$. Przy $\\Delta y = +1$ pp: $-5{,}206\\% + 0{,}178\\% = -5{,}028\\%$, a dokładnie $-5{,}033\\%$.',
+          'Dla obligacji 7-letniej (kupon i YTM $8\\%$): $MD = 5{,}21$, $CX = 35{,}61$. Przy $\\Delta y = +1$ p.p.: $-5{,}206\\% + 0{,}178\\% = -5{,}028\\%$, a dokładnie $-5{,}033\\%$.',
       },
       {
         text: '$\\dfrac{\\Delta P}{P} \\approx MD \\cdot \\Delta y + \\tfrac12\\, CX \\cdot (\\Delta y)^2$',
@@ -320,7 +320,7 @@ export const EXPLAINED_QUIZ: readonly ExplainedQuestion[] = [
     id: 'eq-shock-timing',
     topic: 'Stopa zwrotu w horyzoncie',
     question:
-      'Portfel z obligacji 4-letnich (duration $3{,}65$) trzymany przez 2 lata zarobił $6{,}48\\%$ rocznie, gdy krzywa wzrosła o 100 pb tuż po zakupie, a $7{,}66\\%$, gdy krzywa wystromiała do $y = x + 2$ tuż przed zakupem. Które stwierdzenie poprawnie to wyjaśnia?',
+      'Portfel z obligacji 4-letnich (duration $3{,}65$) trzymany przez 2 lata zarobił $6{,}48\\%$ rocznie, gdy krzywa wzrosła o 100 p.b. tuż po zakupie, a $7{,}66\\%$, gdy tuż przed zakupem nachylenie krzywej wzrosło do $y = x + 2$. Które stwierdzenie poprawnie to wyjaśnia?',
     multi: false,
     hint: 'Porównaj horyzont z duration i zastanów się, po jakiej cenie kupujesz.',
     options: [
@@ -344,7 +344,7 @@ export const EXPLAINED_QUIZ: readonly ExplainedQuestion[] = [
       {
         text: 'Wyższy wynik w drugim scenariuszu wynika z wyższej stopy reinwestycji kuponu.',
         correct: false,
-        explanation: 'W drugim scenariuszu kupon reinwestowano po $3\\%$, czyli taniej niż w pierwszym ($6\\%$).',
+        explanation: 'W drugim scenariuszu kupon reinwestowano po $3\\%$, czyli po niższej stopie niż w pierwszym ($6\\%$).',
       },
     ],
   },

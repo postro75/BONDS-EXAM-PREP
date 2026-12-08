@@ -103,11 +103,11 @@ export const FL_SECTIONS: readonly DcSection[] = [
           tex: 'P = \\dfrac{3}{1{,}03^{0{,}5}} + \\dfrac{103}{1{,}03^{1{,}5}} = 2{,}9560 + 98{,}5329 = 101{,}49 \\text{ zł}',
         },
         {
-          text: 'Metoda II: skrót floaterowy. W roku 2 nastąpi reset, więc obligacja będzie warta 100 zł plus kupon 3 zł:',
+          text: 'Metoda II: skrót dla floatera. W roku 2 nastąpi reset, więc obligacja będzie warta 100 zł plus kupon 3 zł:',
           tex: 'P = \\dfrac{100 + 3}{1{,}03^{0{,}5}} = \\dfrac{103}{1{,}0149} = 101{,}49 \\text{ zł}',
         },
         {
-          text: 'Odpowiedź C (101,5 zł). Cena 100 zł obowiązuje tylko w dniu resetu; pół roku po resecie w cenie siedzi już narosła połowa kuponu. Przy kapitalizacji ciągłej 103 · e^(−0,015) = 101,47 zł, więc wybór odpowiedzi się nie zmienia.',
+          text: 'Odpowiedź C (101,5 zł). Cena 100 zł obowiązuje tylko w dniu resetu; pół roku po resecie cena zawiera już narosłą połowę kuponu. Przy kapitalizacji ciągłej 103 · e^(−0,015) = 101,47 zł, więc wybór odpowiedzi się nie zmienia.',
         },
       ],
     },

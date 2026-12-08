@@ -37,11 +37,11 @@ export const FLOATER_EXERCISES: readonly PracticeExercise[] = [
         tex: 'P = \\dfrac{3}{1{,}03^{0{,}5}} + \\dfrac{103}{1{,}03^{1{,}5}} = 2{,}9560 + 98{,}5329 = 101{,}49 \\text{ zł}',
       },
       {
-        text: 'Metoda II – skrót floaterowy: w roku 2 nastąpi reset, więc obligacja będzie wtedy warta 100 zł, a do tego dostaniemy kupon 3 zł:',
+        text: 'Metoda II – skrót dla floatera: w roku 2 nastąpi reset, więc obligacja będzie wtedy warta 100 zł, a do tego dostaniemy kupon 3 zł:',
         tex: 'P = \\dfrac{100 + 3}{1{,}03^{0{,}5}} = \\dfrac{103}{1{,}0149} = 101{,}49 \\text{ zł}',
       },
       {
-        text: 'Dlaczego nie B (100 zł)? Cena równa nominałowi obowiązuje tylko w dniu resetu. Pół roku po resecie w cenie siedzi już narosła mniej więcej połowa kuponu 3 zł.',
+        text: 'Dlaczego nie B (100 zł)? Cena równa nominałowi obowiązuje tylko w dniu resetu. Pół roku po resecie cena zawiera już narosłą mniej więcej połowę kuponu 3 zł.',
       },
     ],
     result: 'P ≈ 101,49 zł, odpowiedź C (101,5 zł).',
@@ -80,7 +80,7 @@ export const FLOATER_EXERCISES: readonly PracticeExercise[] = [
         text: 'Kupon ustalony w ostatnim resecie: $C = 1000 \\cdot (5\\% + 1\\%) = 60$ zł. Do najbliższego resetu zostało 8 miesięcy, czyli $\\tau = 2/3$ roku.',
       },
       {
-        text: 'Cena brudna (skrót floaterowy):',
+        text: 'Cena brudna (skrót dla floatera):',
         tex: 'P = \\dfrac{1000 + 60}{1{,}065^{2/3}} = \\dfrac{1060}{1{,}0429} = 1016{,}42 \\text{ zł}',
       },
       {

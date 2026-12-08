@@ -49,8 +49,9 @@ export function TheoryTab({
             Krzywa dochodowości, stopy terminowe i stopa zwrotu
           </h1>
           <p className="max-w-2xl text-sm leading-relaxed text-slate-600 dark:text-slate-400 sm:text-base">
-            Dziewięć zagadnień: stopy spot i terminowe, teorie struktury terminowej, wycena stopami
-            spot, miary rentowności i całkowita stopa zwrotu. Każdy temat ma krótkie wyprowadzenie
+            {THEORY_TOPICS.length} zagadnień: stopy spot i terminowe, teorie struktury terminowej, wycena
+            stopami spot, miary rentowności, całkowita stopa zwrotu, bootstrapping, roll-down, obligacje
+            w walucie obcej oraz spready i opcje wbudowane. Każdy temat ma krótkie wyprowadzenie
             lub przykład liczbowy. Zakładka zakłada znajomość zakładek Podstawy i Wycena. Oznaczaj
             przerobione tematy, aby śledzić postęp.
           </p>

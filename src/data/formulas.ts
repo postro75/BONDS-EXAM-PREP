@@ -76,7 +76,7 @@ const DURATION_GROUPS: readonly FormulaGroup[] = [
       { label: 'Duration zmodyfikowane', tex: 'D_{Mod} = \\dfrac{D_{Mac}}{1 + y/m}' },
       { label: 'Duration efektywne', tex: 'D_{Eff} = \\dfrac{P_{-} - P_{+}}{2 \\cdot P_0 \\cdot \\Delta y}' },
       { label: 'DV01 (BPV)', tex: 'DV01 = D_{Mod} \\cdot P_0 \\cdot 0{,}0001' },
-      { label: 'Zerokupon i obligacja wieczysta', tex: 'D_{Mac}^{zero} = T, \\qquad D_{Mac}^{wieczysta} = \\dfrac{1+y}{y}' },
+      { label: 'Obligacja zerokuponowa i wieczysta', tex: 'D_{Mac}^{zero} = T, \\qquad D_{Mac}^{wieczysta} = \\dfrac{1+y}{y}' },
       { label: 'Portfel (wagi rynkowe)', tex: 'D_p = \\sum_i v_i D_i, \\qquad Conv_p = \\sum_i v_i Conv_i' },
     ],
   },
@@ -98,7 +98,7 @@ const DURATION_GROUPS: readonly FormulaGroup[] = [
     subpartRef: 'Duration',
     formulas: [
       { label: 'Warunki Redingtona', tex: 'PV_A = PV_L, \\qquad D_A = D_L = H, \\qquad Conv_A \\ge Conv_L' },
-      { label: 'Wagi z dwóch instrumentów (D₁ < H < D₂; dla zerokuponów D = t)', tex: 'w_2 = \\dfrac{H - D_1}{D_2 - D_1}, \\qquad w_1 = 1 - w_2' },
+      { label: 'Wagi z dwóch instrumentów (D₁ < H < D₂; dla obligacji zerokuponowych D = t)', tex: 'w_2 = \\dfrac{H - D_1}{D_2 - D_1}, \\qquad w_1 = 1 - w_2' },
       { label: 'Rozproszenie przepływów', tex: 'M^2 = \\sum_t w_t (t - H)^2' },
       { label: 'Zabezpieczenie przez DV01', tex: 'n_H = \\dfrac{DV01_{\\text{pozycji}}}{DV01_{\\text{instrumentu}}}' },
     ],

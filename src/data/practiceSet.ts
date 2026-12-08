@@ -251,7 +251,7 @@ export const PRACTICE_EXERCISES: readonly PracticeExercise[] = [
   },
   {
     id: 'z10',
-    check: { label: 'udział zerokuponu 1-letniego (%)', value: 25.0, tol: 0.1 },
+    check: { label: 'udział obligacji zerokuponowej 1-letniej (%)', value: 25.0, tol: 0.1 },
     section: 'Duration i wypukłość',
     title: 'Zadanie 10 · Immunizacja portfela',
     statement:
@@ -268,7 +268,7 @@ export const PRACTICE_EXERCISES: readonly PracticeExercise[] = [
         text: 'Immunizacja działa przy jednorazowej, równoległej zmianie stóp; po upływie czasu i zmianach stóp portfel trzeba okresowo rebalansować.',
       },
     ],
-    result: '25% (250 000 zł) w zerokuponowej 1-letniej, 75% (750 000 zł) w obligacji 4-letniej',
+    result: '25% (250 000 zł) w 1-letniej obligacji zerokuponowej, 75% (750 000 zł) w obligacji 4-letniej',
   },
   {
     id: 'z11',
@@ -285,7 +285,7 @@ export const PRACTICE_EXERCISES: readonly PracticeExercise[] = [
       },
       { tex: 'n_H = \\dfrac{1655{,}37}{0{,}3332} \\approx 4969' },
       {
-        text: 'Przy wzroście stóp o 1 p.b. pozycja traci ok. 1655 zł, a krótka pozycja w zerokuponowych zyskuje tyle samo (dla równoległej zmiany krzywej).',
+        text: 'Przy wzroście stóp o 1 p.b. pozycja traci ok. 1655 zł, a krótka pozycja w obligacjach zerokuponowych zyskuje tyle samo (dla równoległej zmiany krzywej).',
       },
     ],
     result: 'Sprzedać ok. 4969 obligacji zerokuponowych (dokładnie 4968,5)',

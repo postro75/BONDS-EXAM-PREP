@@ -282,7 +282,7 @@ export const FLASHCARDS: readonly Flashcard[] = [
     category: 'wzor',
     topic: 'Duration i wypukłość',
     front: 'Duration Macaulaya',
-    backText: 'Średni ważony czas otrzymania przepływów; wagi to udziały wartości bieżącej przepływów w cenie. Zerokupon: D_Mac = T, obligacja kuponowa: D_Mac < T.',
+    backText: 'Średni ważony czas otrzymania przepływów; wagi to udziały wartości bieżącej przepływów w cenie. Obligacja zerokuponowa: D_Mac = T, obligacja kuponowa: D_Mac < T.',
     backTex: 'D_{Mac} = \\dfrac{1}{P_0} \\sum_{t=1}^{T} \\dfrac{t \\cdot CF_t}{(1+y)^t}',
   },
   {
@@ -329,7 +329,7 @@ export const FLASHCARDS: readonly Flashcard[] = [
     category: 'wzor',
     topic: 'Duration i wypukłość',
     front: 'Wypukłość (Conv)',
-    backText: 'Mierzy zakrzywienie zależności cena–rentowność. Zerokupon: Conv = T(T + 1)/(1 + y)². Obligacje bez opcji mają wypukłość dodatnią.',
+    backText: 'Mierzy zakrzywienie zależności cena–rentowność. Obligacja zerokuponowa: Conv = T(T + 1)/(1 + y)². Obligacje bez opcji mają wypukłość dodatnią.',
     backTex: 'Conv = \\dfrac{1}{P_0 (1+y)^2} \\sum_{t=1}^{T} \\dfrac{t(t+1) \\cdot CF_t}{(1+y)^t}',
   },
   {
@@ -369,14 +369,14 @@ export const FLASHCARDS: readonly Flashcard[] = [
     category: 'pojecie',
     topic: 'Duration i wypukłość',
     front: 'Barbell a bullet',
-    backText: 'Przy tym samym duration barbell (krótki + długi instrument) ma większą wypukłość niż bullet (przepływy w horyzoncie). Wygrywa przy równoległych przesunięciach. Przy zmianie nachylenia wynik zależy od kierunku: traci przy wystromieniu (krótkie stopy w dół, długie w górę), zyskuje przy spłaszczeniu.',
+    backText: 'Przy tym samym duration barbell (krótki + długi instrument) ma większą wypukłość niż bullet (przepływy w horyzoncie). Wygrywa przy równoległych przesunięciach. Przy zmianie nachylenia wynik zależy od kierunku: traci przy wzroście nachylenia krzywej (krótkie stopy w dół, długie w górę), zyskuje przy spłaszczeniu.',
   },
   {
     id: 'fc-du-weights',
     category: 'wzor',
     topic: 'Duration i wypukłość',
     front: 'Wagi portfela immunizującego z dwóch instrumentów',
-    backText: 'Udział instrumentu o dłuższym duration D₂, gdy D₁ < H < D₂. Np. zerokupony 2- i 20-letnie przy H = 10: w₂ = 8/18 = 44,44%.',
+    backText: 'Udział instrumentu o dłuższym duration D₂, gdy D₁ < H < D₂. Np. obligacje zerokuponowe 2- i 20-letnie przy H = 10: w₂ = 8/18 = 44,44%.',
     backTex: 'w_2 = \\dfrac{H - D_1}{D_2 - D_1}, \\qquad w_1 = 1 - w_2',
   },
   {

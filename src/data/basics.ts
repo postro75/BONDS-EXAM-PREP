@@ -115,7 +115,7 @@ export const BASICS_SECTIONS: readonly BasicsSection[] = [
     subtitle: 'Wewnętrzna stopa zwrotu z obligacji',
     points: [
       'YTM (yield to maturity) to stopa $y$, przy której wartość bieżąca wszystkich przepływów równa się bieżącej cenie rynkowej – czyli IRR inwestycji w obligację.',
-      'YTM wyznacza się iteracyjnie (metodą prób i błędów / numerycznie) – poza obligacją zerokuponową nie ma wzoru jawnego.',
+      'YTM wyznacza się iteracyjnie (metodą prób i błędów albo numerycznie) – poza obligacją zerokuponową nie ma wzoru jawnego.',
       'YTM zostanie faktycznie zrealizowana tylko, gdy: obligacja jest trzymana do wykupu, emitent płaci w terminie, a wszystkie kupony są reinwestowane po stopie równej YTM.',
       'Dla obligacji zerokuponowej YTM = stopa spot dla danego terminu.',
       'Rentowność a stopa zwrotu: zrealizowana stopa zwrotu w horyzoncie krótszym niż termin wykupu zależy od ceny sprzedaży i stopy reinwestycji kuponów.',
@@ -163,7 +163,7 @@ export const BASICS_SECTIONS: readonly BasicsSection[] = [
       'Duration Macaulaya $D_{Mac}$ – średni ważony czas (w latach) do otrzymania przepływów; wagami są udziały wartości bieżącej każdego przepływu w cenie.',
       'Dla obligacji zerokuponowej $D_{Mac} = T$; dla obligacji kuponowej $D_{Mac} < T$.',
       'Duration rośnie wraz z terminem wykupu (dla typowych obligacji; wyjątkiem bywają bardzo długie obligacje z głębokim dyskontem), maleje wraz ze wzrostem kuponu i wraz ze wzrostem rentowności.',
-      'Duration zmodyfikowana $D_{Mod}$ przybliża procentową zmianę ceny przy małej zmianie rentowności.',
+      'Duration zmodyfikowane $D_{Mod}$ przybliża procentową zmianę ceny przy małej zmianie rentowności.',
       'DV01 (BPV) – zmiana wartości obligacji przy zmianie rentowności o 1 punkt bazowy (0,01 p.p.).',
       'Zastosowanie: porównywanie ryzyka stopy procentowej, immunizacja portfela (dopasowanie duration aktywów do horyzontu inwestycji).',
     ],
@@ -195,7 +195,7 @@ export const BASICS_SECTIONS: readonly BasicsSection[] = [
       ],
     },
     keyTakeaway:
-      'Duration zmodyfikowana mówi, o ile procent w przybliżeniu zmieni się cena przy zmianie rentowności o 1 p.p.',
+      'Duration zmodyfikowane mówi, o ile procent w przybliżeniu zmieni się cena przy zmianie rentowności o 1 p.p.',
   },
   {
     id: 'wypuklosc',
