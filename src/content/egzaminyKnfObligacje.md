@@ -132,7 +132,7 @@ ABC wygrywa o ok. 0,15 p.p. rocznie.
 
 **Różnicujące:**
 
-- **wypukłość:** barbell (ABC) ma większą wypukłość niż bullet (XYZ) przy tym samym duration, więc przy dużych równoległych zmianach stóp (w obie strony) ABC zyskuje relatywnie więcej albo traci mniej;
+- **wypukłość:** barbell (ABC) ma większą wypukłość niż bullet (XYZ) przy tym samym duration, więc przy dużych równoległych zmianach stóp (w obie strony) ABC zyskuje relatywnie więcej albo traci mniej. Liczbowo (wzór na wypukłość jak w pkt 4, wypukłość portfela = średnia ważona udziałami): $CX_2=5{,}20$ (obligacja 2-letnia, $y=5{,}5\%$), $CX_4=15{,}58$ (obligacja 4-letnia, $y=6{,}5\%$), więc $CX_{ABC}=0{,}463\cdot35{,}61+0{,}537\cdot5{,}20=19{,}28>CX_{XYZ}=15{,}58$;
 - **rozkład przepływów i ryzyko reinwestycji:** ABC ma przepływy na krańcach (obligacja 2-letnia zapada po 2 latach, obligację 7-letnią trzeba sprzedać przed terminem), XYZ w środku; ABC jest bardziej narażony na ryzyko ceny sprzedaży obligacji 7-letniej;
 - **ryzyko zmiany kształtu krzywej:** ABC zależy od krótkiego i długiego końca krzywej, XYZ od jej środka, więc wzrost nachylenia i spłaszczenie działają na nie inaczej;
 - **dochód z kuponów i roll-down:** różne kupony (8% i 5,5% vs 6,5%) i różny efekt zjazdu po krzywej.
