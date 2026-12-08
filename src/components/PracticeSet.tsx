@@ -68,19 +68,21 @@ function AnswerCheck({ check }: { check: NonNullable<PracticeExercise['check']> 
         >
           Sprawdź
         </button>
-        {verdict === 'ok' && (
-          <span className="inline-flex items-center gap-1 text-sm font-medium text-emerald-700 dark:text-emerald-400">
-            <CheckCircle2 className="h-4 w-4" aria-hidden="true" /> Zgadza się
-          </span>
-        )}
-        {verdict === 'bad' && (
-          <span className="inline-flex items-center gap-1 text-sm font-medium text-rose-700 dark:text-rose-400">
-            <XCircle className="h-4 w-4" aria-hidden="true" /> Nie zgadza się – odsłoń kolejny krok
-          </span>
-        )}
-        {verdict === 'nan' && (
-          <span className="text-sm text-slate-600 dark:text-slate-400">Wpisz liczbę</span>
-        )}
+        <span role="status" aria-live="polite" className="inline-flex items-center">
+          {verdict === 'ok' && (
+            <span className="inline-flex items-center gap-1 text-sm font-medium text-emerald-700 dark:text-emerald-400">
+              <CheckCircle2 className="h-4 w-4" aria-hidden="true" /> Zgadza się
+            </span>
+          )}
+          {verdict === 'bad' && (
+            <span className="inline-flex items-center gap-1 text-sm font-medium text-rose-700 dark:text-rose-400">
+              <XCircle className="h-4 w-4" aria-hidden="true" /> Nie zgadza się – odsłoń kolejny krok
+            </span>
+          )}
+          {verdict === 'nan' && (
+            <span className="text-sm text-slate-600 dark:text-slate-400">Wpisz liczbę</span>
+          )}
+        </span>
       </div>
     </div>
   );

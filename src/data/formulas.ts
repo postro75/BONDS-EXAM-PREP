@@ -98,7 +98,7 @@ const DURATION_GROUPS: readonly FormulaGroup[] = [
     subpartRef: 'Duration',
     formulas: [
       { label: 'Warunki Redingtona', tex: 'PV_A = PV_L, \\qquad D_A = D_L = H, \\qquad Conv_A \\ge Conv_L' },
-      { label: 'Barbell z dwóch instrumentów (t₁ < H < t₂)', tex: 'w_2 = \\dfrac{H - t_1}{t_2 - t_1}, \\qquad w_1 = 1 - w_2' },
+      { label: 'Wagi z dwóch instrumentów (D₁ < H < D₂; dla zerokuponów D = t)', tex: 'w_2 = \\dfrac{H - D_1}{D_2 - D_1}, \\qquad w_1 = 1 - w_2' },
       { label: 'Rozproszenie przepływów', tex: 'M^2 = \\sum_t w_t (t - H)^2' },
       { label: 'Zabezpieczenie przez DV01', tex: 'n_H = \\dfrac{DV01_{\\text{pozycji}}}{DV01_{\\text{instrumentu}}}' },
     ],
@@ -114,7 +114,7 @@ const FLOATER_GROUPS: readonly FormulaGroup[] = [
     formulas: [
       { label: 'Kupon za okres k', tex: 'C_k = N \\cdot \\dfrac{r_{k-1} + q}{m}' },
       { label: 'Cena w dniu resetu (d = q)', tex: 'P = N' },
-      { label: 'Cena między resetami (brudna)', tex: 'P = \\dfrac{N + C_{ustalony}}{(1+r)^{\\tau}}' },
+      { label: 'Cena między resetami (brudna; r nominalna, m płatności w roku, przy m = 1: (1 + r)^τ)', tex: 'P = \\dfrac{N + C_{ustalony}}{(1 + r/m)^{m\\tau}}' },
       { label: 'Duration', tex: 'D_{Mac} = \\tau, \\qquad D_{Mod} = \\dfrac{\\tau}{1 + r/m}' },
       { label: 'Marża wymagana d ≠ q (w dniu resetu)', tex: 'P = N - N \\cdot \\dfrac{d - q}{m} \\cdot \\dfrac{1 - (1+i)^{-n}}{i}, \\qquad i = \\dfrac{r + d}{m}' },
     ],

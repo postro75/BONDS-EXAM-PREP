@@ -369,7 +369,7 @@ export const FLASHCARDS: readonly Flashcard[] = [
     category: 'pojecie',
     topic: 'Duration i wypukłość',
     front: 'Barbell a bullet',
-    backText: 'Przy tym samym duration barbell (krótki + długi instrument) ma większą wypukłość niż bullet (przepływy w horyzoncie). Wygrywa przy równoległych przesunięciach, ale traci przy zmianie nachylenia krzywej.',
+    backText: 'Przy tym samym duration barbell (krótki + długi instrument) ma większą wypukłość niż bullet (przepływy w horyzoncie). Wygrywa przy równoległych przesunięciach. Przy zmianie nachylenia wynik zależy od kierunku: traci przy wystromieniu (krótkie stopy w dół, długie w górę), zyskuje przy spłaszczeniu.',
   },
   {
     id: 'fc-du-weights',
@@ -421,7 +421,7 @@ export const FLASHCARDS: readonly Flashcard[] = [
     front: 'Cena floatera między resetami',
     backText:
       'Dyskontujemy nominał i znany już kupon o czas τ do najbliższego resetu (cena brudna).',
-    backTex: 'P = \\dfrac{N + C_{ustalony}}{(1 + r)^{\\tau}}',
+    backTex: 'P = \\dfrac{N + C_{ustalony}}{(1 + r/m)^{m\\tau}} \\;\\overset{m=1}{=}\\; \\dfrac{N + C_{ustalony}}{(1 + r)^{\\tau}}',
   },
   {
     id: 'fc-fl-duration',
@@ -429,7 +429,7 @@ export const FLASHCARDS: readonly Flashcard[] = [
     topic: 'Floatery',
     front: 'Duration floatera',
     backText:
-      'Duration Macaulaya floatera bez ryzyka kredytowego równa się czasowi do najbliższego resetu, nie terminowi do wykupu.',
+      'Duration Macaulaya floatera bez ryzyka kredytowego równa się czasowi do najbliższego resetu, nie terminowi do wykupu. D_Mod = τ/(1 + r/m) odpowiada dyskontowaniu (1 + r/m)^{mτ}; przy kapitalizacji rocznej D_Mod = τ/(1 + r).',
     backTex: 'D_{Mac} = \\tau, \\qquad D_{Mod} = \\dfrac{\\tau}{1 + r/m}',
   },
   {
