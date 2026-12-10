@@ -15,6 +15,7 @@ import { Header } from './components/Header';
 import { QuizTab } from './components/QuizTab';
 import { QUIZ_QUESTIONS } from './data/questions';
 import { QUIZ_QUESTIONS_PART2 } from './data/questionsPart2';
+import { QUIZ_QUESTIONS_EXAM_THEORY } from './data/questionsExamTheory';
 import { QUIZ_QUESTIONS_FLOATERS } from './data/questionsFloaters';
 import { TaskTab } from './components/TaskTab';
 import { TheoryTab } from './components/TheoryTab';
@@ -31,6 +32,7 @@ const POOL_QUESTION_IDS: Record<QuizPool, Set<number>> = {
   wariant2: new Set(QUIZ_QUESTIONS.map((q) => q.id)),
   czesc2: new Set(QUIZ_QUESTIONS_PART2.map((q) => q.id)),
   floatery: new Set(QUIZ_QUESTIONS_FLOATERS.map((q) => q.id)),
+  egzaminy: new Set(QUIZ_QUESTIONS_EXAM_THEORY.map((q) => q.id)),
 };
 
 const INITIAL_PROGRESS: StoredProgress = {

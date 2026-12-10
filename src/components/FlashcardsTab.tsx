@@ -23,7 +23,7 @@ interface FlashcardsTabProps {
   initialFilter?: FilterMode;
 }
 
-export type FilterMode = 'all' | 'pojecie' | 'wzor' | 'wycena' | 'duration' | 'floatery' | 'spready' | 'review';
+export type FilterMode = 'all' | 'pojecie' | 'wzor' | 'wycena' | 'duration' | 'floatery' | 'spready' | 'knf' | 'review';
 
 export function FlashcardsTab({
   knownIds,
@@ -51,6 +51,7 @@ export function FlashcardsTab({
     if (filter === 'duration') return orderedCards.filter((c) => c.topic === 'Duration i wypukłość');
     if (filter === 'floatery') return orderedCards.filter((c) => c.topic === 'Floatery');
     if (filter === 'spready') return orderedCards.filter((c) => c.topic === 'Spready i opcje wbudowane');
+    if (filter === 'knf') return orderedCards.filter((c) => c.topic === 'Zadania KNF');
     return orderedCards.filter((c) => reviewIds.includes(c.id));
   }, [order, filter, reviewIds]);
 
@@ -201,6 +202,10 @@ export function FlashcardsTab({
               {
                 id: 'spready',
                 label: `Spready i opcje (${FLASHCARDS.filter((c) => c.topic === 'Spready i opcje wbudowane').length})`,
+              },
+              {
+                id: 'knf',
+                label: `Zadania KNF (${FLASHCARDS.filter((c) => c.topic === 'Zadania KNF').length})`,
               },
               { id: 'review', label: `Do powtórki (${reviewIds.length})` },
             ] as const
