@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import { QUIZ_QUESTIONS } from '../data/questions';
 import { QUIZ_QUESTIONS_PART2 } from '../data/questionsPart2';
+import { QUIZ_QUESTIONS_EXAM_THEORY } from '../data/questionsExamTheory';
 import { QUIZ_QUESTIONS_FLOATERS } from '../data/questionsFloaters';
 import { QuizHistoryEntry, QuizPool, RawQuizQuestion } from '../types';
 import { formatPl, shuffleArray } from '../utils/format';
@@ -58,8 +59,9 @@ const QUIZ_POOLS: Record<QuizPool, { label: string; short: string; questions: re
     questions: QUIZ_QUESTIONS_PART2,
   },
   floatery: { label: 'Floatery', short: 'Floatery', questions: QUIZ_QUESTIONS_FLOATERS },
+  egzaminy: { label: 'Teoria do zadań KNF', short: 'Zadania KNF', questions: QUIZ_QUESTIONS_EXAM_THEORY },
 };
-const POOL_IDS: readonly QuizPool[] = ['wariant2', 'czesc2', 'floatery'];
+const POOL_IDS: readonly QuizPool[] = ['wariant2', 'czesc2', 'floatery', 'egzaminy'];
 
 function formatModeLabel(mode: QuizMode): string {
   if (mode === 'all') return 'Cały test';

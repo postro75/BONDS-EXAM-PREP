@@ -678,4 +678,86 @@ export const FLASHCARDS: readonly Flashcard[] = [
     backText:
       'Przy rosnącej i niezmienionej krzywej obligacja z czasem „zjeżdża” na krótszy termin z niższą rentownością, więc jej cena rośnie ponad to, co wynika z samego upływu czasu. Zwrot w horyzoncie przekracza wtedy dzisiejszą YTM.',
   },
+  {
+    id: 'fc-knf-ciagla',
+    category: 'wzor',
+    topic: 'Zadania KNF',
+    front: 'Kapitalizacja ciągła: czynnik dyskontowy i przeliczanie stóp',
+    backText:
+      'Np. z = 4,5% daje d₁ = e^(−0,045) = 0,95600 i roczną stopę efektywną 4,603%. Konwencja zadania KNF z maja 2011.',
+    backTex: 'd_t = e^{-z_t t}, \\qquad z = \\ln(1+r), \\qquad r = e^{z} - 1',
+  },
+  {
+    id: 'fc-knf-forward-ciagla',
+    category: 'wzor',
+    topic: 'Zadania KNF',
+    front: 'Stopa forward przy kapitalizacji ciągłej',
+    backText: 'Wzór jest liniowy w stopach spot. Np. z₄ = 5,2%, z₅ = 5,3%: f(4,5) = 26,5% − 20,8% = 5,70%.',
+    backTex: 'f_{a,b} = \\dfrac{z_b\\,b - z_a\\,a}{b - a}',
+  },
+  {
+    id: 'fc-knf-ytm2',
+    category: 'wzor',
+    topic: 'Zadania KNF',
+    front: 'YTM obligacji z dwoma przepływami (bez iteracji)',
+    backText: 'Podstawiamy v = 1/(1+y). Np. kupon 5, cena 100,94: v = 0,95696, y = 4,498% (obligacja Y, 18.12.2011).',
+    backTex: '(C+N)\\,v^2 + C\\,v - P = 0 \;\\Rightarrow\; v = \\dfrac{-C + \\sqrt{C^2 + 4P(C+N)}}{2(C+N)}',
+  },
+  {
+    id: 'fc-knf-ytm-zero',
+    category: 'wzor',
+    topic: 'Zadania KNF',
+    front: 'YTM sprzedaży, przy której roczna stopa zwrotu jest zerowa',
+    backText: 'Kupon i cena sprzedaży muszą odtworzyć cenę zakupu: P₁ = P₀ − C. Np. 105/95,94 − 1 = 9,44%.',
+    backTex: 'y_1 = \\dfrac{C+N}{P_0 - C} - 1',
+  },
+  {
+    id: 'fc-knf-hd',
+    category: 'pojecie',
+    topic: 'Zadania KNF',
+    front: 'Horyzont równy duration',
+    backText:
+      'Przy małej, natychmiastowej, równoległej zmianie stóp efekt cenowy i efekt reinwestycji znoszą się, więc zrealizowana stopa zwrotu ≈ YTM z dnia zakupu. Przy dużej lub odłożonej zmianie dokładny horyzont trzeba policzyć.',
+  },
+  {
+    id: 'fc-knf-hstar',
+    category: 'wzor',
+    topic: 'Zadania KNF',
+    front: 'Horyzont, w którym stopa zwrotu = YTM z dnia zakupu (zmiana stóp w chwili T₁)',
+    backText:
+      'W* – wartość po zmianie stóp, W – wartość bez zmiany, i₀ → i₁ stopy okresowe, m – okresy w roku. Egzamin 12.12.2010: H* = 6,90 roku przy duration 6,77.',
+    backTex: 'H^{*} = T_1 + \\dfrac{\\ln(W_{T_1}^{*}/W_{T_1})}{m\\,\\ln\\left(\\frac{1+i_0}{1+i_1}\\right)}',
+  },
+  {
+    id: 'fc-knf-imm-udzialy',
+    category: 'wzor',
+    topic: 'Zadania KNF',
+    front: 'Portfel immunizujący z dwóch instrumentów: udziały i liczba sztuk',
+    backText: 'Maj 2011: bon (D = 1) + obligacja 5-letnia (D = 4,538), D_L = 1,860 → 75,69% / 24,31%, czyli 4050,3 i 1265,7 sztuk.',
+    backTex: 'u_a = \\dfrac{D_L - D_b}{D_a - D_b}, \\qquad n_a = \\dfrac{u_a\\,PV_L}{P_a}',
+  },
+  {
+    id: 'fc-knf-imm-3',
+    category: 'pojecie',
+    topic: 'Zadania KNF',
+    front: 'Immunizacja trzema instrumentami',
+    backText:
+      'Warunki PV i duration to dwa równania z trzema niewiadomymi – rodzina portfeli z jednym stopniem swobody. Wybór ogranicza warunek C_A ≥ C_L: w maju 2011 udział bonu co najmniej 23,2%.',
+  },
+  {
+    id: 'fc-knf-fx',
+    category: 'wzor',
+    topic: 'Zadania KNF',
+    front: 'Kurs zrównujący stopy zwrotu (S – waluta obca za 1 jednostkę krajowej)',
+    backText: '18.12.2011: 1,34 · 1,07923/1,05946 = 1,3650 USD za 1 EUR. Przy wyższym kursie lepsza obligacja w EUR.',
+    backTex: 'S_1^{*} = S_0 \\cdot \\dfrac{1 + R_{obca}}{1 + R_{kraj}}',
+  },
+  {
+    id: 'fc-knf-put',
+    category: 'pojecie',
+    topic: 'Zadania KNF',
+    front: 'Wartość opcji put z OAS (18.12.2011)',
+    backText:
+      'Koszt opcji = spread − OAS = 95 − 145 = −50 p.b.: opcja należy do inwestora i jest warta 50 p.b. rocznie. Wzrost zmienności stóp podnosi wartość opcji put, a więc i cenę obligacji.',
+  },
 ];

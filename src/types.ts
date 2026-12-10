@@ -44,7 +44,7 @@ export interface RawQuizQuestion {
   wyjasnienie: string;
 }
 
-export type QuizPool = 'wariant2' | 'czesc2' | 'floatery';
+export type QuizPool = 'wariant2' | 'czesc2' | 'floatery' | 'egzaminy';
 
 export interface QuizHistoryEntry {
   id: string;
