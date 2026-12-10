@@ -249,7 +249,7 @@ export default function App() {
 
         {activeTab === 'zadanie' && <TaskTab initialSet={floaterFocus ? 'floatery' : undefined} />}
 
-        {activeTab === 'egzaminy' && <ExamsTab />}
+        {activeTab === 'egzaminy' && <ExamsTab onNavigateTab={setActiveTab} />}
         {activeTab === 'mapa' && <MindMapTab onSelectTab={setActiveTab} />}
 
         {activeTab === 'kalkulator' && <CalculatorTab />}
