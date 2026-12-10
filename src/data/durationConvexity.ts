@@ -461,6 +461,63 @@ export const DC_SECTIONS: readonly DcSection[] = [
       ],
     },
   },
+  {
+    id: 'immunization-multi',
+    title: 'Immunizacja kilku zobowiązań',
+    subtitle: 'Udziały i liczba sztuk, rodzina portfeli z trzech instrumentów, test nadwyżki',
+    description: [
+      'Kilka zobowiązań traktujemy jak jeden portfel zobowiązań: liczymy jego wartość bieżącą PV_L, duration D_L i wypukłość C_L, a następnie dobieramy aktywa spełniające warunki Redingtona: PV_A = PV_L, D_A = D_L, C_A ≥ C_L.',
+      'Przy dwóch instrumentach udziały wynikają wprost z równości duration. Udział ujemny oznacza krótką sprzedaż, zwykle niedopuszczalną przy zabezpieczaniu zobowiązań.',
+      'Przy trzech instrumentach warunki na PV i duration dają rodzinę rozwiązań z jednym stopniem swobody. Wypukłość aktywów rośnie wraz z rozproszeniem przepływów (większy udział instrumentu najkrótszego i najdłuższego), więc warunek C_A ≥ C_L wyznacza minimalny udział instrumentów skrajnych.',
+      'Uzasadnienie warunku wypukłości: przy kapitalizacji ciągłej nadwyżka aktywów po przesunięciu krzywej o Δ to w przybliżeniu ½·(PV_A·C_A − PV_L·C_L)·Δ², o ile spełnione są dwa pierwsze warunki. Dla każdego małego Δ jest więc nieujemna.',
+      'Dokładne dopasowanie przepływów (cash-flow matching) wymaga instrumentów zapadających w terminach zobowiązań. Gdy ich brak, stosuje się immunizację i okresowe rebalansowanie.',
+    ],
+    formulas: [
+      { label: 'Udziały przy dwóch instrumentach', tex: 'u_a = \\dfrac{D_L - D_b}{D_a - D_b}, \\qquad u_b = 1 - u_a' },
+      { label: 'Wartość i liczba sztuk', tex: 'V_a = u_a\\,PV_L, \\qquad n_a = \\dfrac{V_a}{P_a}' },
+      {
+        label: 'Trzy instrumenty (parametr u₁)',
+        tex: 'u_3 = \\dfrac{D_L - u_1 D_1 - (1-u_1) D_2}{D_3 - D_2}, \\qquad u_2 = 1 - u_1 - u_3, \\qquad C_A = \\sum_i u_i C_i',
+      },
+      {
+        label: 'Nadwyżka po przesunięciu krzywej (kapitalizacja ciągła)',
+        tex: 'S(\\Delta) \\approx \\tfrac12\\left(PV_A\\,C_A - PV_L\\,C_L\\right)\\Delta^2',
+      },
+    ],
+    symbols: [
+      { tex: 'PV_L,\; D_L,\; C_L', desc: 'wartość bieżąca, duration i wypukłość zobowiązań' },
+      { tex: 'u_a', desc: 'udział wartościowy instrumentu a w portfelu aktywów' },
+      { tex: 'V_a,\; n_a,\; P_a', desc: 'wartość pozycji, liczba sztuk i cena instrumentu a' },
+      { tex: 'S(\\Delta)', desc: 'nadwyżka aktywów nad zobowiązaniami po równoległym przesunięciu krzywej o Δ' },
+    ],
+    example: {
+      title: 'Przykład (egzamin KNF, maj 2011): zobowiązania 210, 200 i 150 tys. zł na koniec lat 1–3, stopy zerokuponowe ciągłe 4,5–5,3%',
+      steps: [
+        {
+          text: 'Zobowiązania (dyskonto e^(−z·t), wypukłość Σ t²·w):',
+          tex: 'PV_L = 210\\,000\\,e^{-0{,}045} + 200\\,000\\,e^{-0{,}096} + 150\\,000\\,e^{-0{,}15} = 511\\,558{,}47; \\quad D_L = 1{,}860; \\quad C_L = 4{,}085',
+        },
+        {
+          text: 'Instrumenty (nominał 100):',
+          tex: '\\begin{array}{l|c|c|c} & \\text{Cena} & D & C \\\\ \\hline \\text{bon 1-roczny} & 95{,}600 & 1{,}000 & 1{,}000 \\\\ \\text{obligacja 2-letnia, 5\\%} & 100{,}169 & 1{,}952 & 3{,}857 \\\\ \\text{obligacja 5-letnia, 5\\%} & 98{,}244 & 4{,}538 & 21{,}788 \\end{array}',
+        },
+        {
+          text: 'Para bon + obligacja 5-letnia:',
+          tex: 'u_{bon} = \\dfrac{1{,}860 - 4{,}538}{1 - 4{,}538} = 75{,}69\\%, \\quad n_{bon} = \\dfrac{387\\,211{,}7}{95{,}600} = 4050{,}3, \\quad n_5 = \\dfrac{124\\,346{,}7}{98{,}244} = 1265{,}7',
+        },
+        {
+          text: 'Wypukłość aktywów 6,05 > 4,085, więc warunek jest spełniony. Pozostałe pary go nie spełniają: bon + obligacja 2-letnia (C_A = 3,58) oraz obligacja 2-letnia + 5-letnia (C_A = 3,22, krótka sprzedaż obligacji 5-letniej).',
+        },
+        {
+          text: 'Test pełną wyceną – nadwyżka po przesunięciu całej krzywej:',
+          tex: '\\begin{array}{c|c|c|c|c} \\Delta & -2\\text{ p.p.} & -1\\text{ p.p.} & +1\\text{ p.p.} & +2\\text{ p.p.} \\\\ \\hline S(\\Delta)\\text{, zł} & +213{,}1 & +51{,}8 & +49{,}0 & +190{,}4 \\end{array}',
+        },
+        {
+          text: 'Rodzina portfeli z trzech instrumentów: warunek C_A ≥ C_L jest spełniony, gdy udział bonu wynosi co najmniej 23,2%.',
+        },
+      ],
+    },
+  },
 ];
 
 export const DC_SUMMARY_ROWS: readonly { measure: string; tex: string; value: string }[] = [

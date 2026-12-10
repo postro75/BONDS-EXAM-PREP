@@ -54,6 +54,7 @@ export const THEORY_TOPICS: readonly TheoryTopic[] = [
       'Wyprowadzenie z krzywej spot na podstawie braku arbitrażu (inwestycja na 2 lata = inwestycja na rok + reinwestycja po stopie terminowej).',
       'Stopy terminowe roczne i wieloletnie (annualizowane), ich łączenie.',
       'Przy krzywej rosnącej stopy terminowe są wyższe od stóp spot.',
+      'Przy kapitalizacji ciągłej wzór jest liniowy: f(a,b) = (z_b·b − z_a·a)/(b − a) (zakładka Wycena, sekcja 4).',
     ],
     derivation: {
       title: 'Wyprowadzenie: dwie drogi do tego samego horyzontu',
@@ -187,6 +188,30 @@ export const THEORY_TOPICS: readonly TheoryTopic[] = [
     ],
     keyTakeaway:
       'Zmiana stóp działa na cenę i reinwestycję w przeciwnych kierunkach; przy spełnieniu oczekiwań rynkowych efekt netto daje dokładnie s_h.',
+  },
+  {
+    id: 13,
+    title: 'Horyzont równy duration i optymalny horyzont inwestycyjny',
+    subtitle: 'Kiedy efekt cenowy i efekt reinwestycji się znoszą',
+    relatedParts: 'Egzaminy KNF: 12.12.2010 (pkt 1.3–1.4)',
+    points: [
+      'Po zmianie stóp efekt cenowy przeważa w krótkim horyzoncie, a efekt reinwestycji w długim. Istnieje horyzont, w którym oba się znoszą.',
+      'Przy małej, równoległej zmianie stóp tuż po zakupie tym horyzontem jest duration Macaulaya: wartość inwestycji w chwili H, równa P(y)·(1+y)ᴴ, ma wtedy minimum względem y, więc zrealizowana stopa zwrotu jest w przybliżeniu równa YTM z dnia zakupu.',
+      'Przy dużej zmianie stóp albo zmianie odłożonej w czasie dokładny horyzont wyznacza się z równości ścieżki bez zmiany stóp i ścieżki po zmianie (wzór w przykładzie). Wynik jest bliski duration, ale nie równy.',
+      'Przy spadku stóp horyzont krótszy od optymalnego daje wynik powyżej YTM z dnia zakupu (zysk kapitałowy), a dłuższy – poniżej (niższa reinwestycja).',
+    ],
+    derivation: {
+      title: 'Przykład (egzamin KNF, 12.12.2010): obligacja 10-letnia, kupon 10% półrocznie, YTM 8%, po roku 6%',
+      steps: [
+        { text: 'Uzasadnienie reguły H = D (wszystkie przepływy reinwestowane po stopie y):', tex: 'W_H(y) = P(y)\\,(1+y)^H, \\qquad \\frac{dW_H}{dy} = 0 \;\\Rightarrow\; H = -\\frac{(1+y)\\,P^{\\prime}(y)}{P(y)} = D' },
+        { text: 'Cena zakupu 1135,90 zł, duration 6,77 roku. Wartość po roku, gdy YTM spadła do 6% (kupony do końca roku reinwestowane po 4% na półrocze):', tex: 'W_1^{*} = 1275{,}07 + 50 \\cdot 1{,}04 + 50 = 1377{,}07' },
+        { text: 'Od tej chwili cała wartość rośnie po 3% na półrocze. W horyzoncie H = D = 6,77 roku:', tex: 'W(H) = 1377{,}07 \\cdot 1{,}03^{2(6{,}77-1)} = 1937{,}13, \\qquad r_H = 2\\left[\\left(\\tfrac{1937{,}13}{1135{,}90}\\right)^{1/13{,}54} - 1\\right] = 8{,}04\\%' },
+        { text: 'Horyzont, w którym zrealizowana stopa zwrotu jest dokładnie równa 8% (W₁ = 1228,59 to wartość po roku, gdyby stopy zostały na poziomie 8%):', tex: 'H^{*} = 1 + \\frac{\\ln(W_1^{*}/W_1)}{2\\ln(1{,}04/1{,}03)} = 1 + \\frac{\\ln(1377{,}07/1228{,}59)}{2 \\cdot 0{,}009662} = 6{,}90 \\text{ roku}' },
+        { text: 'Zrealizowana stopa zwrotu (nominalna) dla horyzontu 1, 3, 5, 6,90, 8 i 10 lat: 20,21%; 10,63%; 8,77%; 8,00%; 7,72%; 7,38%.' },
+      ],
+    },
+    keyTakeaway:
+      'Horyzont równy duration chroni przed małą, natychmiastową zmianą stóp. Przy dużej lub odłożonej zmianie dokładny horyzont trzeba policzyć: jest bliski duration, ale nie równy.',
   },
   {
     id: 12,

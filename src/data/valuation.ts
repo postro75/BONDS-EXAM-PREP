@@ -86,12 +86,33 @@ export const VALUATION_SECTIONS: readonly ValuationSection[] = [
     ],
   },
   {
+    id: 'kapitalizacja',
+    title: '4. Kapitalizacja ciągła i przeliczanie stóp',
+    paragraphs: [
+      'Ta sama stopa „w skali roku” daje różny przyrost kapitału zależnie od konwencji kapitalizacji: rocznej, $m$-krotnej albo ciągłej. Przed obliczeniami trzeba ustalić konwencję. W zadaniach KNF występują wszystkie trzy: kupony roczne (marzec 2004, grudzień 2011), półroczne (grudzień 2010) i kapitalizacja ciągła (maj 2011).',
+      'Przy kapitalizacji ciągłej czynnik dyskontowy to $e^{-z t}$, gdzie $z$ – stopa ciągła, $t$ – czas w latach. Np. dla $z_1 = 4{,}5\\%$: $d_1 = e^{-0{,}045} = 0{,}95600$, a dla $z_3 = 5\\%$: $d_3 = e^{-0{,}15} = 0{,}86071$. Obligacja 2-letnia z kuponem 5% przy $z_1 = 4{,}5\\%$ i $z_2 = 4{,}8\\%$: $P = 5\\,e^{-0{,}045} + 105\\,e^{-0{,}096} = 100{,}169$.',
+      'Stopa ciągła 4,5% odpowiada rocznej stopie efektywnej $e^{0{,}045} - 1 = 4{,}603\\%$, a stopa roczna 8% – stopie ciągłej $\\ln 1{,}08 = 7{,}696\\%$.',
+      'Przy kapitalizacji ciągłej stopa forward jest liniowa w stopach spot: $f_{a,b} = \\dfrac{z_b\\,b - z_a\\,a}{b - a}$. Dla danych z maja 2011: $f_{4,5} = 5{,}3\\% \\cdot 5 - 5{,}2\\% \\cdot 4 = 5{,}70\\%$. Duration liczone przy kapitalizacji ciągłej jest równe duration zmodyfikowanemu, a wypukłość to $\\sum t^2 w_t$.',
+    ],
+    formulas: [
+      { label: 'Kapitalizacja m razy w roku', tex: 'FV = PV\\left(1+\\frac{r}{m}\\right)^{mT}' },
+      { label: 'Roczna stopa efektywna', tex: 'r_{ef} = \\left(1+\\frac{r}{m}\\right)^{m} - 1' },
+      { label: 'Kapitalizacja ciągła', tex: 'FV = PV\\,e^{zT}, \\qquad d_T = e^{-zT}' },
+      { label: 'Przeliczanie stopy ciągłej i rocznej', tex: 'z = \\ln(1+r), \\qquad r = e^{z} - 1' },
+      { label: 'Cena przy stopach spot z kapitalizacją ciągłą', tex: 'P = \\sum_{t=1}^{T} CF_t\\,e^{-z_t t}' },
+    ],
+    keyTakeaway:
+      'Najpierw ustal konwencję kapitalizacji, potem dyskontuj. Pomyłka w konwencji to najczęstsze źródło błędu w wyniku końcowym.',
+  },
+  {
     id: 'ytm',
-    title: '4. Rentowność do wykupu (YTM)',
+    title: '5. Rentowność do wykupu (YTM)',
     paragraphs: [
       'YTM to wewnętrzna stopa zwrotu (IRR): taka stopa $y$, przy której PV przepływów równa się cenie rynkowej (brudnej). Zakłada trzymanie do wykupu i reinwestycję kuponów po stopie $y$.',
       'Dla obligacji o więcej niż dwóch przepływach YTM wyznacza się iteracyjnie: liczymy cenę dla dwóch stóp, między którymi leży cena rynkowa, i interpolujemy liniowo (albo używamy kalkulatora: bisekcja, Newton).',
       'Szybkie przybliżenie do sprawdzenia wyniku: $YTM \\approx \\dfrac{C + (N-P)/T}{(N+P)/2}$ ($T$ – lata do wykupu).',
+      'Dwa przypadki da się policzyć bez iteracji. Jeden przepływ (obligacja zerokuponowa albo kuponowa na rok przed wykupem): $y = (C+N)/P - 1$. Dwa przepływy: po podstawieniu $v = 1/(1+y)$ równanie ceny staje się kwadratowe. Np. obligacja Y z egzaminu KNF z 18.12.2011 (2 lata, kupon 5%, cena 100,94): $105\\,v^2 + 5\\,v - 100{,}94 = 0$, stąd $v = 0{,}95696$ i $y = 4{,}498\\%$.',
+      'YTM w chwili sprzedaży, przy której stopa zwrotu w horyzoncie roku jest zerowa: kupon i cena sprzedaży muszą odtworzyć cenę zakupu, czyli $P_1 = P_0 - C$. Dla obligacji Y: $P_1 = 100{,}94 - 5 = 95{,}94$ i $y_1 = 105/95{,}94 - 1 = 9{,}44\\%$.',
     ],
     formulas: [
       { label: 'Definicja YTM', tex: 'P_{\\text{rynk}} = \\sum_{t=1}^{T} \\frac{CF_t}{(1+y)^t}' },
@@ -99,13 +120,18 @@ export const VALUATION_SECTIONS: readonly ValuationSection[] = [
         label: 'Interpolacja liniowa',
         tex: 'y \\approx y_1 + \\frac{P(y_1) - P}{P(y_1) - P(y_2)} \\cdot (y_2 - y_1)',
       },
+      {
+        label: 'Dwa przepływy, v = 1/(1+y)',
+        tex: '(C+N)\\,v^2 + C\\,v - P = 0 \;\\Rightarrow\; v = \\frac{-C + \\sqrt{C^2 + 4P(C+N)}}{2(C+N)}',
+      },
+      { label: 'YTM sprzedaży zerująca stopę zwrotu po roku', tex: 'y_1 = \\frac{C+N}{P_0 - C} - 1' },
     ],
     keyTakeaway:
       'YTM obligacji kuponowej jest „średnią” stóp spot. Nie jest właściwą stopą do wyceny pojedynczego przepływu.',
   },
   {
     id: 'miedzy-kuponami',
-    title: '5. Wycena między datami kuponów: cena brudna, czysta i odsetki narosłe',
+    title: '6. Wycena między datami kuponów: cena brudna, czysta i odsetki narosłe',
     paragraphs: [
       'W dniu rozliczenia, który wypada między kuponami, kupujący płaci cenę brudną (dirty, full price): PV wszystkich pozostałych przepływów na ten dzień. Sprzedający ma prawo do części bieżącego kuponu za czas, w którym trzymał obligację: to odsetki narosłe (AI, accrued interest).',
       'Kwotowana na rynku jest cena czysta (clean): cena brudna minus odsetki narosłe. Cena czysta nie skacze w dniu wypłaty kuponu, a cena brudna rośnie między kuponami i spada o kwotę kuponu w dniu jego wypłaty.',

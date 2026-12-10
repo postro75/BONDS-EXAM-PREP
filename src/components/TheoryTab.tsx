@@ -51,7 +51,7 @@ export function TheoryTab({
           <p className="max-w-2xl text-sm leading-relaxed text-slate-600 dark:text-slate-400 sm:text-base">
             {THEORY_TOPICS.length} zagadnień: stopy spot i bootstrapping, stopy terminowe, teorie struktury
             terminowej, wycena stopami spot, miary rentowności, całkowita stopa zwrotu, roll-down, ryzyko
-            stopy procentowej i obligacje w walucie obcej. Każdy temat ma krótkie wyprowadzenie
+            stopy procentowej, horyzont równy duration i obligacje w walucie obcej. Każdy temat ma krótkie wyprowadzenie
             lub przykład liczbowy. Zakładka zakłada znajomość zakładek Podstawy i Wycena. Oznaczaj
             przerobione tematy, aby śledzić postęp.
           </p>
