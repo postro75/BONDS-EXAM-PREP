@@ -3,7 +3,7 @@ import { BookOpen, ClipboardList, Download, GraduationCap, Lightbulb } from 'luc
 import examSource from '../content/egzaminyKnfObligacje.md?raw';
 import { ExamPart, parseExamFile } from '../utils/markdownMath';
 import type { TabId } from '../types';
-import { EXAM_SOLUTIONS_PDF, EXAM_THEORY, EXAM_THEORY_PDF, THEORY_MAP } from '../data/examTheory';
+import { EXAM_SOLUTIONS_PDF, EXAM_THEORY, EXAM_THEORY_PDF, LECTURE_PPTX, THEORY_MAP } from '../data/examTheory';
 import { TAB_LABELS } from '../data/navigation';
 import { MathTex } from './MathTex';
 
@@ -199,6 +199,14 @@ export function ExamsTab({ onNavigateTab }: { onNavigateTab?: (tab: TabId) => vo
         >
           <Download className="h-4 w-4" aria-hidden="true" />
           Pobierz PDF: 4 zadania z rozwiązaniami (23 s.)
+        </a>
+        <a
+          href={`${import.meta.env.BASE_URL}${LECTURE_PPTX}`}
+          download
+          className="ml-2 inline-flex h-9 items-center gap-1.5 rounded-lg border border-sky-700 bg-white px-3 text-sm font-medium text-sky-800 hover:bg-sky-50 dark:border-sky-500 dark:bg-slate-900 dark:text-sky-300 dark:hover:bg-slate-800"
+        >
+          <Download className="h-4 w-4" aria-hidden="true" />
+          Pobierz PPTX: wykład „Wycena obligacji” v13 (96 slajdów, 2,9 MB)
         </a>
       </div>
 
