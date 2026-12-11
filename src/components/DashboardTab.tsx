@@ -72,7 +72,7 @@ const TAB_HINTS: Partial<Record<TabId, string>> = {
   floatery: 'Floatery, obligacje zamienne, OAS',
   zadanie: 'Przykładowe zadania z rozwiązaniami',
   egzaminy: 'Zadania z II etapu z pełnymi rozwiązaniami',
-  kalkulator: 'Obligacje i stopy terminowe',
+  kalkulator: 'Cena, YTM, duration i krzywa dochodowości',
   wzory: 'Wszystkie wzory i oznaczenia',
   mapa: 'Cały materiał na jednej mapie',
   fiszki: 'Definicje i wzory',
@@ -82,6 +82,7 @@ const TAB_HINTS: Partial<Record<TabId, string>> = {
 const STUDY_PATH: { tab: TabId; label: string; hint: string }[] = NAV_GROUPS.flatMap((g) =>
   g.tabs.map((tab) => ({ tab, label: TAB_LABELS[tab], hint: TAB_HINTS[tab] ?? '' }))
 );
+
 
 const STUDY_GROUPS: {
   title: string;

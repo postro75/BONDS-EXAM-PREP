@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { BasicsTab } from './components/BasicsTab';
 import { AchievementsModal } from './components/AchievementsModal';
 import { AchievementToast } from './components/AchievementToast';
-import { CalculatorTab } from './components/CalculatorTab';
+import { EmbeddedCalculatorTab } from './components/EmbeddedCalculatorTab';
 import { DashboardTab } from './components/DashboardTab';
 import { ExamsTab } from './components/ExamsTab';
 import { MindMapTab } from './components/MindMapTab';
@@ -285,7 +285,7 @@ export default function App() {
         {activeTab === 'egzaminy' && <ExamsTab onNavigateTab={setActiveTab} />}
         {activeTab === 'mapa' && <MindMapTab onSelectTab={setActiveTab} />}
 
-        {activeTab === 'kalkulator' && <CalculatorTab />}
+        {activeTab === 'kalkulator' && <EmbeddedCalculatorTab />}
 
         {activeTab === 'wycena' && <ValuationTab />}
 
