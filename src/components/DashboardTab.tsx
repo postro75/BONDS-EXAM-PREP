@@ -2,6 +2,7 @@ import { ChangeEvent, useRef, useState } from 'react';
 import { AlertTriangle, ArrowRight, CheckCircle2, Download, HardDrive, Upload } from 'lucide-react';
 import { FLASHCARDS } from '../data/flashcards';
 import { THEORY_TOPICS } from '../data/theory';
+import { UsageGuide } from './UsageGuide';
 import { StoredProgress, TabId } from '../types';
 import { NAV_GROUPS, TAB_LABELS } from '../data/navigation';
 import {
@@ -280,6 +281,9 @@ export function DashboardTab({
           ))}
         </div>
       </section>
+
+      {/* Przewodnik: jak korzystać ze strony */}
+      <UsageGuide defaultOpen={!hasAnyProgress} onNavigateTab={onNavigateTab} />
 
       {/* Zapis postępu */}
       <section
