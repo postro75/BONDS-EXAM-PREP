@@ -3,7 +3,7 @@ import { BookOpen, ClipboardList, Download, GraduationCap, Lightbulb } from 'luc
 import examSource from '../content/egzaminyKnfObligacje.md?raw';
 import { ExamPart, parseExamFile } from '../utils/markdownMath';
 import type { TabId } from '../types';
-import { EXAM_THEORY, EXAM_THEORY_PDF, THEORY_MAP } from '../data/examTheory';
+import { EXAM_SOLUTIONS_PDF, EXAM_THEORY, EXAM_THEORY_PDF, THEORY_MAP } from '../data/examTheory';
 import { TAB_LABELS } from '../data/navigation';
 import { MathTex } from './MathTex';
 
@@ -192,6 +192,14 @@ export function ExamsTab({ onNavigateTab }: { onNavigateTab?: (tab: TabId) => vo
           wzorami, a w części „Teoria do zadania” kluczowe wzory i odnośniki do teorii na stronie.
           Najpierw spróbuj rozwiązać zadanie samodzielnie, potem porównaj wynik.
         </p>
+        <a
+          href={`${import.meta.env.BASE_URL}${EXAM_SOLUTIONS_PDF}`}
+          download
+          className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-sky-700 bg-sky-700 px-3 text-sm font-medium text-white hover:bg-sky-800 dark:border-sky-500 dark:bg-sky-600"
+        >
+          <Download className="h-4 w-4" aria-hidden="true" />
+          Pobierz PDF: 4 zadania z rozwiązaniami (23 s.)
+        </a>
       </div>
 
       <TheoryMapSection onNavigateTab={onNavigateTab} />

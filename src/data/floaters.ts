@@ -387,14 +387,17 @@ export const FL_SECTIONS: readonly DcSection[] = [
       steps: [
         {
           text: 'Spread zwykły 95 p.b., OAS 145 p.b., YTM bonów 3%. Obligacja bez opcji o tym samym ryzyku kredytowym dawałaby 4,45%, a Y daje 3,95%:',
-          tex: '\\text{koszt opcji} = 95 - 145 = -50 \\text{ p.b.} \;\\Rightarrow\; \\text{wartość opcji put} = 50 \\text{ p.b. p.a.}',
+          tex: '\\text{koszt opcji} = 95 - 145 = -50 \\text{ p.b.} \;\\Rightarrow\; \\text{korzyść inwestora} = +50 \\text{ p.b. p.a. (w jednostkach spreadu)}',
+        },
+        {
+          text: 'To miara spreadowa, a nie cena pieniężna opcji. W zadaniu użyto spreadu zwykłego; w wycenie modelowej porównuje się zwykle Z-spread i OAS.',
         },
         {
           text: 'Przeliczenie orientacyjne na cenę przez duration zmodyfikowane:',
           tex: '\\dfrac{\\Delta P}{P} \\approx MD \\cdot 0{,}50\\% = \\dfrac{1{,}95}{1{,}045} \\cdot 0{,}50\\% \\approx 0{,}93\\%',
         },
         {
-          text: 'Wycena dokładna przepływów Y (5; 105): przy 3,95% cena 101,98, przy 4,45% cena 101,03, czyli ok. 0,94%. Wartość opcji to ok. 0,9–1% ceny. Wzrost zmienności stóp zwiększa wartość opcji put, więc cena Y rośnie, a przy niezmienionym OAS spread zwykły się zmniejsza.',
+          text: 'Wycena dokładna przepływów Y (5; 105): przy 3,95% cena 101,98, przy 4,45% cena 101,03, czyli ok. 0,94%. Orientacyjnie opcja jest warta ok. 0,9–1% ceny. Przy pozostałych parametrach niezmienionych wzrost zmienności stóp co do zasady zwiększa wartość opcji put, więc przy niezmienionym OAS modelowa cena Y rośnie (a jej spread zwykły maleje).',
         },
       ],
     },
