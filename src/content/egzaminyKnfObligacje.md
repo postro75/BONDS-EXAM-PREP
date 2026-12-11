@@ -121,7 +121,7 @@ $$r_{XYZ}=\left(\frac{113{,}39}{100}\right)^{1/2}-1=\boxed{6{,}48\%}$$
 
 ABC wygrywa o ok. 0,15 p.p. rocznie.
 
-*Wariant interpretacyjny* (każda obligacja zachowuje swoją YTM + 1 p.p., bez „zjazdu po krzywej”): $r_{ABC}=5{,}79\%$, $r_{XYZ}=5{,}64\%$ – wniosek ten sam.
+*Wariant alternatywny (analiza wrażliwości):* bez roll-down, przy stałej YTM każdej obligacji + 1 p.p., uzyskuje się $r_{ABC}=5{,}79\%$ i $r_{XYZ}=5{,}64\%$. Nie jest to rozwiązanie scenariusza głównego.
 
 ### 6. Czynniki różnicujące i upodabniające ABC i XYZ (20 pkt)
 
@@ -137,7 +137,7 @@ ABC wygrywa o ok. 0,15 p.p. rocznie.
 - **ryzyko zmiany kształtu krzywej:** ABC zależy od krótkiego i długiego końca krzywej, XYZ od jej środka, więc wzrost nachylenia i spłaszczenie działają na nie inaczej;
 - **dochód z kuponów i roll-down:** różne kupony (8% i 5,5% vs 6,5%) i różny efekt zjazdu po krzywej.
 
-**Wpływ na stopę zwrotu:** przy równoległym szoku (pkt 5) przewagę daje większa wypukłość ABC; przy zmianie kształtu krzywej (pkt 7) decyduje położenie przepływów na krzywej.
+**Wpływ na stopę zwrotu:** w pkt 5 ceny sprzedaży obu portfeli po 2 latach wynoszą 100, więc o wyniku decydują wyłącznie kupony i ich reinwestycja. Przewagę ABC daje **wyższy średni kupon**: $0{,}463\cdot8\%+0{,}537\cdot5{,}5\%=6{,}66\%$ wobec $6{,}50\%$ dla XYZ, a nie większa wypukłość (przewaga ABC, 0,15 p.p., jest nawet nieco mniejsza niż bez zmiany krzywej, 0,17 p.p.). Wypukłość ma znaczenie, gdy cena w horyzoncie odbiega od nominału. Przy zmianie kształtu krzywej (pkt 7) decyduje położenie przepływów na krzywej i roll-down.
 
 ### 7. Wzrost nachylenia krzywej tuż przed zbudowaniem portfeli: $y=x+2$ (25 pkt)
 
@@ -170,9 +170,9 @@ Duration przy nowej krzywej: $D_{ABC}\approx0{,}463\cdot5{,}58+0{,}537\cdot1{,}9
 ### 8. Interpretacja: XYZ w pkt 5 vs pkt 7 (10 pkt)
 
 - XYZ w pkt 5: $6{,}48\%$, w pkt 7: $7{,}66\%$.
-- W pkt 5 szok następuje **po** zakupie (kupno po 100). Wzrost stóp obniża cenę sprzedaży, a jedyną rekompensatą jest wyższa stopa reinwestycji kuponu. Horyzont 2 lata jest krótszy od duration 3,65, więc przeważa strata cenowa.
+- W pkt 5 wzrost rentowności następuje **po** zakupie i obniża bieżącą wycenę. Jednak po dwóch latach YTM dla pozostałych terminów odpowiada kuponom, więc ceny sprzedaży wynoszą 100. O wyniku decydują kupony, reinwestycja i przyjęta ścieżka krzywej.
 - W pkt 7 krzywa zmienia się **przed** zakupem. Inwestor kupuje obligację 4-letnią już przy YTM 6% (cena 101,73), a przez 2 lata obligacja „zjeżdża” po stromej krzywej z 6% do 4% (jako obligacja 2-letnia), co daje duży zysk kapitałowy (roll-down). Niska stopa reinwestycji (3%) ma tu niewielkie znaczenie.
-- Wniosek: o stopie zwrotu decyduje nie tylko poziom stóp, ale też moment zmiany względem zakupu i **kształt** krzywej. Stroma krzywa, która nie zmienia się w okresie inwestycji, daje premię z roll-down. Portfel z większą wypukłością i ekspozycją na długi koniec krzywej (ABC) wypadł lepiej od XYZ w obu scenariuszach.
+- Wniosek: o stopie zwrotu decyduje nie tylko poziom stóp, ale też moment zmiany względem zakupu i **kształt** krzywej. Stroma krzywa, która nie zmienia się w okresie inwestycji, daje premię z roll-down. Portfel z wyższym średnim kuponem i ekspozycją na długi koniec krzywej (ABC) wypadł lepiej od XYZ w obu scenariuszach.
 
 ## C. Instrukcja rozwiązania krok po kroku (wzory)
 
@@ -285,7 +285,7 @@ $$D_{\text{portf}}=\sum_i w_i D_i=0{,}463\cdot5{,}62+0{,}537\cdot1{,}95=3{,}65=D
 
 ### Pytanie 6 – co różni i co łączy portfele
 
-Pytanie opisowe. Schemat odpowiedzi: (a) wspólne – to samo duration (15), ta sama wartość i horyzont; (b) różne – wypukłość (wzór 10: barbell ma większą), rozkład przepływów w czasie, ryzyko reinwestycji, wrażliwość na zmianę **kształtu** krzywej; (c) wpływ na stopę zwrotu – przy równoległym szoku wygrywa wyższa wypukłość (wzór 11).
+Pytanie opisowe. Schemat odpowiedzi: (a) wspólne – to samo duration (15), ta sama wartość i horyzont; (b) różne – wypukłość (wzór 10: barbell ma większą), rozkład przepływów w czasie, ryzyko reinwestycji, wrażliwość na zmianę **kształtu** krzywej; (c) wpływ na stopę zwrotu – w pkt 5 ceny sprzedaży po 2 latach wynoszą 100, więc przewagę ABC daje wyższy średni kupon (6,66% wobec 6,50%), a nie wypukłość; wypukłość (wzór 11) ma znaczenie, gdy cena w horyzoncie odbiega od nominału.
 
 ### Pytanie 7 – wzrost nachylenia krzywej przed zakupem ($y=x+2$)
 
@@ -299,7 +299,7 @@ Pytanie opisowe. Schemat odpowiedzi: (a) wspólne – to samo duration (15), ta 
 
 ### Pytanie 8 – interpretacja
 
-Porównaj XYZ: 6,48% (pkt 5) vs 7,66% (pkt 7). Klucz: w pkt 5 zmiana stóp następuje **po** zakupie (strata cenowa), w pkt 7 – **przed** zakupem (kupujesz tańszą/droższą obligację, a potem zarabiasz na „zjeździe po stromej krzywej”, ang. roll-down).
+Porównaj XYZ: 6,48% (pkt 5) i 7,66% (pkt 7). W pkt 5 rentowności rosną **po** zakupie, lecz po dwóch latach cena sprzedaży wynosi 100; nie występuje końcowa strata na cenie. W pkt 7 krzywa zmienia się **przed** zakupem, a utrzymanie jej nachylenia daje efekt „zjazdu po krzywej” (ang. roll-down).
 
 
 # 2. Egzamin II etap, 12 grudnia 2010 – Zadanie 4
@@ -377,11 +377,11 @@ $$r_H=2\left[\left(\frac{W(H)}{P_0}\right)^{\frac{1}{2H}}-1\right]=2\left[\left(
 
 Efektywnie w skali roku: $\left(\frac{1937{,}13}{1135{,}90}\right)^{1/6{,}77}-1=8{,}20\%$.
 
-Wniosek: w horyzoncie równym duration inwestor uzyskuje praktycznie obiecane 8%. Zysk z wyższej ceny obligacji kompensuje niższą stopę reinwestycji (efekt immunizacji).
+Wniosek: przy $H=D=6{,}77$ roku stopa zwrotu wynosi około 8,04% nominalnie. Jest to wynik bliski 8%, lecz nie dokładna immunizacja. Dla tego scenariusza horyzont dający dokładnie 8% wynosi około 6,90 roku.
 
 ### 1.4 Optymalny horyzont inwestycyjny (30 pkt)
 
-Optymalny (immunizujący) horyzont to taki, przy którym **efekt cenowy i efekt reinwestycji się znoszą**, czyli zrealizowana stopa zwrotu jest równa pierwotnej YTM 8%.
+W tym zadaniu „optymalny” oznacza **horyzont immunizujący**: efekt cenowy i efekt reinwestycji się znoszą, a zrealizowana stopa zwrotu jest równa początkowej YTM 8%. Nie oznacza to horyzontu maksymalizującego annualizowaną stopę zwrotu.
 
 Wartość po roku, gdyby stopy zostały na poziomie 8%:
 
@@ -399,7 +399,7 @@ Zrealizowana stopa zwrotu (nominalna, kapitalizacja półroczna) dla różnych h
 |---|---|---|---|---|---|---|---|---|---|---|
 | $r_H$ | 20,21% | 12,99% | 10,63% | 9,46% | 8,77% | 8,30% | **8,00%** | 7,97% | 7,72% | 7,38% |
 
-**Odpowiedź:** optymalny horyzont wynosi ok. **6,9 roku**. Jest bliski duration obligacji: 6,77 roku liczone na dziś albo $1+6{,}32=7{,}32$ roku, jeśli duration liczyć w chwili zmiany stóp. Różnica wynika z dużej zmiany stóp (200 p.b.) i wypukłości, bo reguła „horyzont = duration” jest dokładna tylko dla małych zmian. Przy krótszym horyzoncie inwestor zarabia więcej niż 8% (zysk kapitałowy), przy dłuższym mniej (niższa reinwestycja).
+**Odpowiedź:** horyzont immunizujący wynosi **6,90 roku** (przy zmianie YTM po roku). Początkowe duration to 6,77 roku – są to różne wielkości, bo reguła „horyzont = duration” jest dokładna tylko dla małych zmian stóp tuż po zakupie, a tu zmiana jest duża (200 p.b.) i następuje po roku. Przy krótszym horyzoncie inwestor zarabia więcej niż 8% (zysk kapitałowy), przy dłuższym mniej (niższa reinwestycja). Przy znanym spadku rentowności najwyższa annualizowana stopa zwrotu w tabeli przypada na $H=1$ rok (20,21%).
 
 ## C. Instrukcja rozwiązania krok po kroku (wzory)
 
@@ -582,9 +582,9 @@ Porównanie wszystkich par:
 | bon + obligacja 2-letnia | 9,70% / 90,30% | 518,9 + 4611,7 | 3,580 < 4,085 | ✘ |
 | obligacja 2-letnia + obligacja 5-letnia | 103,57% / −3,57% | 5289,4 + (−186,0), krótka sprzedaż obligacji 5-letniej | 3,216 < 4,085 | ✘ |
 
-**Odpowiedź 1.1:** portfel z ok. **4050 bonów rocznych** (387,2 tys. PLN) i ok. **1266 obligacji 5-letnich** (124,3 tys. PLN). Ma taką samą wartość bieżącą i duration jak zobowiązania oraz większą wypukłość, więc chroni przed równoległymi przesunięciami krzywej.
+**Odpowiedź 1.1:** portfel z ok. **4050 bonów rocznych** (387,2 tys. PLN) i ok. **1266 obligacji 5-letnich** (124,3 tys. PLN) spełnia lokalne warunki Redingtona: PV aktywów = PV zobowiązań, duration są równe, a wypukłość aktywów jest większa. Nie gwarantuje to pokrycia każdej płatności w terminie ani ochrony przy dowolnych zmianach krzywej.
 
-Test (Python): po przesunięciu całej krzywej o $\Delta$ nadwyżka aktywów nad zobowiązaniami
+Sprawdzenie: po przesunięciu całej krzywej o $\Delta$ nadwyżka aktywów nad zobowiązaniami
 
 $$S(\Delta)=\sum_a n_a\sum_t CF_{a,t}\,e^{-(z_t+\Delta)t}-\sum_t L_t\,e^{-(z_t+\Delta)t}$$
 
@@ -608,7 +608,7 @@ $$w_5=\frac{D_L-w_1\cdot1-(1-w_1)D_2}{D_5-D_2},\qquad w_2=1-w_1-w_5,\qquad C_A=w
 - **Wypukłość aktywów rośnie, gdy przepływy są bardziej rozproszone wokół duration** (strategia barbell: bon + długa obligacja). Portfel skupiony (bullet, głównie obligacja 2-letnia) ma wypukłość mniejszą niż zobowiązania, więc przy dużych zmianach stóp powstanie niedobór.
 - Warunek Redingtona $C_A\ge C_L$ jest spełniony, gdy udział bonu wynosi co najmniej ok. 23%. Im większa wypukłość, tym większa nadwyżka przy równoległych szokach.
 - **Ale:** bardzo duża wypukłość (barbell) oznacza większe narażenie na **nierównoległe** zmiany krzywej (np. wzrost stóp krótkich przy spadku długich) oraz większe ryzyko reinwestycji i sprzedaży długiej obligacji przed terminem. Immunizację trzeba okresowo rebalansować, bo duration aktywów i zobowiązań zmienia się w czasie w różnym tempie.
-- Alternatywa to **dopasowanie przepływów (cash-flow matching)**, ale w tym zadaniu nie da się go zrobić dokładnie (brak instrumentu 3-letniego), dlatego stosujemy immunizację.
+- Alternatywa: ścisłe **dopasowanie przepływów (cash-flow matching)** nie jest tu dostępne bez dodatkowych operacji. Wcześniejsze wpływy można jednak gromadzić lub reinwestować, aby finansować zobowiązania.
 
 ## C. Instrukcja rozwiązania krok po kroku (wzory)
 
@@ -794,21 +794,21 @@ Interpretacja: przewaga dochodowa obligacji USD (ok. 1,98 p.p.) zniknie, jeśli 
 ### 1.3 Wartość wbudowanej opcji put i wpływ zmienności (35 pkt)
 
 - Spread zwykły Y nad bonami: **95 p.b.** Obejmuje ryzyko kredytowe **i** wartość opcji.
-- OAS: **145 p.b.** To premia za ryzyko kredytowe (i płynności) po „usunięciu” opcji.
+- OAS: **145 p.b.** To sama premia za ryzyko kredytowe, po „usunięciu” opcji.
 
 $$\text{spread}=OAS+\text{koszt opcji}\ \Rightarrow\ \text{koszt opcji}=95-145=-50\ \text{pb}$$
 
-Ujemny koszt opcji oznacza, że opcja jest **korzystna dla posiadacza** obligacji (put: inwestor może odsprzedać obligację emitentowi po 100). **Wartość wbudowanej opcji put wynosi 50 p.b. p.a.** Inwestor płaci za nią, akceptując rentowność o 50 p.b. niższą, niż wynikałoby z samego ryzyka kredytowego. W założeniach pkt 1.3 rentowność Y to $3\%+0{,}95\%=3{,}95\%$, a obligacja bez opcji o tym samym ryzyku kredytowym musiałaby dawać $3\%+1{,}45\%=4{,}45\%$.
+Ujemny koszt opcji oznacza **korzyść dla posiadacza** obligacji putable (inwestor może odsprzedać obligację emitentowi po 100). W jednostkach spreadu: 145 p.b. OAS − 95 p.b. spreadu zwykłego = **50 p.b. p.a.** Nie jest to bezpośrednia cena pieniężna opcji. Uproszczenie zadania wykorzystuje spread zwykły; w wycenie modelowej porównuje się zwykle Z-spread i OAS.
 
 Orientacyjnie w cenie:
 
-$$\frac{\Delta P}{P}\approx MD\cdot0{,}50\%=\frac{1{,}95}{1{,}045}\cdot0{,}5\%\approx1{,}87\cdot0{,}5\%\approx0{,}93\%\ \text{wartości nominalnej}$$
+$$\frac{\Delta P}{P}\approx MD\cdot0{,}50\%=\frac{1{,}95}{1{,}045}\cdot0{,}5\%\approx1{,}87\cdot0{,}5\%\approx0{,}93\%\ \text{ceny obligacji}$$
 
-**Wzrost zmienności stóp procentowych** zwiększa wartość opcji put (jak każdej opcji), a więc i wartość obligacji z opcją put:
+**Wzrost zmienności stóp procentowych** – przy pozostałych parametrach niezmienionych – co do zasady zwiększa wartość opcji put przysługującej inwestorowi, a tym samym wartość obligacji putable:
 
 $$P_Y=P_{\text{bez opcji}}+P_{put},\qquad \frac{\partial P_{put}}{\partial\sigma}>0\ \Rightarrow\ \sigma\uparrow\ \Rightarrow\ P_Y\uparrow$$
 
-Przy niezmienionym OAS spread zwykły spadnie, a cena Y wzrośnie.
+Przy niezmienionym OAS modelowa cena obligacji putable wzrasta.
 
 ## C. Instrukcja rozwiązania krok po kroku (wzory)
 
@@ -879,7 +879,7 @@ $$S_1=S_0\cdot\frac{1+R_U^{USD}}{1+R_Y}=1{,}34\cdot\frac{1{,}07923}{1{,}05946}=1
 
 $$\text{spread}=OAS+\text{koszt opcji}\Rightarrow\text{koszt opcji}=95-145=-50\ \text{pb} \tag{11}$$
 
-**Krok 2. Interpretacja znaku:** ujemny koszt = opcja należy do **inwestora** (put) → jej wartość dla posiadacza = **+50 p.b. p.a.**
+**Krok 2. Interpretacja:** koszt opcji w konwencji spread − OAS wynosi −50 p.b., czyli korzyść inwestora wynosi **+50 p.b. p.a.** w jednostkach spreadu, a nie w cenie.
 
 **Krok 3. Przeliczenie orientacyjne na cenę** (wzór z duration):
 
@@ -889,3 +889,4 @@ $$\Delta P/P\approx MD\cdot0{,}50\%=\frac{1{,}95}{1{,}045}\cdot0{,}5\%\approx1{,
 
 $$P_{Y}=P_{\text{bez opcji}}+P_{put},\qquad \frac{\partial P_{put}}{\partial\sigma}>0\Rightarrow\sigma\uparrow\ \Rightarrow\ P_Y\uparrow \tag{13}$$
 
+*Źródła metodyczne: FinsRise, Redington’s Immunisation Conditions (2026); FinsRise, Option-Adjusted Spread for CFA Level II (2026). Wartość opcji 50 p.b. jest miarą spreadową w uproszczeniu zadania.*
