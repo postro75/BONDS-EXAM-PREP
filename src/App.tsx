@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { BasicsTab } from './components/BasicsTab';
 import { AchievementsModal } from './components/AchievementsModal';
 import { AchievementToast } from './components/AchievementToast';
@@ -26,6 +26,7 @@ import { THEORY_TOPICS } from './data/theory';
 import { useLocalStorage } from './hooks/useLocalStorage';
 import { preloadSounds } from './utils/sounds';
 import { ReactionPopup } from './components/ReactionPopup';
+import { TourOverlay } from './components/TourOverlay';
 import { QuizHistoryEntry, QuizPool, StoredProgress, TabId, ThemeMode } from './types';
 
 const POOL_QUESTION_IDS: Record<QuizPool, Set<number>> = {
@@ -58,6 +59,9 @@ export default function App() {
     'obligacje_progress_v1',
     INITIAL_PROGRESS
   );
+  const [tourDone, setTourDone] = useLocalStorage<boolean>('obligacje_tour_done', false);
+  const [tourOpen, setTourOpen] = useState(false);
+  const autoTourChecked = useRef(false);
   const [confirmResetAll, setConfirmResetAll] = useState(false);
   const [achievementsOpen, setAchievementsOpen] = useState(false);
   const [toastAchievement, setToastAchievement] = useState<EvaluatedAchievement | null>(null);
@@ -67,6 +71,31 @@ export default function App() {
     () => achievements.filter((a) => a.unlocked).length,
     [achievements]
   );
+
+  // Wycieczka po stronie: sama startuje tylko przy pierwszej wizycie (brak zapisanego postępu)
+  useEffect(() => {
+    if (autoTourChecked.current) return;
+    autoTourChecked.current = true;
+    const isNewVisitor =
+      progress.completedTheoryIds.length === 0 &&
+      progress.knownFlashcardIds.length === 0 &&
+      progress.reviewFlashcardIds.length === 0 &&
+      progress.quizHistory.length === 0 &&
+      (progress.unlockedAchievementIds ?? []).length === 0;
+    if (tourDone || !isNewVisitor || activeTab !== 'start') return;
+    const timer = window.setTimeout(() => setTourOpen(true), 900);
+    return () => window.clearTimeout(timer);
+  }, [tourDone, progress, activeTab]);
+
+  // Wycieczka dotyczy ekranu Start: zamykamy ją, gdy ktoś zmieni zakładkę
+  useEffect(() => {
+    if (activeTab !== 'start') setTourOpen(false);
+  }, [activeTab]);
+
+  const closeTour = () => {
+    setTourOpen(false);
+    setTourDone(true);
+  };
 
   // Tematy teorii przeniesione do innych zakładek nie liczą się już do postępu
   useEffect(() => {
@@ -197,6 +226,7 @@ export default function App() {
   return (
     <div className="flex min-h-screen flex-col overflow-x-clip bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
       <ReactionPopup />
+      <TourOverlay open={tourOpen} onClose={closeTour} />
       <Header
         activeTab={activeTab}
         onSelectTab={(tab) => {
@@ -222,6 +252,7 @@ export default function App() {
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
             onOpenAchievements={() => setAchievementsOpen(true)}
+            onStartTour={() => setTourOpen(true)}
           />
         )}
 

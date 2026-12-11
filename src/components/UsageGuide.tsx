@@ -1,118 +1,47 @@
-import { ArrowRight, BookOpen, Calculator, GraduationCap, HardDrive, Lightbulb, Moon, RotateCcw, Target, Volume2 } from 'lucide-react';
-import type { ComponentType, ReactNode } from 'react';
+import {
+  ArrowRight,
+  BookOpen,
+  Calculator,
+  Download,
+  GraduationCap,
+  HardDrive,
+  Lightbulb,
+  Moon,
+  Play,
+  RotateCcw,
+  Target,
+  Volume2,
+} from 'lucide-react';
+import type { ComponentType } from 'react';
 import type { TabId } from '../types';
 import { TAB_LABELS } from '../data/navigation';
+import {
+  GUIDE_LOOP,
+  GUIDE_PLANS,
+  GUIDE_SCREEN_LEGEND,
+  GUIDE_TIPS,
+  type GuideIcon,
+} from '../data/usageGuide';
+import { GUIDE_CHEATSHEET_PDF } from '../data/examTheory';
 
 interface UsageGuideProps {
   /** Rozwinięty od razu (np. dla osoby bez zapisanego postępu). */
   defaultOpen: boolean;
   onNavigateTab: (tab: TabId) => void;
+  onStartTour: () => void;
 }
 
 type IconType = ComponentType<{ className?: string; 'aria-hidden'?: boolean | 'true' | 'false' }>;
 
-const LOOP: { n: number; title: string; where: string; what: string; tabs: TabId[]; icon: IconType }[] = [
-  {
-    n: 1,
-    title: 'Poznaj',
-    where: 'Nauka',
-    what: 'Czytaj po kolei. Przy każdym temacie masz wyprowadzenie i krótkie „najważniejsze”.',
-    tabs: ['podstawy', 'wycena', 'teoria', 'duration', 'floatery'],
-    icon: BookOpen,
-  },
-  {
-    n: 2,
-    title: 'Przećwicz',
-    where: 'Ćwiczenia',
-    what: 'Najpierw licz sam, potem porównaj z rozwiązaniem. Kalkulatorem sprawdzaj wyniki.',
-    tabs: ['zadanie', 'kalkulator'],
-    icon: Calculator,
-  },
-  {
-    n: 3,
-    title: 'Zmierz się z egzaminem',
-    where: 'Ćwiczenia',
-    what: 'Zacznij od przeglądu czterech zadań, potem rozwiązuj je w proponowanej tam kolejności.',
-    tabs: ['egzaminy'],
-    icon: GraduationCap,
-  },
-  {
-    n: 4,
-    title: 'Utrwal',
-    where: 'Powtórka',
-    what: 'Fiszki po kilka minut dziennie, test na koniec bloku, wzory i mapa myśli przed egzaminem.',
-    tabs: ['fiszki', 'test', 'wzory', 'mapa'],
-    icon: RotateCcw,
-  },
-];
-
-const SCREEN_LEGEND: { n: number; title: string; text: string }[] = [
-  {
-    n: 1,
-    title: 'Menu',
-    text: 'Trzy grupy w kolejności nauki: Nauka, Ćwiczenia, Powtórka. Na telefonie to przewijany pasek zakładek pod nagłówkiem.',
-  },
-  { n: 2, title: 'Dźwięk i tryb ciemny', text: 'Wyciszysz dźwięki reakcji i przełączysz motyw jasny/ciemny.' },
-  {
-    n: 3,
-    title: 'Treść i odnośniki',
-    text: 'Przy zadaniach odnośniki „Przejdź do teorii →” prowadzą do brakującej wiedzy i pozwalają wrócić.',
-  },
-  {
-    n: 4,
-    title: 'Postęp: teoria i fiszki',
-    text: 'Pierścienie w stopce pokazują, ile masz za sobą. Kliknięcie przenosi do odpowiedniej zakładki.',
-  },
-  { n: 5, title: 'Odznaki', text: 'Pierścień z odznakami otwiera listę osiągnięć i tego, co jeszcze zostało.' },
-];
-
-const TIPS: { title: string; text: ReactNode; icon: IconType }[] = [
-  {
-    title: 'Postęp jest tylko w tej przeglądarce',
-    text: 'Strona nie ma kont. Raz na jakiś czas pobierz plik z postępem, a na innym urządzeniu go wczytaj.',
-    icon: HardDrive,
-  },
-  {
-    title: 'Najpierw licz, potem odkrywaj',
-    text: 'W Egzaminach KNF nie klikaj od razu „Pokaż rozwiązanie”. Spróbuj sam, dopiero potem porównaj.',
-    icon: Target,
-  },
-  {
-    title: 'Błędy to materiał do nauki',
-    text: 'W teście użyj trybu „Powtórka błędnych”. Quiz z wyjaśnieniami pokazuje, dlaczego odpowiedź była zła.',
-    icon: RotateCcw,
-  },
-  {
-    title: 'Utknąłeś w zadaniu? Wróć do teorii',
-    text: 'W Egzaminach KNF zakładka „Teoria do zadania” zbiera wzory i odnośniki do potrzebnych tematów.',
-    icon: BookOpen,
-  },
-  {
-    title: 'Wzory i mapa jako ściąga',
-    text: 'Zakładka Wzory zbiera wszystkie wzory w jednym miejscu, a Mapa myśli pokazuje, jak tematy się łączą.',
-    icon: Lightbulb,
-  },
-];
-
-const PLANS: { title: string; subtitle: string; steps: { when: string; what: string }[] }[] = [
-  {
-    title: 'Sprint: 3 dni',
-    subtitle: 'Gdy egzamin jest blisko',
-    steps: [
-      { when: 'Dzień 1', what: 'Wzory oraz Duration i immunizacja' },
-      { when: 'Dzień 2', what: 'Egzaminy KNF: przegląd i cztery zadania' },
-      { when: 'Dzień 3', what: 'Fiszki i Test, na końcu „Powtórka błędnych”' },
-    ],
-  },
-  {
-    title: 'Spokojnie: 2 tygodnie',
-    subtitle: 'Nauka od podstaw',
-    steps: [
-      { when: 'Tydzień 1', what: 'Jedna zakładka z grupy Nauka dziennie, plus kilka fiszek' },
-      { when: 'Tydzień 2', what: 'Zadania, Egzaminy KNF, Test i Mapa myśli' },
-    ],
-  },
-];
+const ICONS: Record<GuideIcon, IconType> = {
+  book: BookOpen,
+  calculator: Calculator,
+  exam: GraduationCap,
+  repeat: RotateCcw,
+  save: HardDrive,
+  target: Target,
+  bulb: Lightbulb,
+};
 
 function Marker({ n, className = '' }: { n: number; className?: string }) {
   return (
@@ -198,7 +127,7 @@ function TabLink({ tab, onNavigateTab }: { tab: TabId; onNavigateTab: (tab: TabI
   );
 }
 
-export function UsageGuide({ defaultOpen, onNavigateTab }: UsageGuideProps) {
+export function UsageGuide({ defaultOpen, onNavigateTab, onStartTour }: UsageGuideProps) {
   return (
     <details
       open={defaultOpen}
@@ -221,14 +150,33 @@ export function UsageGuide({ defaultOpen, onNavigateTab }: UsageGuideProps) {
       </summary>
 
       <div className="space-y-8 border-t border-slate-100 p-5 dark:border-slate-800">
+        <div className="flex flex-wrap gap-2">
+          <button
+            type="button"
+            onClick={onStartTour}
+            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-sky-700 bg-sky-700 px-3 text-sm font-medium text-white hover:bg-sky-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600 dark:border-sky-500 dark:bg-sky-600"
+          >
+            <Play className="h-4 w-4" aria-hidden="true" />
+            Uruchom wycieczkę po stronie (1 min)
+          </button>
+          <a
+            href={`${import.meta.env.BASE_URL}${GUIDE_CHEATSHEET_PDF}`}
+            download
+            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-sky-700 bg-white px-3 text-sm font-medium text-sky-800 hover:bg-sky-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600 dark:border-sky-500 dark:bg-slate-900 dark:text-sky-300 dark:hover:bg-slate-800"
+          >
+            <Download className="h-4 w-4" aria-hidden="true" />
+            Pobierz ściągę PDF (1 strona)
+          </a>
+        </div>
+
         {/* 1. Pętla nauki */}
         <section aria-labelledby="guide-loop" className="space-y-3">
           <h3 id="guide-loop" className="text-base font-semibold text-slate-900 dark:text-slate-100">
             Cztery kroki: poznaj, przećwicz, sprawdź się, utrwal
           </h3>
           <ol className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {LOOP.map((s, i) => {
-              const Icon = s.icon;
+            {GUIDE_LOOP.map((s, i) => {
+              const Icon = ICONS[s.icon];
               return (
                 <li
                   key={s.n}
@@ -250,7 +198,7 @@ export function UsageGuide({ defaultOpen, onNavigateTab }: UsageGuideProps) {
                       <TabLink key={t} tab={t} onNavigateTab={onNavigateTab} />
                     ))}
                   </div>
-                  {i < LOOP.length - 1 && (
+                  {i < GUIDE_LOOP.length - 1 && (
                     <ArrowRight
                       className="absolute -right-2.5 top-1/2 hidden h-4 w-4 -translate-y-1/2 text-slate-400 lg:block"
                       aria-hidden="true"
@@ -274,7 +222,7 @@ export function UsageGuide({ defaultOpen, onNavigateTab }: UsageGuideProps) {
           <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-2">
             <ScreenMap />
             <ol className="space-y-2.5">
-              {SCREEN_LEGEND.map((l) => (
+              {GUIDE_SCREEN_LEGEND.map((l) => (
                 <li key={l.n} className="flex gap-3">
                   <span className="font-mono-num mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-sky-700 text-xs font-bold text-white dark:bg-sky-500 dark:text-slate-950">
                     {l.n}
@@ -294,8 +242,8 @@ export function UsageGuide({ defaultOpen, onNavigateTab }: UsageGuideProps) {
             Pięć wskazówek
           </h3>
           <ul className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
-            {TIPS.map((t, i) => {
-              const Icon = t.icon;
+            {GUIDE_TIPS.map((t, i) => {
+              const Icon = ICONS[t.icon];
               const isSave = i === 0;
               return (
                 <li
@@ -334,7 +282,7 @@ export function UsageGuide({ defaultOpen, onNavigateTab }: UsageGuideProps) {
             Propozycje planów nauki
           </h3>
           <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-            {PLANS.map((p) => (
+            {GUIDE_PLANS.map((p) => (
               <div
                 key={p.title}
                 className="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-950/40"

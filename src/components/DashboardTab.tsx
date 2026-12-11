@@ -21,6 +21,7 @@ interface DashboardTabProps {
   onImportProgress: (progress: StoredProgress) => void;
   onNavigateTab: (tab: TabId) => void;
   onOpenAchievements: () => void;
+  onStartTour: () => void;
 }
 
 function pct(done: number, total: number): number {
@@ -101,6 +102,7 @@ export function DashboardTab({
   onImportProgress,
   onNavigateTab,
   onOpenAchievements,
+  onStartTour,
 }: DashboardTabProps) {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [pendingImport, setPendingImport] = useState<ParsedProgressFile | null>(null);
@@ -180,7 +182,7 @@ export function DashboardTab({
       </div>
 
       {/* Postęp */}
-      <section aria-labelledby="progress-heading" className="space-y-3">
+      <section aria-labelledby="progress-heading" data-tour="progress" className="space-y-3">
         <h2 id="progress-heading" className="text-lg font-bold text-slate-900 dark:text-slate-100">
           Twój postęp
         </h2>
@@ -283,7 +285,7 @@ export function DashboardTab({
       </section>
 
       {/* Przewodnik: jak korzystać ze strony */}
-      <UsageGuide defaultOpen={!hasAnyProgress} onNavigateTab={onNavigateTab} />
+      <UsageGuide defaultOpen={!hasAnyProgress} onNavigateTab={onNavigateTab} onStartTour={onStartTour} />
 
       {/* Zapis postępu */}
       <section
