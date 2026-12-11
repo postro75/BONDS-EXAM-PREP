@@ -305,3 +305,16 @@
 .dark .knf-prose th {
   background: var(--color-slate-800);
 }
+
+/* Przegląd zadań KNF: tabela opisowa – tekst w komórkach się zawija */
+.knf-prose-wrap th,
+.knf-prose-wrap td {
+  white-space: normal;
+  vertical-align: top;
+}
+.knf-prose-wrap table {
+  min-width: 640px;
+}
+.knf-prose-wrap td:first-child {
+  white-space: nowrap;
+}

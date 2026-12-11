@@ -1,9 +1,10 @@
 import { useMemo, useState } from 'react';
 import { BookOpen, ClipboardList, Download, GraduationCap, Lightbulb } from 'lucide-react';
 import examSource from '../content/egzaminyKnfObligacje.md?raw';
-import { ExamPart, parseExamFile } from '../utils/markdownMath';
+import overviewSource from '../content/przegladZadanKnf.md?raw';
+import { ExamPart, parseExamFile, renderMarkdownWithMath } from '../utils/markdownMath';
 import type { TabId } from '../types';
-import { EXAM_SOLUTIONS_PDF, EXAM_THEORY, EXAM_THEORY_PDF, LECTURE_PPTX, THEORY_MAP } from '../data/examTheory';
+import { EXAM_SOLUTIONS_PDF, EXAM_THEORY, EXAM_THEORY_PDF, LECTURE_PPTX, OVERVIEW_PDF, THEORY_MAP } from '../data/examTheory';
 import { TAB_LABELS } from '../data/navigation';
 import { MathTex } from './MathTex';
 
@@ -101,6 +102,41 @@ function ExamTheoryPanel({ idx, onNavigateTab }: { idx: number; onNavigateTab?: 
         </table>
       </div>
     </div>
+  );
+}
+
+function OverviewSection() {
+  const html = useMemo(() => renderMarkdownWithMath(overviewSource), []);
+  return (
+    <details className="group rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
+      <summary className="flex cursor-pointer list-none flex-col gap-1 p-5 sm:flex-row sm:items-center sm:justify-between">
+        <span>
+          <span className="block text-base font-semibold text-slate-900 dark:text-slate-100">
+            Przegląd zadań: co je łączy, co wyróżnia, gdzie jest trudniej
+          </span>
+          <span className="text-sm text-slate-600 dark:text-slate-400">
+            Ogólny opis czterech zadań przed rozpoczęciem nauki
+          </span>
+        </span>
+        <span className="text-sm font-medium text-sky-700 group-open:hidden dark:text-sky-400">Pokaż przegląd ↓</span>
+        <span className="hidden text-sm font-medium text-sky-700 group-open:inline dark:text-sky-400">Ukryj przegląd ↑</span>
+      </summary>
+      <div className="space-y-4 border-t border-slate-100 p-5 dark:border-slate-800">
+        <a
+          href={`${import.meta.env.BASE_URL}${OVERVIEW_PDF}`}
+          download
+          className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-sky-700 bg-sky-700 px-3 text-sm font-medium text-white hover:bg-sky-800 dark:border-sky-500 dark:bg-sky-600"
+        >
+          <Download className="h-4 w-4" aria-hidden="true" />
+          Pobierz PDF: przegląd zadań
+        </a>
+        <article
+          className="knf-prose knf-prose-wrap"
+          // Treść pochodzi z pliku Markdown w repozytorium, renderowana KaTeX-em
+          dangerouslySetInnerHTML={{ __html: html }}
+        />
+      </div>
+    </details>
   );
 }
 
@@ -209,6 +245,8 @@ export function ExamsTab({ onNavigateTab }: { onNavigateTab?: (tab: TabId) => vo
           Pobierz PPTX: wykład „Wycena obligacji” v13 (96 slajdów, 2,9 MB)
         </a>
       </div>
+
+      <OverviewSection />
 
       <TheoryMapSection onNavigateTab={onNavigateTab} />
 
