@@ -303,17 +303,21 @@ export default function App() {
             className="border-t border-slate-100 pt-4 text-xs leading-relaxed text-slate-600 dark:border-slate-800/80 dark:text-slate-400"
           >
             <strong className="font-semibold text-slate-700 dark:text-slate-300">Zastrzeżenie:</strong>{' '}
-            to materiał pomocniczy, a nie oficjalne źródło wiedzy. Wymagana jest znajomość
-            podstawowych podręczników: Frank J. Fabozzi, <em>Rynki obligacji. Analiza i strategie</em>,
+            to materiał pomocniczy, a nie oficjalne źródło wiedzy. Nie zastępuje podręczników, np.:
+            Frank J. Fabozzi, <em>Rynki obligacji. Analiza i strategie</em>,
             WIG-Press, Warszawa 2000, oraz Krzysztof Jajuga, Teresa Jajuga, <em>Inwestycje. Instrumenty
             finansowe, ryzyko finansowe, inżynieria finansowa</em>, Wydawnictwo Naukowe PWN, Warszawa.
-            Ten materiał służy wyłącznie wsparciu w procesie nauki. Zadania mają charakter
-            przykładowy. Zakres egzaminu określa sylabus.
+            Ten materiał służy wyłącznie wsparciu w procesie nauki i nie stanowi rekomendacji
+            inwestycyjnej, porady inwestycyjnej ani doradztwa. Zadania mają charakter przykładowy,
+            a rozwiązania są autorskie i mogą zawierać błędy. Zakres egzaminu określa sylabus.
+            Strona nie jest powiązana z Komisją Nadzoru Finansowego. Nie używa plików cookie ani
+            narzędzi analitycznych; postęp nauki zapisuje się tylko w Twojej przeglądarce. Stronę
+            hostuje GitHub Pages, który może rejestrować adres IP w logach serwera.
           </p>
           <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-400">
             <strong className="font-semibold text-slate-700 dark:text-slate-300">Masz uwagi?</strong>{' '}
             Prośba o wszelkie komentarze i uwagi, które mogą pomóc w poprawieniu materiału
-            uzupełniający, np. zauważony błąd, niejasne wyjaśnienie albo brakujący temat.{' '}
+            uzupełniającego, np. zauważony błąd, niejasne wyjaśnienie albo brakujący temat.{' '}
             <a
               href="https://github.com/postro75/BONDS-EXAM-PREP/issues/new"
               target="_blank"

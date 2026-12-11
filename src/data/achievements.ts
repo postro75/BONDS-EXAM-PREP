@@ -103,7 +103,7 @@ export const ACHIEVEMENTS: readonly AchievementDefinition[] = [
   },
   {
     id: 'exam-ready',
-    title: 'Pełna gotowość',
+    title: 'Cały materiał',
     description: 'Przerób całą teorię oraz zdaj pełny test (wszystkie pytania z puli) na min. 51%.',
     icon: 'trophy',
     getProgress: (p) => {

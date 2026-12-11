@@ -2,8 +2,7 @@ import { PracticeExercise, PracticeSection } from './practiceSet';
 
 /**
  * Zadania z egzaminów KNF na doradcę inwestycyjnego związane z immunizacją i duration.
- * Treść to własne streszczenie (nie cytat): arkusze KNF są chronione prawem autorskim,
- * dlatego przy każdym zadaniu jest link do oryginalnego PDF.
+ * Treść to własne streszczenie; przy każdym zadaniu jest link do oryginalnego arkusza KNF.
  * KNF nie publikuje kluczy odpowiedzi – rozwiązania są własne, przeliczone numerycznie.
  * Konwencja wypukłości: ΔP/P ≈ −D_Mod·Δy + ½·Conv·(Δy)².
  */

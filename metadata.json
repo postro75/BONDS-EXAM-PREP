@@ -1,6 +1,0 @@
-{
-  "name": "Obligacje — Przygotowanie do egzaminu",
-  "description": "Interaktywna aplikacja do nauki i ćwiczeń przed egzaminem z wyceny obligacji, stóp terminowych i teorii oczekiwań.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}
