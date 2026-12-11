@@ -27,7 +27,7 @@ export function Header({ activeTab, onSelectTab, theme, onToggleTheme }: HeaderP
         </button>
 
         {/* Strefa 2: Menu w grupach (desktop) */}
-        <nav aria-label="Nawigacja główna" className="hidden lg:flex items-center gap-2 xl:gap-4">
+        <nav aria-label="Nawigacja główna" data-tour="menu" className="hidden lg:flex items-center gap-2 xl:gap-4">
           <button
             type="button"
             onClick={() => onSelectTab('start')}
@@ -49,7 +49,7 @@ export function Header({ activeTab, onSelectTab, theme, onToggleTheme }: HeaderP
         </nav>
 
         {/* Strefa 3: Dźwięk i przełącznik motywu */}
-        <div className="flex items-center gap-2 shrink-0">
+        <div data-tour="settings" className="flex items-center gap-2 shrink-0">
           <button
             type="button"
             onClick={() => setMuted(!muted)}
@@ -88,6 +88,7 @@ export function Header({ activeTab, onSelectTab, theme, onToggleTheme }: HeaderP
       {/* Przewijany pasek zakładek dla telefonów, z podziałem na grupy */}
       <nav
         aria-label="Nawigacja mobilna"
+        data-tour="menu"
         className="flex lg:hidden items-center gap-0.5 overflow-x-auto border-t border-slate-200 px-2 no-scrollbar dark:border-slate-800"
       >
         <MobileTab tab="start" activeTab={activeTab} onSelectTab={onSelectTab} />

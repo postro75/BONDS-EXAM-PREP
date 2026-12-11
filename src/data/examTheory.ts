@@ -10,6 +10,7 @@ export const EXAM_THEORY_PDF = 'materialy/Obligacje_teoria_do_zadan_KNF.pdf';
 export const EXAM_SOLUTIONS_PDF = 'materialy/Obligacje_zadania_KNF_rozwiazania.pdf';
 export const LECTURE_PPTX = 'materialy/Obligacje_v13.pptx';
 export const OVERVIEW_PDF = 'materialy/Obligacje_KNF_przeglad_zadan.pdf';
+export const GUIDE_CHEATSHEET_PDF = 'materialy/Obligacje_sciaga_jak_korzystac.pdf';
 
 /** ● – temat potrzebny do obliczeń, ○ – do interpretacji lub uzasadnienia, '' – niepotrzebny. */
 export type Need = '●' | '○' | '';
