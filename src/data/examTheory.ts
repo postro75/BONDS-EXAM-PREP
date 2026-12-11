@@ -7,6 +7,7 @@ import type { TabId } from '../types';
  */
 
 export const EXAM_THEORY_PDF = 'materialy/Obligacje_teoria_do_zadan_KNF.pdf';
+export const EXAM_SOLUTIONS_PDF = 'materialy/Obligacje_zadania_KNF_rozwiazania.pdf';
 
 /** ● – temat potrzebny do obliczeń, ○ – do interpretacji lub uzasadnienia, '' – niepotrzebny. */
 export type Need = '●' | '○' | '';
