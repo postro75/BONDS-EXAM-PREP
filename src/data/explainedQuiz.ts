@@ -198,7 +198,7 @@ export const EXPLAINED_QUIZ: readonly ExplainedQuestion[] = [
         text: 'ABC ma większą wypukłość (ok. $19{,}3$ wobec $15{,}6$), więc przy dużych równoległych zmianach stóp wypada lepiej.',
         correct: true,
         explanation:
-          'Wypukłości: obligacja 7-letnia $35{,}61$, 2-letnia $5{,}20$, więc $CX_{ABC} = 0{,}463 \\cdot 35{,}61 + 0{,}537 \\cdot 5{,}20 = 19{,}28$, a $CX_{XYZ} = 15{,}58$. Przy wzroście stóp o 100 p.b. po zakupie ABC zarobił $6{,}64\\%$, XYZ $6{,}48\\%$ rocznie.',
+          'Wypukłości: obligacja 7-letnia $35{,}61$, 2-letnia $5{,}20$, więc $CX_{ABC} = 0{,}463 \\cdot 35{,}61 + 0{,}537 \\cdot 5{,}20 = 19{,}28$, a $CX_{XYZ} = 15{,}58$. Uwaga: w zadaniu KNF 2004 (wzrost stóp o 100 p.b. po zakupie) ABC zarobił $6{,}64\\%$, XYZ $6{,}48\\%$ rocznie, ale tę przewagę daje wyższy średni kupon ABC ($6{,}66\\%$ wobec $6{,}50\\%$), a nie wypukłość: po 2 latach ceny sprzedaży obu portfeli wynoszą 100.',
       },
       {
         text: 'Wypukłości są równe, bo duration jest równe.',
