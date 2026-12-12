@@ -15,6 +15,7 @@ export const TAB_LABELS: Record<TabId, string> = {
   mapa: 'Mapa myśli',
   fiszki: 'Fiszki',
   test: 'Test',
+  prezentacje: 'Prezentacje dodatkowe',
 };
 
 export interface NavGroup {
@@ -41,8 +42,8 @@ export const NAV_GROUPS: readonly NavGroup[] = [
   {
     id: 'powtorka',
     label: 'Powtórka',
-    hint: 'Wzory, mapa, fiszki i test',
-    tabs: ['wzory', 'mapa', 'fiszki', 'test'],
+    hint: 'Wzory, mapa, fiszki, test i prezentacje',
+    tabs: ['wzory', 'mapa', 'fiszki', 'test', 'prezentacje'],
   },
 ];
 
