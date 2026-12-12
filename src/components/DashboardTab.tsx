@@ -77,7 +77,6 @@ const TAB_HINTS: Partial<Record<TabId, string>> = {
   mapa: 'Cały materiał na jednej mapie',
   fiszki: 'Definicje i wzory',
   test: 'Test egzaminacyjny i quiz z wyjaśnieniami',
-  prezentacje: 'Dodatkowe prezentacje w ChatGPT',
 };
 
 const STUDY_PATH: { tab: TabId; label: string; hint: string }[] = NAV_GROUPS.flatMap((g) =>

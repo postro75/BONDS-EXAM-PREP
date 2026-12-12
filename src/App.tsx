@@ -6,7 +6,6 @@ import { EmbeddedCalculatorTab } from './components/EmbeddedCalculatorTab';
 import { DashboardTab } from './components/DashboardTab';
 import { ExamsTab } from './components/ExamsTab';
 import { MindMapTab } from './components/MindMapTab';
-import { PresentationsTab } from './components/PresentationsTab';
 import { DurationConvexityTab } from './components/DurationConvexityTab';
 import { FloatersTab } from './components/FloatersTab';
 import { FlashcardsTab } from './components/FlashcardsTab';
@@ -285,7 +284,6 @@ export default function App() {
 
         {activeTab === 'egzaminy' && <ExamsTab onNavigateTab={setActiveTab} />}
         {activeTab === 'mapa' && <MindMapTab onSelectTab={setActiveTab} />}
-        {activeTab === 'prezentacje' && <PresentationsTab />}
 
         {activeTab === 'kalkulator' && <EmbeddedCalculatorTab />}
 
